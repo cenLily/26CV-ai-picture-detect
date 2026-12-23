@@ -3,7 +3,7 @@
 > **100% trained from random initialization** (`weights=None` / `pretrained=False`), zero external data or pretrained weights.  
 > **Current Kaggle Public LB Best**: **0.75900** (single-fold `fold0` Multi-Scale `ResNet50 L2/L3/L4 + NPR/SRM + 3-AE` + unsupervised Otsu logit calibration), surpassing our previous V3 3-seed baseline (**0.74100**) and V4/V5 (**0.59600 / 0.59800**).  
 > **易读版技术报告（含架构图与设计动机）**：[docs/TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md)  
-> **详细公式与实验配置**：[docs/METHOD_AND_EXPERIMENTS.md](docs/METHOD_AND_EXPERIMENTS.md) · **Checkpoint 清单与外链**：[CHECKPOINTS.md](CHECKPOINTS.md)
+> **详细公式与实验配置**：[docs/METHOD_AND_EXPERIMENTS.md](docs/METHOD_AND_EXPERIMENTS.md) · **专业术语速查（NPR/SRM/Otsu 等）**：[docs/GLOSSARY.md](docs/GLOSSARY.md) · **Checkpoint 清单与外链**：[CHECKPOINTS.md](CHECKPOINTS.md)
 
 ![整体系统架构图](outputs/figures/overall_framework.png)
 
@@ -55,7 +55,9 @@
 ```text
 ├── CHECKPOINTS.md              # Checkpoint inventory & external hosting instructions
 ├── docs/
-│   └── METHOD_AND_EXPERIMENTS.md  # Full principles, formulas, protocols & results
+│   ├── TECHNICAL_REPORT.md        # 易读版技术报告（含架构图与动机）
+│   ├── METHOD_AND_EXPERIMENTS.md  # Full principles, formulas, protocols & results
+│   └── GLOSSARY.md                # 核心专业术语速查手册（NPR/SRM/MIL/AE/Otsu 等）
 ├── env.sh                      # Remote environment & cache paths
 ├── requirements.txt
 ├── src/
