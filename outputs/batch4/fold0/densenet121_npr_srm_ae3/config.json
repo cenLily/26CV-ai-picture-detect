@@ -1,0 +1,19 @@
+{
+  "exp_name": "densenet121_npr_srm_ae3",
+  "model": "densenet121_npr_srm",
+  "aug": "native_jpeg",
+  "split": "fold0",
+  "epochs": 45,
+  "batch_size": 64,
+  "lr": 0.001,
+  "weight_decay": 0.02,
+  "seed": 42,
+  "num_workers": 8,
+  "real_centric_weight": 0.0,
+  "patch_loss_weight": 0.15,
+  "ae_dirs": "/datadrive1/v-xyan/CV-final/outputs/batch2/ae_recon_fold0/deconv,/datadrive1/v-xyan/CV-final/outputs/batch2/ae_recon_fold0/bilinear,/datadrive1/v-xyan/CV-final/outputs/batch2/ae_recon_fold0/pixelshuffle",
+  "ae_prob": 0.35,
+  "ema_decay": 0.995,
+  "out_root": "/datadrive1/v-xyan/CV-final/outputs/batch4",
+  "smoke": false
+}

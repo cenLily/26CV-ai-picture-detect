@@ -1,7 +1,14 @@
 # From-Scratch AI-Generated Image Detection
 
 > **100% trained from random initialization** (`weights=None` / `pretrained=False`), zero external data or pretrained weights.  
-> **Current Kaggle Public LB Best**: **0.75900** (single-fold `fold0` Multi-Scale `ResNet50 L2/L3/L4 + NPR/SRM + 3-AE` + unsupervised Otsu logit calibration), surpassing our previous V3 3-seed baseline (**0.74100**) and V4/V5 (**0.59600 / 0.59800**).
+> **Current Kaggle Public LB Best**: **0.75900** (single-fold `fold0` Multi-Scale `ResNet50 L2/L3/L4 + NPR/SRM + 3-AE` + unsupervised Otsu logit calibration), surpassing our previous V3 3-seed baseline (**0.74100**) and V4/V5 (**0.59600 / 0.59800**).  
+> **Detailed Principles & Experimental Design**: [docs/METHOD_AND_EXPERIMENTS.md](docs/METHOD_AND_EXPERIMENTS.md) · **Checkpoint Inventory & External Link**: [CHECKPOINTS.md](CHECKPOINTS.md)
+
+## Visual Summary
+
+- Training loss / Balanced Acc / AUROC curves (Batch 1–4): [outputs/figures/training_curves.png](outputs/figures/training_curves.png)
+- Ablation & Kaggle Public LB progression: [outputs/figures/ablation_progression.png](outputs/figures/ablation_progression.png)
+- 4-Family orthogonality heatmap & Otsu logit calibration: [outputs/figures/grand_ensemble_calibration.png](outputs/figures/grand_ensemble_calibration.png)
 
 ## Key Scientific Findings
 
@@ -33,11 +40,18 @@
 | `b3_r50_l3_npr_ae3.csv` | `fold0` ResNet50-L3 (8.66M) + NPR + 3-AE | 226 | 0.68000 |
 | `b3_ens_l2_l4_tta.csv` | `fold0` L2-SRM + L4 ensemble (`thr=0.50`, ~97% prec) | 201 | 0.68900 |
 | `b3_ens4_rank_prior500.csv` | `fold0` Multi-Scale 4-model rank Top-500 | 500 | 0.73800 |
-| **`b3_ens4_logit_otsu359.csv`** | **`fold0` Multi-Scale 4-model logit Otsu** | **359** | **0.75900** |
+| `b3_ens4_logit_otsu359.csv` | `fold0` Multi-Scale 4-model logit Otsu | 359 | **0.75900** |
+| `b4_grand4fam_otsu.csv` | `fold0` 4-Family Grand Ensemble logit Otsu (`z>=-1.58`) | 318 | *Pending LB* |
+| `b4_spatial3fam_otsu.csv` | `fold0` 3 Spatial Families logit Otsu (`z>=-1.90`) | 313 | *Pending LB* |
+| `b4_grand4fam_prior500.csv` | `fold0` 4-Family Grand Ensemble Top-500 | 500 | *Pending LB* |
+| `b4_freq_ycbcr.csv` | `fold0` Pure 2D-FFT + YCbCr CNN (orthogonal `r≈0.50`) | 369 | *Pending LB* |
 
 ## Repository Structure
 
 ```text
+├── CHECKPOINTS.md              # Checkpoint inventory & external hosting instructions
+├── docs/
+│   └── METHOD_AND_EXPERIMENTS.md  # Full principles, formulas, protocols & results
 ├── env.sh                      # Remote environment & cache paths
 ├── requirements.txt
 ├── src/
@@ -50,14 +64,17 @@
 │   ├── infer_test.py           # Pure-forward test.zip inference with H-flip TTA
 │   ├── calibrate_prior.py      # Unsupervised prior-matching & 1D Otsu logit calibration
 │   ├── calibrate_grand.py      # Cross-family orthogonality correlation & grand ensemble
+│   ├── plot_curves.py          # Training curves, ablation bars & calibration plots
 │   └── summarize_batch{1..4}.py
 ├── logs/                       # Complete EDA and training logs (Batch 1–4)
 └── outputs/
     ├── eda/                    # Contact sheets, spectra, UMAP, summary.json
+    ├── figures/                # training_curves, ablation_progression, grand_ensemble_calibration
     ├── batch1/                 # Batch 1 configs, histories, eval summaries & summary table
     ├── batch2/                 # AE preview + Batch 2 native_jpeg summary
     ├── batch2_native/          # Batch 2 native_jpeg configs, histories, eval summaries
     ├── batch3/                 # 4-AE preview + Batch 3 configs, histories, eval summaries
+    ├── batch4/                 # Batch 4 configs, histories, eval summaries & summary table
     └── submissions/            # Ready-to-upload Kaggle submission CSVs & probs
 ```
 
