@@ -2,10 +2,14 @@
 
 > **100% trained from random initialization** (`weights=None` / `pretrained=False`), zero external data or pretrained weights.  
 > **Current Kaggle Public LB Best**: **0.75900** (single-fold `fold0` Multi-Scale `ResNet50 L2/L3/L4 + NPR/SRM + 3-AE` + unsupervised Otsu logit calibration), surpassing our previous V3 3-seed baseline (**0.74100**) and V4/V5 (**0.59600 / 0.59800**).  
-> **Detailed Principles & Experimental Design**: [docs/METHOD_AND_EXPERIMENTS.md](docs/METHOD_AND_EXPERIMENTS.md) · **Checkpoint Inventory & External Link**: [CHECKPOINTS.md](CHECKPOINTS.md)
+> **易读版技术报告（含架构图与设计动机）**：[docs/TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md)  
+> **详细公式与实验配置**：[docs/METHOD_AND_EXPERIMENTS.md](docs/METHOD_AND_EXPERIMENTS.md) · **Checkpoint 清单与外链**：[CHECKPOINTS.md](CHECKPOINTS.md)
+
+![整体系统架构图](outputs/figures/overall_framework.png)
 
 ## Visual Summary
 
+- Architecture diagrams: [outputs/figures/overall_framework.png](outputs/figures/overall_framework.png), [outputs/figures/module_details.png](outputs/figures/module_details.png)
 - Training loss / Balanced Acc / AUROC curves (Batch 1–4): [outputs/figures/training_curves.png](outputs/figures/training_curves.png)
 - Ablation & Kaggle Public LB progression: [outputs/figures/ablation_progression.png](outputs/figures/ablation_progression.png)
 - 4-Family orthogonality heatmap & Otsu logit calibration: [outputs/figures/grand_ensemble_calibration.png](outputs/figures/grand_ensemble_calibration.png)
