@@ -1,0 +1,14 @@
+[fold0/densenet121_npr_srm_ae3] model=densenet121_npr_srm aug=native_jpeg train=6400 val=1600 device=cuda
+  AE hard-neg pools loaded: [3200, 3200, 3200] (ae_prob=0.35)
+  Params: 7.01M
+  Using EMA decay=0.995
+  ep 01/45 | loss=0.5863 | acc=0.5312 bal=0.5312 auc=0.6321 tpr=0.9287 tnr=0.1338 (53.1s) *
+  ep 05/45 | loss=0.3461 | acc=0.5000 bal=0.5000 auc=0.8629 tpr=1.0000 tnr=0.0000 (46.9s)
+  ep 08/45 | loss=0.3011 | acc=0.6450 bal=0.6450 auc=0.9581 tpr=0.9988 tnr=0.2913 (46.9s) *
+  ep 10/45 | loss=0.2851 | acc=0.6425 bal=0.6425 auc=0.9705 tpr=0.9988 tnr=0.2863 (46.7s)
+  ep 12/45 | loss=0.2759 | acc=0.8688 bal=0.8688 auc=0.9845 tpr=0.9938 tnr=0.7438 (46.9s) *
+  ep 13/45 | loss=0.2735 | acc=0.8894 bal=0.8894 auc=0.9865 tpr=0.9912 tnr=0.7875 (47.1s) *
+  ep 15/45 | loss=0.2639 | acc=0.8531 bal=0.8531 auc=0.9806 tpr=0.9975 tnr=0.7087 (46.8s)
+  ep 17/45 | loss=0.2595 | acc=0.9587 bal=0.9587 auc=0.9942 tpr=0.9825 tnr=0.9350 (47.2s) *
+  ep 18/45 | loss=0.2502 | acc=0.9606 bal=0.9606 auc=0.9934 tpr=0.9350 tnr=0.9862 (47.0s) *
+  ep 20/45 | loss=0.2450 | acc=0.9750 bal=0.9750 auc=0.9957 tpr=0.9712 tnr=0.9788 (46.9s) *

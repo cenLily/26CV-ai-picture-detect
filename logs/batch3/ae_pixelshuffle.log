@@ -1,0 +1,11 @@
+[AE-pixelshuffle] Real train=3200, Real val=800, epochs=30
+  Params: 0.344M
+  ep 01/30 | loss=0.14855 | val_psnr=20.08 dB (best=20.08) (24.1s)
+  ep 05/30 | loss=0.07621 | val_psnr=23.31 dB (best=23.89) (21.6s)
+  ep 10/30 | loss=0.06159 | val_psnr=26.69 dB (best=26.76) (21.6s)
+  ep 15/30 | loss=0.05009 | val_psnr=29.44 dB (best=29.44) (21.4s)
+  ep 20/30 | loss=0.04301 | val_psnr=30.77 dB (best=30.79) (21.6s)
+  ep 25/30 | loss=0.04041 | val_psnr=31.49 dB (best=31.49) (21.5s)
+  ep 30/30 | loss=0.03948 | val_psnr=31.96 dB (best=31.96) (21.6s)
+  Saving 3200 reconstructed Real train PNGs to /datadrive1/v-xyan/CV-final/outputs/batch2/ae_recon_fold0/pixelshuffle...
+DONE [AE-pixelshuffle] best_ep=30 val_psnr=31.96 dB total=694.1s

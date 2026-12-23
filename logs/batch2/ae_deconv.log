@@ -1,0 +1,10 @@
+[AE-deconv] Real train=3200, Real val=800, epochs=25
+  Params: 0.283M
+  ep 01/25 | loss=0.13365 | val_psnr=20.54 dB (best=20.54) (24.0s)
+  ep 05/25 | loss=0.06950 | val_psnr=26.85 dB (best=26.85) (21.2s)
+  ep 10/25 | loss=0.05709 | val_psnr=27.02 dB (best=27.33) (21.1s)
+  ep 15/25 | loss=0.04911 | val_psnr=26.68 dB (best=29.75) (21.1s)
+  ep 20/25 | loss=0.04296 | val_psnr=31.01 dB (best=31.10) (21.1s)
+  ep 25/25 | loss=0.04104 | val_psnr=31.81 dB (best=31.84) (21.1s)
+  Saving 3200 reconstructed Real train PNGs to /datadrive1/v-xyan/CV-final/outputs/batch2/ae_recon_fold0/deconv...
+DONE [AE-deconv] best_ep=23 val_psnr=31.84 dB total=576.8s

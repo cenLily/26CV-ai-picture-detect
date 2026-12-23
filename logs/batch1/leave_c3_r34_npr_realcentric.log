@@ -1,0 +1,20 @@
+[leave_c3/r34_npr_realcentric] model=resnet34_npr aug=antishortcut train=7239 val=761 device=cuda
+  Params: 21.33M
+  Using RealCentricLoss weight=0.3
+  ep 01/40 | loss=0.8454 | acc=0.5506 bal=0.5067 auc=0.5301 tpr=0.5767 tnr=0.4366 (34.4s) *
+  ep 02/40 | loss=0.7940 | acc=0.4468 bal=0.5650 auc=0.6140 tpr=0.3764 tnr=0.7535 (30.6s) *
+  ep 03/40 | loss=0.7512 | acc=0.3088 bal=0.5670 auc=0.7054 tpr=0.1551 tnr=0.9789 (30.6s) *
+  ep 04/40 | loss=0.7473 | acc=0.6689 bal=0.6771 auc=0.7247 tpr=0.6640 tnr=0.6901 (30.3s) *
+  ep 05/40 | loss=0.7031 | acc=0.4862 bal=0.6380 auc=0.7166 tpr=0.3958 tnr=0.8803 (30.7s)
+  ep 08/40 | loss=0.6397 | acc=0.6873 bal=0.7046 auc=0.7792 tpr=0.6769 tnr=0.7324 (30.3s) *
+  ep 10/40 | loss=0.6192 | acc=0.7451 bal=0.6696 auc=0.7337 tpr=0.7900 tnr=0.5493 (30.5s)
+  ep 15/40 | loss=0.5725 | acc=0.8029 bal=0.6482 auc=0.7434 tpr=0.8950 tnr=0.4014 (30.6s)
+  ep 19/40 | loss=0.5320 | acc=0.8147 bal=0.7721 auc=0.8501 tpr=0.8401 tnr=0.7042 (30.4s) *
+  ep 20/40 | loss=0.5223 | acc=0.8226 bal=0.5871 auc=0.6391 tpr=0.9628 tnr=0.2113 (30.7s)
+  ep 21/40 | loss=0.5158 | acc=0.8528 bal=0.8146 auc=0.9069 tpr=0.8756 tnr=0.7535 (30.5s) *
+  ep 24/40 | loss=0.4870 | acc=0.8817 bal=0.8188 auc=0.9196 tpr=0.9192 tnr=0.7183 (30.5s) *
+  ep 25/40 | loss=0.4916 | acc=0.8896 bal=0.8182 auc=0.9285 tpr=0.9321 tnr=0.7042 (30.3s)
+  ep 30/40 | loss=0.4472 | acc=0.8791 bal=0.8660 auc=0.9399 tpr=0.8869 tnr=0.8451 (30.4s) *
+  ep 35/40 | loss=0.4031 | acc=0.8949 bal=0.7889 auc=0.9348 tpr=0.9580 tnr=0.6197 (30.5s)
+  ep 40/40 | loss=0.3903 | acc=0.8857 bal=0.7479 auc=0.9354 tpr=0.9677 tnr=0.5282 (30.3s)
+DONE [leave_c3/r34_npr_realcentric] best_ep=30 | clean bal=0.8660 auc=0.9399 | q60 bal=0.8072 | res75+q60 bal=0.7796 | total=1229.4s

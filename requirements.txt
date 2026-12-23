@@ -1,0 +1,13 @@
+torch>=2.4
+torchvision>=0.19
+timm
+numpy
+scipy
+pillow
+opencv-python-headless
+scikit-learn
+umap-learn
+matplotlib
+pandas
+tqdm
+huggingface_hub

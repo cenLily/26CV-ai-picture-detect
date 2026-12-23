@@ -1,0 +1,25 @@
+[fold0/r34_npr_antishortcut] model=resnet34_npr aug=antishortcut train=6400 val=1600 device=cuda
+  Params: 21.33M
+  ep 01/40 | loss=0.7050 | acc=0.5900 bal=0.5900 auc=0.6143 tpr=0.5463 tnr=0.6338 (31.3s) *
+  ep 05/40 | loss=0.6785 | acc=0.6212 bal=0.6212 auc=0.6629 tpr=0.4350 tnr=0.8075 (27.9s) *
+  ep 06/40 | loss=0.6442 | acc=0.6425 bal=0.6425 auc=0.6915 tpr=0.8313 tnr=0.4537 (27.9s) *
+  ep 07/40 | loss=0.6335 | acc=0.6512 bal=0.6512 auc=0.7019 tpr=0.6687 tnr=0.6338 (27.8s) *
+  ep 10/40 | loss=0.6022 | acc=0.6119 bal=0.6119 auc=0.6434 tpr=0.6488 tnr=0.5750 (27.9s)
+  ep 11/40 | loss=0.5950 | acc=0.7706 bal=0.7706 auc=0.8550 tpr=0.7150 tnr=0.8263 (27.7s) *
+  ep 14/40 | loss=0.5649 | acc=0.7875 bal=0.7875 auc=0.8836 tpr=0.7525 tnr=0.8225 (27.8s) *
+  ep 15/40 | loss=0.5495 | acc=0.5644 bal=0.5644 auc=0.7539 tpr=0.9938 tnr=0.1350 (27.7s)
+  ep 16/40 | loss=0.5430 | acc=0.8287 bal=0.8288 auc=0.8980 tpr=0.8675 tnr=0.7900 (27.8s) *
+  ep 17/40 | loss=0.5402 | acc=0.8488 bal=0.8488 auc=0.9176 tpr=0.8725 tnr=0.8250 (27.7s) *
+  ep 20/40 | loss=0.5264 | acc=0.8500 bal=0.8500 auc=0.9224 tpr=0.8625 tnr=0.8375 (27.9s) *
+  ep 21/40 | loss=0.5164 | acc=0.8625 bal=0.8625 auc=0.9382 tpr=0.9375 tnr=0.7875 (27.8s) *
+  ep 25/40 | loss=0.4895 | acc=0.7881 bal=0.7881 auc=0.9163 tpr=0.9800 tnr=0.5962 (27.7s)
+  ep 26/40 | loss=0.4892 | acc=0.8931 bal=0.8931 auc=0.9561 tpr=0.9062 tnr=0.8800 (27.9s) *
+  ep 27/40 | loss=0.4754 | acc=0.8938 bal=0.8938 auc=0.9592 tpr=0.9500 tnr=0.8375 (27.9s) *
+  ep 28/40 | loss=0.4751 | acc=0.8944 bal=0.8944 auc=0.9498 tpr=0.9137 tnr=0.8750 (27.8s) *
+  ep 29/40 | loss=0.4754 | acc=0.9031 bal=0.9031 auc=0.9627 tpr=0.9287 tnr=0.8775 (27.8s) *
+  ep 30/40 | loss=0.4632 | acc=0.9050 bal=0.9050 auc=0.9624 tpr=0.9500 tnr=0.8600 (28.0s) *
+  ep 31/40 | loss=0.4628 | acc=0.9100 bal=0.9100 auc=0.9639 tpr=0.9137 tnr=0.9062 (27.8s) *
+  ep 35/40 | loss=0.4433 | acc=0.9119 bal=0.9119 auc=0.9702 tpr=0.9287 tnr=0.8950 (27.7s) *
+  ep 38/40 | loss=0.4344 | acc=0.9169 bal=0.9169 auc=0.9722 tpr=0.9500 tnr=0.8838 (27.9s) *
+  ep 40/40 | loss=0.4331 | acc=0.9150 bal=0.9150 auc=0.9716 tpr=0.9413 tnr=0.8888 (27.8s)
+DONE [fold0/r34_npr_antishortcut] best_ep=38 | clean bal=0.9169 auc=0.9722 | q60 bal=0.8925 | res75+q60 bal=0.8725 | total=1131.4s

@@ -1,0 +1,11 @@
+[AE-latent8x] Real train=3200, Real val=800, epochs=30
+  Params: 0.714M
+  ep 01/30 | loss=0.12562 | val_psnr=19.93 dB (best=19.93) (26.5s)
+  ep 05/30 | loss=0.08480 | val_psnr=22.23 dB (best=22.40) (23.4s)
+  ep 10/30 | loss=0.07929 | val_psnr=23.69 dB (best=23.69) (23.4s)
+  ep 15/30 | loss=0.07300 | val_psnr=23.15 dB (best=24.73) (23.4s)
+  ep 20/30 | loss=0.06813 | val_psnr=24.72 dB (best=25.41) (23.5s)
+  ep 25/30 | loss=0.06487 | val_psnr=25.77 dB (best=25.77) (23.5s)
+  ep 30/30 | loss=0.06364 | val_psnr=25.83 dB (best=25.83) (23.5s)
+  Saving 3200 reconstructed Real train PNGs to /datadrive1/v-xyan/CV-final/outputs/batch2/ae_recon_fold0/latent8x...
+DONE [AE-latent8x] best_ep=30 val_psnr=25.83 dB total=751.7s

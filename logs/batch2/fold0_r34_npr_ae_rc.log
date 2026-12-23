@@ -1,0 +1,15 @@
+[fold0/r34_npr_ae_rc] model=resnet34_npr aug=antishortcut train=6400 val=1600 device=cuda
+  AE hard-neg pools loaded: [3200, 3200] (ae_prob=0.25)
+  Params: 21.33M
+  Using EMA decay=0.995
+  Using RealCentricLoss dim=512 weight=0.15
+  ep 01/60 | loss=0.7693 | acc=0.4994 bal=0.4994 auc=0.6313 tpr=0.9975 tnr=0.0013 (32.1s) *
+  ep 02/60 | loss=0.7524 | acc=0.5000 bal=0.5000 auc=0.5677 tpr=0.0000 tnr=1.0000 (28.3s) *
+  ep 03/60 | loss=0.7608 | acc=0.5000 bal=0.5000 auc=0.5718 tpr=0.0000 tnr=1.0000 (28.6s) *
+  ep 05/60 | loss=0.7428 | acc=0.5000 bal=0.5000 auc=0.5596 tpr=0.0000 tnr=1.0000 (28.4s)
+  ep 06/60 | loss=0.7126 | acc=0.5062 bal=0.5062 auc=0.6100 tpr=0.9938 tnr=0.0187 (28.4s) *
+  ep 07/60 | loss=0.6729 | acc=0.5763 bal=0.5762 auc=0.7126 tpr=0.9600 tnr=0.1925 (28.4s) *
+  ep 10/60 | loss=0.6271 | acc=0.5000 bal=0.5000 auc=0.4145 tpr=1.0000 tnr=0.0000 (28.3s)
+  ep 12/60 | loss=0.6059 | acc=0.6906 bal=0.6906 auc=0.8758 tpr=0.9988 tnr=0.3825 (28.6s) *
+  ep 13/60 | loss=0.6027 | acc=0.8175 bal=0.8175 auc=0.9049 tpr=0.9500 tnr=0.6850 (28.3s) *
+  ep 15/60 | loss=0.5736 | acc=0.6388 bal=0.6388 auc=0.9082 tpr=0.9988 tnr=0.2787 (28.4s)

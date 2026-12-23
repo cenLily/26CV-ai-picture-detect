@@ -1,0 +1,60 @@
+{
+  "split": "leave_c3",
+  "exp_name": "r34_npr_antishortcut",
+  "model": "resnet34_npr",
+  "aug": "antishortcut",
+  "params_m": 21.33,
+  "epochs": 40,
+  "best_epoch": 24,
+  "total_sec": 1201.8,
+  "results": {
+    "clean": {
+      "acc": 0.8699,
+      "bal_acc": 0.8848,
+      "auroc": 0.945,
+      "fake_recall": 0.8611,
+      "real_spec": 0.9085,
+      "pred_fake_rate": 0.7175,
+      "per_cluster": {
+        "C3": {
+          "n": 761,
+          "acc": 0.8699,
+          "fake_n": 619,
+          "fake_recall": 0.8611
+        }
+      }
+    },
+    "jpeg60": {
+      "acc": 0.6715,
+      "bal_acc": 0.7818,
+      "auroc": 0.9098,
+      "fake_recall": 0.6058,
+      "real_spec": 0.9577,
+      "pred_fake_rate": 0.5007,
+      "per_cluster": {
+        "C3": {
+          "n": 761,
+          "acc": 0.6715,
+          "fake_n": 619,
+          "fake_recall": 0.6058
+        }
+      }
+    },
+    "resize75_q60": {
+      "acc": 0.4888,
+      "bal_acc": 0.6776,
+      "auroc": 0.897,
+      "fake_recall": 0.3764,
+      "real_spec": 0.9789,
+      "pred_fake_rate": 0.3101,
+      "per_cluster": {
+        "C3": {
+          "n": 761,
+          "acc": 0.4888,
+          "fake_n": 619,
+          "fake_recall": 0.3764
+        }
+      }
+    }
+  }
+}

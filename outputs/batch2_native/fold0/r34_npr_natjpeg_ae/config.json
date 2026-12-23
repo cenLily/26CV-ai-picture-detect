@@ -1,0 +1,18 @@
+{
+  "exp_name": "r34_npr_natjpeg_ae",
+  "model": "resnet34_npr",
+  "aug": "native_jpeg",
+  "split": "fold0",
+  "epochs": 45,
+  "batch_size": 64,
+  "lr": 0.001,
+  "weight_decay": 0.02,
+  "seed": 42,
+  "num_workers": 8,
+  "real_centric_weight": 0.0,
+  "ae_dirs": "/datadrive1/v-xyan/CV-final/outputs/batch2/ae_recon_fold0/deconv,/datadrive1/v-xyan/CV-final/outputs/batch2/ae_recon_fold0/bilinear",
+  "ae_prob": 0.25,
+  "ema_decay": 0.995,
+  "out_root": "/datadrive1/v-xyan/CV-final/outputs/batch2_native",
+  "smoke": false
+}

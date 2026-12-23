@@ -1,0 +1,11 @@
+[fold0/r34_npr_60ep_ema] model=resnet34_npr aug=antishortcut train=6400 val=1600 device=cuda
+  Params: 21.33M
+  Using EMA decay=0.995
+  ep 01/60 | loss=0.7139 | acc=0.5000 bal=0.5000 auc=0.5857 tpr=1.0000 tnr=0.0000 (31.8s) *
+  ep 05/60 | loss=0.6282 | acc=0.5000 bal=0.5000 auc=0.6798 tpr=0.0000 tnr=1.0000 (28.3s) *
+  ep 06/60 | loss=0.6021 | acc=0.6050 bal=0.6050 auc=0.7845 tpr=0.9838 tnr=0.2263 (27.9s) *
+  ep 10/60 | loss=0.5443 | acc=0.5000 bal=0.5000 auc=0.8743 tpr=1.0000 tnr=0.0000 (28.1s)
+  ep 12/60 | loss=0.5241 | acc=0.6644 bal=0.6644 auc=0.9261 tpr=0.9975 tnr=0.3312 (28.1s) *
+  ep 13/60 | loss=0.5185 | acc=0.6919 bal=0.6919 auc=0.9223 tpr=0.9962 tnr=0.3875 (27.9s) *
+  ep 14/60 | loss=0.5082 | acc=0.7638 bal=0.7637 auc=0.9382 tpr=0.9912 tnr=0.5363 (27.9s) *
+  ep 15/60 | loss=0.5049 | acc=0.5381 bal=0.5381 auc=0.8261 tpr=0.9975 tnr=0.0788 (27.7s)

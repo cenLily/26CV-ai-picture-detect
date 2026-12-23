@@ -1,0 +1,22 @@
+[fold0/freq_ycbcr_ae3] model=freq_ycbcr_cnn aug=native_jpeg train=6400 val=1600 device=cuda
+  AE hard-neg pools loaded: [3200, 3200, 3200] (ae_prob=0.35)
+  Params: 1.99M
+  Using EMA decay=0.995
+  ep 01/45 | loss=0.5459 | acc=0.6744 bal=0.6744 auc=0.8098 tpr=0.4562 tnr=0.8925 (15.9s) *
+  ep 03/45 | loss=0.4372 | acc=0.7075 bal=0.7075 auc=0.8867 tpr=0.4412 tnr=0.9738 (13.3s) *
+  ep 05/45 | loss=0.3796 | acc=0.5325 bal=0.5325 auc=0.9200 tpr=0.9988 tnr=0.0663 (13.3s)
+  ep 07/45 | loss=0.3503 | acc=0.7244 bal=0.7244 auc=0.9504 tpr=0.9888 tnr=0.4600 (13.0s) *
+  ep 08/45 | loss=0.3398 | acc=0.7569 bal=0.7569 auc=0.9526 tpr=0.9875 tnr=0.5262 (13.1s) *
+  ep 10/45 | loss=0.3327 | acc=0.7475 bal=0.7475 auc=0.9585 tpr=0.9962 tnr=0.4988 (13.0s)
+  ep 12/45 | loss=0.3113 | acc=0.8650 bal=0.8650 auc=0.9757 tpr=0.9875 tnr=0.7425 (13.2s) *
+  ep 15/45 | loss=0.2891 | acc=0.7306 bal=0.7306 auc=0.9650 tpr=0.9975 tnr=0.4637 (13.3s)
+  ep 18/45 | loss=0.2842 | acc=0.9263 bal=0.9263 auc=0.9833 tpr=0.9550 tnr=0.8975 (13.1s) *
+  ep 20/45 | loss=0.2632 | acc=0.7844 bal=0.7844 auc=0.9725 tpr=0.9975 tnr=0.5713 (13.0s)
+  ep 22/45 | loss=0.2643 | acc=0.9375 bal=0.9375 auc=0.9882 tpr=0.9688 tnr=0.9062 (12.9s) *
+  ep 25/45 | loss=0.2409 | acc=0.8762 bal=0.8762 auc=0.9803 tpr=0.9938 tnr=0.7588 (12.9s)
+  ep 30/45 | loss=0.2214 | acc=0.8344 bal=0.8344 auc=0.9827 tpr=0.9975 tnr=0.6713 (13.1s)
+  ep 33/45 | loss=0.2136 | acc=0.9575 bal=0.9575 auc=0.9938 tpr=0.9788 tnr=0.9363 (13.1s) *
+  ep 35/45 | loss=0.2051 | acc=0.9294 bal=0.9294 auc=0.9905 tpr=0.9875 tnr=0.8712 (12.9s)
+  ep 40/45 | loss=0.1880 | acc=0.9213 bal=0.9213 auc=0.9898 tpr=0.9938 tnr=0.8488 (13.3s)
+  ep 45/45 | loss=0.1802 | acc=0.8750 bal=0.8750 auc=0.9842 tpr=0.9962 tnr=0.7538 (13.3s)
+DONE [fold0/freq_ycbcr_ae3] best_ep=33 | clean bal=0.9575 auc=0.9938 | q60 bal=0.8850 | res75+q60 bal=0.8037 | total=602.3s

@@ -1,0 +1,25 @@
+[fold0/r50_full_npr_ae3] model=resnet50_npr aug=native_jpeg train=6400 val=1600 device=cuda
+  AE hard-neg pools loaded: [3200, 3200, 3200] (ae_prob=0.4)
+  Params: 23.56M
+  Using EMA decay=0.995
+  ep 01/45 | loss=0.7218 | acc=0.5563 bal=0.5562 auc=0.5556 tpr=0.5225 tnr=0.5900 (41.4s) *
+  ep 05/45 | loss=0.4279 | acc=0.5000 bal=0.5000 auc=0.3267 tpr=0.0000 tnr=1.0000 (36.8s)
+  ep 10/45 | loss=0.3239 | acc=0.5006 bal=0.5006 auc=0.7517 tpr=1.0000 tnr=0.0013 (36.8s)
+  ep 13/45 | loss=0.2897 | acc=0.6650 bal=0.6650 auc=0.9105 tpr=0.9988 tnr=0.3312 (37.1s) *
+  ep 14/45 | loss=0.2876 | acc=0.7087 bal=0.7087 auc=0.9516 tpr=1.0000 tnr=0.4175 (37.1s) *
+  ep 15/45 | loss=0.2782 | acc=0.7169 bal=0.7169 auc=0.9557 tpr=1.0000 tnr=0.4338 (36.9s) *
+  ep 16/45 | loss=0.2622 | acc=0.9550 bal=0.9550 auc=0.9889 tpr=0.9650 tnr=0.9450 (36.9s) *
+  ep 20/45 | loss=0.2442 | acc=0.8650 bal=0.8650 auc=0.9706 tpr=0.9950 tnr=0.7350 (37.0s)
+  ep 22/45 | loss=0.2390 | acc=0.9637 bal=0.9637 auc=0.9920 tpr=0.9838 tnr=0.9437 (37.0s) *
+  ep 23/45 | loss=0.2428 | acc=0.9650 bal=0.9650 auc=0.9939 tpr=0.9625 tnr=0.9675 (36.9s) *
+  ep 24/45 | loss=0.2260 | acc=0.9688 bal=0.9688 auc=0.9941 tpr=0.9613 tnr=0.9762 (37.0s) *
+  ep 25/45 | loss=0.2321 | acc=0.9413 bal=0.9413 auc=0.9906 tpr=0.9938 tnr=0.8888 (37.0s)
+  ep 28/45 | loss=0.2157 | acc=0.9700 bal=0.9700 auc=0.9949 tpr=0.9613 tnr=0.9788 (36.9s) *
+  ep 30/45 | loss=0.2132 | acc=0.9619 bal=0.9619 auc=0.9930 tpr=0.9363 tnr=0.9875 (36.7s)
+  ep 35/45 | loss=0.1980 | acc=0.9725 bal=0.9725 auc=0.9947 tpr=0.9613 tnr=0.9838 (36.9s) *
+  ep 36/45 | loss=0.1974 | acc=0.9731 bal=0.9731 auc=0.9950 tpr=0.9725 tnr=0.9738 (36.8s) *
+  ep 37/45 | loss=0.1954 | acc=0.9750 bal=0.9750 auc=0.9961 tpr=0.9712 tnr=0.9788 (36.8s) *
+  ep 40/45 | loss=0.1875 | acc=0.9744 bal=0.9744 auc=0.9956 tpr=0.9738 tnr=0.9750 (36.5s)
+  ep 42/45 | loss=0.1768 | acc=0.9769 bal=0.9769 auc=0.9963 tpr=0.9812 tnr=0.9725 (36.4s) *
+  ep 45/45 | loss=0.1825 | acc=0.9744 bal=0.9744 auc=0.9962 tpr=0.9712 tnr=0.9775 (36.4s)
+DONE [fold0/r50_full_npr_ae3] best_ep=42 | clean bal=0.9769 auc=0.9963 | q60 bal=0.9300 | res75+q60 bal=0.9094 | total=1674.7s

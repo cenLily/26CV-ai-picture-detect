@@ -1,0 +1,10 @@
+[AE-bilinear] Real train=3200, Real val=800, epochs=25
+  Params: 0.261M
+  ep 01/25 | loss=0.10613 | val_psnr=21.94 dB (best=21.94) (26.1s)
+  ep 05/25 | loss=0.06864 | val_psnr=25.12 dB (best=25.12) (23.3s)
+  ep 10/25 | loss=0.05821 | val_psnr=26.02 dB (best=27.56) (23.3s)
+  ep 15/25 | loss=0.05248 | val_psnr=28.50 dB (best=29.03) (23.4s)
+  ep 20/25 | loss=0.04866 | val_psnr=30.34 dB (best=30.34) (23.4s)
+  ep 25/25 | loss=0.04643 | val_psnr=30.81 dB (best=30.85) (23.2s)
+  Saving 3200 reconstructed Real train PNGs to /datadrive1/v-xyan/CV-final/outputs/batch2/ae_recon_fold0/bilinear...
+DONE [AE-bilinear] best_ep=24 val_psnr=30.85 dB total=630.5s

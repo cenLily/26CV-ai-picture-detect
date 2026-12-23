@@ -1,0 +1,11 @@
+export ROOT=/datadrive1/v-xyan/CV-final
+export TMPDIR="$ROOT/.cache/tmp"
+export PIP_CACHE_DIR="$ROOT/.cache/pip"
+export UV_CACHE_DIR="$ROOT/.cache/uv"
+export UV_PYTHON_INSTALL_DIR="$ROOT/.cache/uv-python"
+export HF_HOME="$ROOT/.cache/hf"
+export TORCH_HOME="$ROOT/.cache/torch"
+export MPLCONFIGDIR="$ROOT/.cache/matplotlib"
+export XDG_CACHE_HOME="$ROOT/.cache/xdg"
+export CONDA_PKGS_DIRS="$ROOT/.cache/conda_pkgs"
+export PATH="$ROOT/.venv/bin:$PATH"

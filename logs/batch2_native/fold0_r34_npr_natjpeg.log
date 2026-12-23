@@ -1,0 +1,29 @@
+[fold0/r34_npr_natjpeg] model=resnet34_npr aug=native_jpeg train=6400 val=1600 device=cuda
+  Params: 21.33M
+  Using EMA decay=0.995
+  ep 01/45 | loss=0.6970 | acc=0.4994 bal=0.4994 auc=0.5855 tpr=0.9988 tnr=0.0000 (31.1s) *
+  ep 02/45 | loss=0.6887 | acc=0.5000 bal=0.5000 auc=0.5145 tpr=1.0000 tnr=0.0000 (27.6s) *
+  ep 05/45 | loss=0.4410 | acc=0.5000 bal=0.5000 auc=0.4226 tpr=1.0000 tnr=0.0000 (27.4s)
+  ep 07/45 | loss=0.3750 | acc=0.5019 bal=0.5019 auc=0.9180 tpr=0.9988 tnr=0.0050 (27.4s) *
+  ep 08/45 | loss=0.3724 | acc=0.5563 bal=0.5563 auc=0.8564 tpr=0.9975 tnr=0.1150 (27.3s) *
+  ep 09/45 | loss=0.3504 | acc=0.7094 bal=0.7094 auc=0.9154 tpr=0.9950 tnr=0.4238 (27.5s) *
+  ep 10/45 | loss=0.3421 | acc=0.7156 bal=0.7156 auc=0.9459 tpr=0.9975 tnr=0.4338 (27.4s) *
+  ep 12/45 | loss=0.3033 | acc=0.7669 bal=0.7669 auc=0.9641 tpr=0.9988 tnr=0.5350 (27.2s) *
+  ep 13/45 | loss=0.3016 | acc=0.8731 bal=0.8731 auc=0.9568 tpr=0.8313 tnr=0.9150 (27.4s) *
+  ep 14/45 | loss=0.2903 | acc=0.8975 bal=0.8975 auc=0.9792 tpr=0.9875 tnr=0.8075 (27.4s) *
+  ep 15/45 | loss=0.2783 | acc=0.9231 bal=0.9231 auc=0.9792 tpr=0.9213 tnr=0.9250 (27.4s) *
+  ep 16/45 | loss=0.2780 | acc=0.9369 bal=0.9369 auc=0.9869 tpr=0.9487 tnr=0.9250 (27.2s) *
+  ep 19/45 | loss=0.2550 | acc=0.9606 bal=0.9606 auc=0.9920 tpr=0.9725 tnr=0.9487 (27.3s) *
+  ep 20/45 | loss=0.2478 | acc=0.9581 bal=0.9581 auc=0.9909 tpr=0.9650 tnr=0.9513 (27.5s)
+  ep 24/45 | loss=0.2304 | acc=0.9606 bal=0.9606 auc=0.9937 tpr=0.9600 tnr=0.9613 (27.5s) *
+  ep 25/45 | loss=0.2332 | acc=0.9688 bal=0.9688 auc=0.9952 tpr=0.9725 tnr=0.9650 (27.4s) *
+  ep 29/45 | loss=0.2137 | acc=0.9750 bal=0.9750 auc=0.9960 tpr=0.9725 tnr=0.9775 (27.4s) *
+  ep 30/45 | loss=0.2105 | acc=0.9688 bal=0.9688 auc=0.9946 tpr=0.9762 tnr=0.9613 (27.6s)
+  ep 35/45 | loss=0.1970 | acc=0.9550 bal=0.9550 auc=0.9954 tpr=0.9925 tnr=0.9175 (27.5s)
+  ep 36/45 | loss=0.1952 | acc=0.9775 bal=0.9775 auc=0.9951 tpr=0.9762 tnr=0.9788 (27.6s) *
+  ep 40/45 | loss=0.1802 | acc=0.9756 bal=0.9756 auc=0.9968 tpr=0.9838 tnr=0.9675 (27.3s)
+  ep 41/45 | loss=0.1794 | acc=0.9781 bal=0.9781 auc=0.9969 tpr=0.9838 tnr=0.9725 (27.3s) *
+  ep 42/45 | loss=0.1787 | acc=0.9794 bal=0.9794 auc=0.9965 tpr=0.9775 tnr=0.9812 (27.5s) *
+  ep 44/45 | loss=0.1779 | acc=0.9794 bal=0.9794 auc=0.9970 tpr=0.9775 tnr=0.9812 (27.5s) *
+  ep 45/45 | loss=0.1803 | acc=0.9781 bal=0.9781 auc=0.9968 tpr=0.9862 tnr=0.9700 (27.5s)
+DONE [fold0/r34_npr_natjpeg] best_ep=44 | clean bal=0.9794 auc=0.997 | q60 bal=0.9431 | res75+q60 bal=0.8994 | total=1254.2s

@@ -1,0 +1,15 @@
+[fold0/convnext_antishortcut] model=convnext_tiny aug=antishortcut train=6400 val=1600 device=cuda
+  Params: 27.82M
+  ep 01/40 | loss=0.7512 | acc=0.5275 bal=0.5275 auc=0.5410 tpr=0.3750 tnr=0.6800 (49.5s) *
+  ep 05/40 | loss=0.6957 | acc=0.5006 bal=0.5006 auc=0.5141 tpr=0.0013 tnr=1.0000 (33.3s)
+  ep 10/40 | loss=0.6937 | acc=0.5081 bal=0.5081 auc=0.5221 tpr=0.0425 tnr=0.9738 (33.5s)
+  ep 15/40 | loss=0.6943 | acc=0.5000 bal=0.5000 auc=0.4975 tpr=1.0000 tnr=0.0000 (33.4s)
+  ep 20/40 | loss=0.6928 | acc=0.5356 bal=0.5356 auc=0.5252 tpr=0.3775 tnr=0.6937 (33.3s) *
+  ep 23/40 | loss=0.6930 | acc=0.5469 bal=0.5469 auc=0.5776 tpr=0.5975 tnr=0.4963 (33.3s) *
+  ep 25/40 | loss=0.6888 | acc=0.5519 bal=0.5519 auc=0.5773 tpr=0.2963 tnr=0.8075 (33.4s) *
+  ep 27/40 | loss=0.6821 | acc=0.5575 bal=0.5575 auc=0.5857 tpr=0.2437 tnr=0.8712 (33.5s) *
+  ep 28/40 | loss=0.6812 | acc=0.5731 bal=0.5731 auc=0.5895 tpr=0.4637 tnr=0.6825 (33.5s) *
+  ep 30/40 | loss=0.6807 | acc=0.5700 bal=0.5700 auc=0.5970 tpr=0.3800 tnr=0.7600 (33.4s)
+  ep 35/40 | loss=0.6780 | acc=0.5731 bal=0.5731 auc=0.6110 tpr=0.2687 tnr=0.8775 (33.7s) *
+  ep 40/40 | loss=0.6743 | acc=0.5719 bal=0.5719 auc=0.6128 tpr=0.2800 tnr=0.8638 (33.6s)
+DONE [fold0/convnext_antishortcut] best_ep=35 | clean bal=0.5731 auc=0.611 | q60 bal=0.5706 | res75+q60 bal=0.5687 | total=1368.7s

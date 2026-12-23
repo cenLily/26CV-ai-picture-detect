@@ -1,0 +1,22 @@
+[fold0/r34_antishortcut] model=resnet34_nostride aug=antishortcut train=6400 val=1600 device=cuda
+  Params: 21.33M
+  ep 01/40 | loss=0.7109 | acc=0.5931 bal=0.5931 auc=0.6039 tpr=0.4275 tnr=0.7588 (30.9s) *
+  ep 02/40 | loss=0.6884 | acc=0.6512 bal=0.6512 auc=0.6899 tpr=0.6587 tnr=0.6438 (27.9s) *
+  ep 05/40 | loss=0.6752 | acc=0.6262 bal=0.6262 auc=0.6656 tpr=0.6262 tnr=0.6262 (27.5s)
+  ep 08/40 | loss=0.6523 | acc=0.6575 bal=0.6575 auc=0.7174 tpr=0.7262 tnr=0.5887 (27.2s) *
+  ep 10/40 | loss=0.6347 | acc=0.7000 bal=0.7000 auc=0.7766 tpr=0.7937 tnr=0.6062 (27.3s) *
+  ep 11/40 | loss=0.6189 | acc=0.7444 bal=0.7444 auc=0.8267 tpr=0.7163 tnr=0.7725 (27.3s) *
+  ep 14/40 | loss=0.5972 | acc=0.7662 bal=0.7662 auc=0.8342 tpr=0.8287 tnr=0.7037 (27.3s) *
+  ep 15/40 | loss=0.5898 | acc=0.8225 bal=0.8225 auc=0.8995 tpr=0.7600 tnr=0.8850 (27.4s) *
+  ep 19/40 | loss=0.5528 | acc=0.8581 bal=0.8581 auc=0.9352 tpr=0.8712 tnr=0.8450 (27.2s) *
+  ep 20/40 | loss=0.5454 | acc=0.8694 bal=0.8694 auc=0.9424 tpr=0.9163 tnr=0.8225 (27.4s) *
+  ep 21/40 | loss=0.5354 | acc=0.8788 bal=0.8787 auc=0.9480 tpr=0.8862 tnr=0.8712 (27.1s) *
+  ep 22/40 | loss=0.5176 | acc=0.8788 bal=0.8788 auc=0.9467 tpr=0.8888 tnr=0.8688 (27.2s) *
+  ep 23/40 | loss=0.5184 | acc=0.8969 bal=0.8969 auc=0.9619 tpr=0.9113 tnr=0.8825 (27.5s) *
+  ep 25/40 | loss=0.5064 | acc=0.8700 bal=0.8700 auc=0.9572 tpr=0.9500 tnr=0.7900 (27.4s)
+  ep 27/40 | loss=0.4902 | acc=0.9050 bal=0.9050 auc=0.9716 tpr=0.8825 tnr=0.9275 (27.3s) *
+  ep 30/40 | loss=0.4817 | acc=0.9187 bal=0.9187 auc=0.9713 tpr=0.9062 tnr=0.9313 (27.3s) *
+  ep 34/40 | loss=0.4529 | acc=0.9225 bal=0.9225 auc=0.9761 tpr=0.9325 tnr=0.9125 (27.4s) *
+  ep 35/40 | loss=0.4463 | acc=0.9237 bal=0.9238 auc=0.9758 tpr=0.9175 tnr=0.9300 (27.2s) *
+  ep 40/40 | loss=0.4328 | acc=0.9137 bal=0.9138 auc=0.9767 tpr=0.9513 tnr=0.8762 (27.5s)
+DONE [fold0/r34_antishortcut] best_ep=35 | clean bal=0.9238 auc=0.9758 | q60 bal=0.8944 | res75+q60 bal=0.8250 | total=1112.4s

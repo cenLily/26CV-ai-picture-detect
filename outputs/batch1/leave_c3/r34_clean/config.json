@@ -1,0 +1,15 @@
+{
+  "exp_name": "r34_clean",
+  "model": "resnet34_nostride",
+  "aug": "clean",
+  "split": "leave_c3",
+  "epochs": 40,
+  "batch_size": 64,
+  "lr": 0.001,
+  "weight_decay": 0.02,
+  "seed": 42,
+  "num_workers": 8,
+  "real_centric_weight": 0.0,
+  "out_root": "/datadrive1/v-xyan/CV-final/outputs/batch1",
+  "smoke": false
+}

@@ -1,0 +1,21 @@
+[fold0/r34_clean] model=resnet34_nostride aug=clean train=6400 val=1600 device=cuda
+  Params: 21.33M
+  ep 01/40 | loss=0.7042 | acc=0.6025 bal=0.6025 auc=0.6229 tpr=0.7450 tnr=0.4600 (30.3s) *
+  ep 03/40 | loss=0.6417 | acc=0.6462 bal=0.6462 auc=0.7047 tpr=0.5725 tnr=0.7200 (26.9s) *
+  ep 04/40 | loss=0.5922 | acc=0.7850 bal=0.7850 auc=0.8650 tpr=0.6937 tnr=0.8762 (26.9s) *
+  ep 05/40 | loss=0.4506 | acc=0.7731 bal=0.7731 auc=0.9091 tpr=0.9563 tnr=0.5900 (26.7s)
+  ep 07/40 | loss=0.3205 | acc=0.9387 bal=0.9387 auc=0.9820 tpr=0.9287 tnr=0.9487 (26.7s) *
+  ep 08/40 | loss=0.2832 | acc=0.9394 bal=0.9394 auc=0.9834 tpr=0.9250 tnr=0.9537 (26.6s) *
+  ep 10/40 | loss=0.2384 | acc=0.8581 bal=0.8581 auc=0.9837 tpr=0.7250 tnr=0.9912 (26.7s)
+  ep 11/40 | loss=0.2298 | acc=0.9513 bal=0.9512 auc=0.9893 tpr=0.9450 tnr=0.9575 (26.6s) *
+  ep 15/40 | loss=0.1995 | acc=0.9681 bal=0.9681 auc=0.9936 tpr=0.9688 tnr=0.9675 (26.7s) *
+  ep 18/40 | loss=0.1796 | acc=0.9700 bal=0.9700 auc=0.9951 tpr=0.9925 tnr=0.9475 (26.6s) *
+  ep 19/40 | loss=0.1746 | acc=0.9756 bal=0.9756 auc=0.9975 tpr=0.9725 tnr=0.9788 (26.7s) *
+  ep 20/40 | loss=0.1759 | acc=0.9519 bal=0.9519 auc=0.9955 tpr=0.9113 tnr=0.9925 (26.7s)
+  ep 23/40 | loss=0.1560 | acc=0.9769 bal=0.9769 auc=0.9963 tpr=0.9825 tnr=0.9712 (26.8s) *
+  ep 25/40 | loss=0.1481 | acc=0.9731 bal=0.9731 auc=0.9956 tpr=0.9988 tnr=0.9475 (26.6s)
+  ep 28/40 | loss=0.1371 | acc=0.9800 bal=0.9800 auc=0.9981 tpr=0.9850 tnr=0.9750 (26.7s) *
+  ep 30/40 | loss=0.1333 | acc=0.9819 bal=0.9819 auc=0.9978 tpr=0.9875 tnr=0.9762 (26.7s) *
+  ep 35/40 | loss=0.1271 | acc=0.9788 bal=0.9788 auc=0.9968 tpr=0.9938 tnr=0.9637 (26.6s)
+  ep 40/40 | loss=0.1248 | acc=0.9806 bal=0.9806 auc=0.9980 tpr=0.9950 tnr=0.9663 (26.8s)
+DONE [fold0/r34_clean] best_ep=30 | clean bal=0.9819 auc=0.9978 | q60 bal=0.6450 | res75+q60 bal=0.6131 | total=1086.2s

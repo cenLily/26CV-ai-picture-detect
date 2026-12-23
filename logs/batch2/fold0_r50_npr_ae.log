@@ -1,0 +1,8 @@
+[fold0/r50_npr_ae] model=resnet50_npr aug=antishortcut train=6400 val=1600 device=cuda
+  AE hard-neg pools loaded: [3200, 3200] (ae_prob=0.25)
+  Params: 23.56M
+  Using EMA decay=0.995
+  ep 01/60 | loss=0.7318 | acc=0.5400 bal=0.5400 auc=0.5479 tpr=0.2013 tnr=0.8788 (42.0s) *
+  ep 05/60 | loss=0.6921 | acc=0.5000 bal=0.5000 auc=0.5348 tpr=1.0000 tnr=0.0000 (37.1s)
+  ep 10/60 | loss=0.5804 | acc=0.5000 bal=0.5000 auc=0.5741 tpr=1.0000 tnr=0.0000 (37.1s)
+  ep 12/60 | loss=0.5704 | acc=0.7775 bal=0.7775 auc=0.8886 tpr=0.9800 tnr=0.5750 (36.8s) *

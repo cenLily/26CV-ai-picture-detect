@@ -1,0 +1,24 @@
+[fold0/r34_npr_natjpeg_ae] model=resnet34_npr aug=native_jpeg train=6400 val=1600 device=cuda
+  AE hard-neg pools loaded: [3200, 3200] (ae_prob=0.25)
+  Params: 21.33M
+  Using EMA decay=0.995
+  ep 01/45 | loss=0.7100 | acc=0.5000 bal=0.5000 auc=0.5667 tpr=1.0000 tnr=0.0000 (31.2s) *
+  ep 02/45 | loss=0.6125 | acc=0.5038 bal=0.5038 auc=0.5607 tpr=0.0075 tnr=1.0000 (27.8s) *
+  ep 05/45 | loss=0.3921 | acc=0.5000 bal=0.5000 auc=0.5470 tpr=1.0000 tnr=0.0000 (27.9s)
+  ep 10/45 | loss=0.3123 | acc=0.7681 bal=0.7681 auc=0.9556 tpr=1.0000 tnr=0.5363 (27.7s) *
+  ep 11/45 | loss=0.2864 | acc=0.8888 bal=0.8887 auc=0.9733 tpr=0.8300 tnr=0.9475 (27.7s) *
+  ep 13/45 | loss=0.2812 | acc=0.9300 bal=0.9300 auc=0.9818 tpr=0.9475 tnr=0.9125 (27.8s) *
+  ep 15/45 | loss=0.2637 | acc=0.8356 bal=0.8356 auc=0.9864 tpr=0.9975 tnr=0.6737 (27.7s)
+  ep 16/45 | loss=0.2651 | acc=0.9419 bal=0.9419 auc=0.9894 tpr=0.9650 tnr=0.9187 (27.5s) *
+  ep 18/45 | loss=0.2565 | acc=0.9569 bal=0.9569 auc=0.9931 tpr=0.9550 tnr=0.9587 (27.8s) *
+  ep 20/45 | loss=0.2451 | acc=0.9225 bal=0.9225 auc=0.9916 tpr=0.9938 tnr=0.8512 (27.6s)
+  ep 22/45 | loss=0.2372 | acc=0.9712 bal=0.9712 auc=0.9958 tpr=0.9812 tnr=0.9613 (27.7s) *
+  ep 25/45 | loss=0.2250 | acc=0.9544 bal=0.9544 auc=0.9955 tpr=0.9912 tnr=0.9175 (27.8s)
+  ep 26/45 | loss=0.2184 | acc=0.9738 bal=0.9738 auc=0.9962 tpr=0.9850 tnr=0.9625 (27.7s) *
+  ep 30/45 | loss=0.2018 | acc=0.9644 bal=0.9644 auc=0.9961 tpr=0.9425 tnr=0.9862 (27.9s)
+  ep 31/45 | loss=0.2014 | acc=0.9788 bal=0.9788 auc=0.9968 tpr=0.9825 tnr=0.9750 (28.1s) *
+  ep 35/45 | loss=0.1916 | acc=0.9744 bal=0.9744 auc=0.9965 tpr=0.9825 tnr=0.9663 (27.9s)
+  ep 40/45 | loss=0.1742 | acc=0.9769 bal=0.9769 auc=0.9966 tpr=0.9738 tnr=0.9800 (28.0s)
+  ep 41/45 | loss=0.1787 | acc=0.9806 bal=0.9806 auc=0.9970 tpr=0.9825 tnr=0.9788 (27.8s) *
+  ep 45/45 | loss=0.1764 | acc=0.9812 bal=0.9812 auc=0.9971 tpr=0.9838 tnr=0.9788 (27.7s) *
+DONE [fold0/r34_npr_natjpeg_ae] best_ep=45 | clean bal=0.9812 auc=0.9971 | q60 bal=0.9500 | res75+q60 bal=0.9387 | total=1267.0s

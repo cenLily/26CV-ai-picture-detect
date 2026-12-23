@@ -1,0 +1,60 @@
+{
+  "split": "leave_c2",
+  "exp_name": "r34_clean",
+  "model": "resnet34_nostride",
+  "aug": "clean",
+  "params_m": 21.33,
+  "epochs": 40,
+  "best_epoch": 24,
+  "total_sec": 1123.5,
+  "results": {
+    "clean": {
+      "acc": 0.7198,
+      "bal_acc": 0.8053,
+      "auroc": 0.8713,
+      "fake_recall": 0.6809,
+      "real_spec": 0.9296,
+      "pred_fake_rate": 0.5856,
+      "per_cluster": {
+        "C2": {
+          "n": 1274,
+          "acc": 0.7198,
+          "fake_n": 1075,
+          "fake_recall": 0.6809
+        }
+      }
+    },
+    "jpeg60": {
+      "acc": 0.6994,
+      "bal_acc": 0.5004,
+      "auroc": 0.5032,
+      "fake_recall": 0.7898,
+      "real_spec": 0.2111,
+      "pred_fake_rate": 0.7896,
+      "per_cluster": {
+        "C2": {
+          "n": 1274,
+          "acc": 0.6994,
+          "fake_n": 1075,
+          "fake_recall": 0.7898
+        }
+      }
+    },
+    "resize75_q60": {
+      "acc": 0.7151,
+      "bal_acc": 0.4913,
+      "auroc": 0.4974,
+      "fake_recall": 0.8167,
+      "real_spec": 0.1658,
+      "pred_fake_rate": 0.8195,
+      "per_cluster": {
+        "C2": {
+          "n": 1274,
+          "acc": 0.7151,
+          "fake_n": 1075,
+          "fake_recall": 0.8167
+        }
+      }
+    }
+  }
+}

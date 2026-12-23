@@ -1,0 +1,24 @@
+[leave_c2/r34_npr_antishortcut] model=resnet34_npr aug=antishortcut train=6726 val=1274 device=cuda
+  Params: 21.33M
+  ep 01/40 | loss=0.6942 | acc=0.3069 bal=0.4665 auc=0.4658 tpr=0.2344 tnr=0.6985 (32.8s) *
+  ep 02/40 | loss=0.6695 | acc=0.3524 bal=0.4811 auc=0.4944 tpr=0.2940 tnr=0.6683 (28.8s) *
+  ep 03/40 | loss=0.6661 | acc=0.6444 bal=0.4965 auc=0.5068 tpr=0.7116 tnr=0.2814 (28.7s) *
+  ep 04/40 | loss=0.6629 | acc=0.5369 bal=0.5086 auc=0.5317 tpr=0.5498 tnr=0.4673 (28.9s) *
+  ep 05/40 | loss=0.6440 | acc=0.3540 bal=0.4759 auc=0.4902 tpr=0.2986 tnr=0.6533 (28.7s)
+  ep 06/40 | loss=0.6368 | acc=0.6429 bal=0.5222 auc=0.5073 tpr=0.6977 tnr=0.3467 (28.7s) *
+  ep 10/40 | loss=0.5959 | acc=0.4301 bal=0.5272 auc=0.5254 tpr=0.3860 tnr=0.6683 (28.7s) *
+  ep 12/40 | loss=0.5767 | acc=0.6711 bal=0.5410 auc=0.5483 tpr=0.7302 tnr=0.3518 (28.8s) *
+  ep 15/40 | loss=0.5427 | acc=0.3516 bal=0.5421 auc=0.5536 tpr=0.2651 tnr=0.8191 (28.6s) *
+  ep 16/40 | loss=0.5333 | acc=0.4859 bal=0.5684 auc=0.6069 tpr=0.4484 tnr=0.6884 (28.6s) *
+  ep 20/40 | loss=0.4972 | acc=0.7033 bal=0.5621 auc=0.6361 tpr=0.7674 tnr=0.3568 (28.7s)
+  ep 21/40 | loss=0.4857 | acc=0.5000 bal=0.5952 auc=0.6374 tpr=0.4567 tnr=0.7337 (28.7s) *
+  ep 23/40 | loss=0.4807 | acc=0.5989 bal=0.6067 auc=0.6572 tpr=0.5953 tnr=0.6181 (28.7s) *
+  ep 25/40 | loss=0.4651 | acc=0.6907 bal=0.6038 auc=0.6438 tpr=0.7302 tnr=0.4774 (28.6s)
+  ep 27/40 | loss=0.4583 | acc=0.6782 bal=0.6353 auc=0.6713 tpr=0.6977 tnr=0.5729 (28.7s) *
+  ep 30/40 | loss=0.4352 | acc=0.6578 bal=0.6109 auc=0.6587 tpr=0.6791 tnr=0.5427 (28.6s)
+  ep 34/40 | loss=0.4140 | acc=0.7268 bal=0.6375 auc=0.6871 tpr=0.7674 tnr=0.5075 (28.7s) *
+  ep 35/40 | loss=0.4010 | acc=0.7527 bal=0.6549 auc=0.7047 tpr=0.7972 tnr=0.5126 (28.8s) *
+  ep 36/40 | loss=0.4071 | acc=0.7292 bal=0.6573 auc=0.6871 tpr=0.7619 tnr=0.5528 (28.7s) *
+  ep 39/40 | loss=0.4043 | acc=0.7512 bal=0.6581 auc=0.7016 tpr=0.7935 tnr=0.5226 (28.6s) *
+  ep 40/40 | loss=0.4022 | acc=0.7370 bal=0.6599 auc=0.6962 tpr=0.7721 tnr=0.5477 (28.8s) *
+DONE [leave_c2/r34_npr_antishortcut] best_ep=40 | clean bal=0.6599 auc=0.6962 | q60 bal=0.6424 | res75+q60 bal=0.6369 | total=1164.6s

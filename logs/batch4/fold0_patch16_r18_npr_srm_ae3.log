@@ -1,0 +1,29 @@
+[fold0/patch16_r18_npr_srm_ae3] model=patch16_r18_npr_srm aug=native_jpeg train=6400 val=1600 device=cuda
+  AE hard-neg pools loaded: [3200, 3200, 3200] (ae_prob=0.35)
+  Params: 11.26M
+  Using EMA decay=0.995
+  ep 01/45 | loss=0.7687 | acc=0.5025 bal=0.5025 auc=0.6023 tpr=0.9962 tnr=0.0088 (17.9s) *
+  ep 05/45 | loss=0.4305 | acc=0.5000 bal=0.5000 auc=0.9232 tpr=1.0000 tnr=0.0000 (14.7s)
+  ep 06/45 | loss=0.4228 | acc=0.6419 bal=0.6419 auc=0.9363 tpr=0.9988 tnr=0.2850 (14.9s) *
+  ep 08/45 | loss=0.3740 | acc=0.8438 bal=0.8438 auc=0.9749 tpr=0.9888 tnr=0.6987 (14.7s) *
+  ep 10/45 | loss=0.3675 | acc=0.8788 bal=0.8787 auc=0.9763 tpr=0.9800 tnr=0.7775 (14.7s) *
+  ep 11/45 | loss=0.3449 | acc=0.9331 bal=0.9331 auc=0.9842 tpr=0.9637 tnr=0.9025 (14.7s) *
+  ep 14/45 | loss=0.3327 | acc=0.9506 bal=0.9506 auc=0.9902 tpr=0.9738 tnr=0.9275 (14.8s) *
+  ep 15/45 | loss=0.3231 | acc=0.9537 bal=0.9537 auc=0.9904 tpr=0.9762 tnr=0.9313 (14.6s) *
+  ep 17/45 | loss=0.3134 | acc=0.9556 bal=0.9556 auc=0.9930 tpr=0.9788 tnr=0.9325 (14.7s) *
+  ep 18/45 | loss=0.3017 | acc=0.9581 bal=0.9581 auc=0.9934 tpr=0.9775 tnr=0.9387 (14.7s) *
+  ep 19/45 | loss=0.3050 | acc=0.9606 bal=0.9606 auc=0.9927 tpr=0.9750 tnr=0.9463 (14.6s) *
+  ep 20/45 | loss=0.2997 | acc=0.9644 bal=0.9644 auc=0.9944 tpr=0.9788 tnr=0.9500 (14.5s) *
+  ep 21/45 | loss=0.3018 | acc=0.9706 bal=0.9706 auc=0.9940 tpr=0.9712 tnr=0.9700 (14.5s) *
+  ep 23/45 | loss=0.2856 | acc=0.9731 bal=0.9731 auc=0.9954 tpr=0.9738 tnr=0.9725 (14.5s) *
+  ep 25/45 | loss=0.2763 | acc=0.9731 bal=0.9731 auc=0.9957 tpr=0.9663 tnr=0.9800 (14.8s) *
+  ep 26/45 | loss=0.2708 | acc=0.9731 bal=0.9731 auc=0.9958 tpr=0.9875 tnr=0.9587 (14.7s) *
+  ep 27/45 | loss=0.2734 | acc=0.9775 bal=0.9775 auc=0.9963 tpr=0.9825 tnr=0.9725 (14.8s) *
+  ep 30/45 | loss=0.2663 | acc=0.9669 bal=0.9669 auc=0.9966 tpr=0.9888 tnr=0.9450 (14.7s)
+  ep 33/45 | loss=0.2584 | acc=0.9800 bal=0.9800 auc=0.9972 tpr=0.9725 tnr=0.9875 (14.9s) *
+  ep 35/45 | loss=0.2496 | acc=0.9731 bal=0.9731 auc=0.9970 tpr=0.9563 tnr=0.9900 (14.8s)
+  ep 40/45 | loss=0.2424 | acc=0.9806 bal=0.9806 auc=0.9977 tpr=0.9762 tnr=0.9850 (14.7s) *
+  ep 43/45 | loss=0.2406 | acc=0.9819 bal=0.9819 auc=0.9980 tpr=0.9788 tnr=0.9850 (14.6s) *
+  ep 44/45 | loss=0.2361 | acc=0.9819 bal=0.9819 auc=0.9981 tpr=0.9800 tnr=0.9838 (14.6s) *
+  ep 45/45 | loss=0.2374 | acc=0.9819 bal=0.9819 auc=0.9981 tpr=0.9788 tnr=0.9850 (14.6s)
+DONE [fold0/patch16_r18_npr_srm_ae3] best_ep=44 | clean bal=0.9819 auc=0.9981 | q60 bal=0.9406 | res75+q60 bal=0.9269 | total=677.8s

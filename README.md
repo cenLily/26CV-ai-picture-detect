@@ -1,0 +1,79 @@
+# From-Scratch AI-Generated Image Detection
+
+> **100% trained from random initialization** (`weights=None` / `pretrained=False`), zero external data or pretrained weights.  
+> **Current Kaggle Public LB Best**: **0.75900** (single-fold `fold0` Multi-Scale `ResNet50 L2/L3/L4 + NPR/SRM + 3-AE` + unsupervised Otsu logit calibration), surpassing our previous V3 3-seed baseline (**0.74100**) and V4/V5 (**0.59600 / 0.59800**).
+
+## Key Scientific Findings
+
+1. **Shortcut Discovery via Forensic EDA** ([outputs/eda/forensic_spectra.png](outputs/eda/forensic_spectra.png), [outputs/eda/noise_umap_clusters.png](outputs/eda/noise_umap_clusters.png)):
+   - Although all 8,000 labeled images are stored as `512x512 RGB PNG`, **two 8x8 JPEG blockiness numbers alone (`block_h, block_v`) achieve 77.21% Acc / 0.782 AUROC** on the training set (Fake median `1.053` vs Real `1.010`).
+   - Real photos (ImageNet-1k style) exhibit a strong mid-frequency band hump around `r ≈ 0.22–0.25 cycles/px`; Fake images split into distinct noise clusters, notably **C2** (84.4% Fake, heavy JPEG blocking `1.092`, blurry 377 KB) and **C3** (81.3% Fake, sharp high-frequency energy, low blocking `1.026`, 638 KB).
+   - Unregularized `ResNet34` (`r34_clean`) hits **98.19%** on clean `fold0`, but collapses to **64.50%** on JPEG Q60 and **50.40% / 50.04%** (random chance) on unseen `leave_c3` / `leave_c2` under JPEG Q60!
+
+2. **Native-Resolution `native_jpeg` + NPR + From-Scratch Real-Only Autoencoders** ([outputs/batch2/batch2_native_summary.md](outputs/batch2/batch2_native_summary.md)):
+   - Destructive augmentations (strong resize + blur + spectral dropout) suppressed Kaggle precision (`b1_r34_npr`: 0.65000). Switching to **`native_jpeg`** (100% native `512x512` geometry + flips/rot90 + JPEG Q45–95 `p=0.50`) restored high precision (**92.8%**) and pushed single-fold `r50_npr_natjpeg_ae` to **0.70300**.
+   - **3 Color-Faithful Real-Only Autoencoders** trained solely on `fold0` Real training images (`deconv` 31.8 dB, `bilinear` 30.9 dB, `pixelshuffle` 32.0 dB; color-shifted `latent8x` caught by visual inspection and excluded) inject semantically identical neural-decoder hard negatives. On `fold0`, adding AE raised `Res75+Q60` balanced accuracy from **89.94% → 93.87%** (+32.56 pt over `r34_clean`!) with **zero resize augmentation**.
+
+3. **Restricted Receptive Field Depth Ablation & Unsupervised Otsu Logit Calibration** ([outputs/batch3/batch3_summary.md](outputs/batch3/batch3_summary.md)):
+   - Truncated `ResNet50-L2 + NPR + SRM + 3-AE` (only **1.53M** params!) achieves **0.9981 AUROC** on `fold0` (highest of all experiments) and **100.0%** Fake recall on sharp cluster C3.
+   - Across `test.zip`, cross-generator logit shift compresses most unseen fakes below `0.50` (`[0.00, 0.05)` holds 427 images; `0.10–1.00` holds 437). Unsupervised 1D Otsu thresholding in ensemble mean-logit space (`z >= -1.7435`, **zero test labels**) lifts `b3_ens4` from **0.68900 → 0.75900** (+7.0 pt!).
+
+## Kaggle Leaderboard Progression
+
+| Submission | Model / Calibration | Pred Fake (`/1000`) | Public LB |
+|---|---|---:|---:|
+| Old V4 / V5 | Prior iterations (dual-stream / proxy-cohort) | 118 / 106 | 0.59600 / 0.59800 |
+| Old V3 | 16-tile PatchNet (3-seed, 467K) | 279 | 0.74100 |
+| `b1_r34_npr.csv` | `fold0` ResNet34-NPR (`antishortcut` heavy aug) | 350 | 0.65000 |
+| `b1_ens_rgb_npr_tta.csv` | `fold0` RGB+NPR (`antishortcut` heavy aug) | 277 | 0.58300 |
+| `b2_r34_npr_natjpeg_ae_tta.csv` | `fold0` ResNet34-NPR + `native_jpeg` + 2-AE | 217 | 0.66300 |
+| `b2_ens3_npr_tta.csv` | `fold0` 3-model mix (incl. no-AE) | 198 | 0.65800 |
+| `b2_r50_npr_natjpeg_ae_tta.csv` | `fold0` ResNet50-NPR + `native_jpeg` + 2-AE | 237 | 0.70300 |
+| `b3_r50_l2_npr_ae3.csv` | `fold0` ResNet50-L2 (1.53M) + NPR + 3-AE | 200 | 0.65800 |
+| `b3_r50_l3_npr_ae3.csv` | `fold0` ResNet50-L3 (8.66M) + NPR + 3-AE | 226 | 0.68000 |
+| `b3_ens_l2_l4_tta.csv` | `fold0` L2-SRM + L4 ensemble (`thr=0.50`, ~97% prec) | 201 | 0.68900 |
+| `b3_ens4_rank_prior500.csv` | `fold0` Multi-Scale 4-model rank Top-500 | 500 | 0.73800 |
+| **`b3_ens4_logit_otsu359.csv`** | **`fold0` Multi-Scale 4-model logit Otsu** | **359** | **0.75900** |
+
+## Repository Structure
+
+```text
+├── env.sh                      # Remote environment & cache paths
+├── requirements.txt
+├── src/
+│   ├── eda.py                  # Forensic EDA (2D residual FFT, 8x8 blockiness, UMAP)
+│   ├── splits.py               # Stratified 5-fold + leave-C2 / leave-C3 splits
+│   ├── models.py               # ResNet34/50, L2/L3 truncated, DenseNet121, Freq-YCbCr, Patch16-R18
+│   ├── dataset.py              # Native 512x512 loader, native_jpeg/antishortcut, AE pool injection
+│   ├── train.py                # Unified bf16 training + EMA + RealCentric + patch loss
+│   ├── train_ae.py             # From-scratch Real-only Autoencoders (deconv/bilinear/pixelshuffle/latent8x)
+│   ├── infer_test.py           # Pure-forward test.zip inference with H-flip TTA
+│   ├── calibrate_prior.py      # Unsupervised prior-matching & 1D Otsu logit calibration
+│   ├── calibrate_grand.py      # Cross-family orthogonality correlation & grand ensemble
+│   └── summarize_batch{1..4}.py
+├── logs/                       # Complete EDA and training logs (Batch 1–4)
+└── outputs/
+    ├── eda/                    # Contact sheets, spectra, UMAP, summary.json
+    ├── batch1/                 # Batch 1 configs, histories, eval summaries & summary table
+    ├── batch2/                 # AE preview + Batch 2 native_jpeg summary
+    ├── batch2_native/          # Batch 2 native_jpeg configs, histories, eval summaries
+    ├── batch3/                 # 4-AE preview + Batch 3 configs, histories, eval summaries
+    └── submissions/            # Ready-to-upload Kaggle submission CSVs & probs
+```
+
+## Quick Reproduction
+
+```bash
+source env.sh
+python src/eda.py
+python src/splits.py
+python src/train_ae.py --decoder deconv --epochs 25
+python src/train_ae.py --decoder bilinear --epochs 25
+python src/train_ae.py --decoder pixelshuffle --epochs 30
+python src/train.py --exp_name r50_l2_npr_srm_ae3 --model resnet50_l2_npr_srm \
+  --aug native_jpeg --split fold0 --epochs 45 --ema_decay 0.995 \
+  --ae_dirs "outputs/batch2/ae_recon_fold0/deconv,outputs/batch2/ae_recon_fold0/bilinear,outputs/batch2/ae_recon_fold0/pixelshuffle" \
+  --ae_prob 0.40 --out_root outputs/batch3
+python src/infer_test.py --ckpts outputs/batch3/fold0/r50_l2_npr_srm_ae3/best.pt --tta --save_probs --out_csv outputs/submissions/b3_r50_l2_srm_ae3.csv
+python src/calibrate_prior.py
+```
