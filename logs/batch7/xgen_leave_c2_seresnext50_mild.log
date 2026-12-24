@@ -1,0 +1,25 @@
+[leave_c2/seresnext50_mild_ae3] model=seresnext50_npr_srm aug=native_mild train=6726 val=1274 device=cuda
+  AE hard-neg pools loaded: [3801, 3801, 3801] (ae_prob=0.35)
+  Params: 25.56M
+  Using EMA decay=0.995
+  ep 01/45 | loss=0.6075 | acc=0.8438 bal=0.5000 auc=0.5980 tpr=1.0000 tnr=0.0000 (58.2s) *
+  ep 03/45 | loss=0.4554 | acc=0.8438 bal=0.5000 auc=0.6208 tpr=1.0000 tnr=0.0000 (49.7s) *
+  ep 05/45 | loss=0.3160 | acc=0.8438 bal=0.5000 auc=0.6342 tpr=1.0000 tnr=0.0000 (49.7s) *
+  ep 06/45 | loss=0.3003 | acc=0.8438 bal=0.5000 auc=0.6382 tpr=1.0000 tnr=0.0000 (49.7s) *
+  ep 07/45 | loss=0.2905 | acc=0.8438 bal=0.5000 auc=0.6572 tpr=1.0000 tnr=0.0000 (49.5s) *
+  ep 08/45 | loss=0.2651 | acc=0.8446 bal=0.5025 auc=0.6628 tpr=1.0000 tnr=0.0050 (49.5s) *
+  ep 09/45 | loss=0.2695 | acc=0.8454 bal=0.5050 auc=0.6958 tpr=1.0000 tnr=0.0101 (49.6s) *
+  ep 10/45 | loss=0.2574 | acc=0.8532 bal=0.5302 auc=0.7280 tpr=1.0000 tnr=0.0603 (49.9s) *
+  ep 11/45 | loss=0.2414 | acc=0.8564 bal=0.5402 auc=0.7445 tpr=1.0000 tnr=0.0804 (49.5s) *
+  ep 12/45 | loss=0.2452 | acc=0.8571 bal=0.5427 auc=0.7781 tpr=1.0000 tnr=0.0854 (49.5s) *
+  ep 13/45 | loss=0.2327 | acc=0.8752 bal=0.6005 auc=0.8050 tpr=1.0000 tnr=0.2010 (49.6s) *
+  ep 14/45 | loss=0.2408 | acc=0.8901 bal=0.6523 auc=0.8218 tpr=0.9981 tnr=0.3065 (49.6s) *
+  ep 15/45 | loss=0.2265 | acc=0.8964 bal=0.6745 auc=0.8366 tpr=0.9972 tnr=0.3518 (49.4s) *
+  ep 16/45 | loss=0.2279 | acc=0.9082 bal=0.7715 auc=0.8772 tpr=0.9702 tnr=0.5729 (49.6s) *
+  ep 20/45 | loss=0.2042 | acc=0.9089 bal=0.7208 auc=0.8629 tpr=0.9944 tnr=0.4472 (49.4s)
+  ep 25/45 | loss=0.1971 | acc=0.9152 bal=0.7450 auc=0.8717 tpr=0.9926 tnr=0.4975 (49.6s)
+  ep 30/45 | loss=0.1773 | acc=0.9121 bal=0.7575 auc=0.8690 tpr=0.9823 tnr=0.5327 (49.4s)
+  ep 35/45 | loss=0.1702 | acc=0.9113 bal=0.7488 auc=0.8493 tpr=0.9851 tnr=0.5126 (49.4s)
+  ep 40/45 | loss=0.1600 | acc=0.9137 bal=0.7482 auc=0.8622 tpr=0.9888 tnr=0.5075 (49.5s)
+  ep 45/45 | loss=0.1577 | acc=0.9074 bal=0.7240 auc=0.8511 tpr=0.9907 tnr=0.4573 (49.6s)
+DONE [leave_c2/seresnext50_mild_ae3] best_ep=16 | clean bal=0.7715 auc=0.8772 | q60 bal=0.6817 | res75+q60 bal=0.6455 | total=2254.8s

@@ -1,0 +1,24 @@
+[fold0/seresnext50_rgb_mild_ae3] model=seresnext50_rgb aug=native_mild train=6400 val=1600 device=cuda
+  AE hard-neg pools loaded: [3200, 3200, 3200] (ae_prob=0.35)
+  Params: 25.56M
+  Using EMA decay=0.995
+  ep 01/45 | loss=0.6681 | acc=0.5062 bal=0.5062 auc=0.6096 tpr=0.9563 tnr=0.0563 (53.0s) *
+  ep 05/45 | loss=0.4244 | acc=0.5000 bal=0.5000 auc=0.7198 tpr=1.0000 tnr=0.0000 (45.6s)
+  ep 06/45 | loss=0.3694 | acc=0.5913 bal=0.5913 auc=0.8776 tpr=1.0000 tnr=0.1825 (45.8s) *
+  ep 09/45 | loss=0.3028 | acc=0.6238 bal=0.6238 auc=0.9632 tpr=1.0000 tnr=0.2475 (45.8s) *
+  ep 10/45 | loss=0.2924 | acc=0.9137 bal=0.9137 auc=0.9826 tpr=0.9762 tnr=0.8512 (45.6s) *
+  ep 13/45 | loss=0.2679 | acc=0.9494 bal=0.9494 auc=0.9907 tpr=0.9537 tnr=0.9450 (45.8s) *
+  ep 15/45 | loss=0.2647 | acc=0.7869 bal=0.7869 auc=0.9811 tpr=1.0000 tnr=0.5737 (45.7s)
+  ep 16/45 | loss=0.2455 | acc=0.9600 bal=0.9600 auc=0.9935 tpr=0.9613 tnr=0.9587 (45.8s) *
+  ep 17/45 | loss=0.2403 | acc=0.9613 bal=0.9612 auc=0.9930 tpr=0.9637 tnr=0.9587 (45.8s) *
+  ep 20/45 | loss=0.2220 | acc=0.9494 bal=0.9494 auc=0.9917 tpr=0.9888 tnr=0.9100 (45.8s)
+  ep 22/45 | loss=0.2155 | acc=0.9650 bal=0.9650 auc=0.9938 tpr=0.9650 tnr=0.9650 (45.7s) *
+  ep 25/45 | loss=0.2071 | acc=0.9656 bal=0.9656 auc=0.9954 tpr=0.9750 tnr=0.9563 (45.9s) *
+  ep 26/45 | loss=0.1995 | acc=0.9688 bal=0.9688 auc=0.9956 tpr=0.9663 tnr=0.9712 (45.7s) *
+  ep 28/45 | loss=0.1843 | acc=0.9694 bal=0.9694 auc=0.9957 tpr=0.9613 tnr=0.9775 (45.6s) *
+  ep 30/45 | loss=0.1817 | acc=0.9600 bal=0.9600 auc=0.9946 tpr=0.9250 tnr=0.9950 (45.8s)
+  ep 35/45 | loss=0.1683 | acc=0.9675 bal=0.9675 auc=0.9940 tpr=0.9475 tnr=0.9875 (45.7s)
+  ep 38/45 | loss=0.1541 | acc=0.9706 bal=0.9706 auc=0.9940 tpr=0.9537 tnr=0.9875 (45.6s) *
+  ep 40/45 | loss=0.1587 | acc=0.9706 bal=0.9706 auc=0.9945 tpr=0.9650 tnr=0.9762 (45.6s) *
+  ep 45/45 | loss=0.1551 | acc=0.9669 bal=0.9669 auc=0.9958 tpr=0.9712 tnr=0.9625 (45.6s)
+DONE [fold0/seresnext50_rgb_mild_ae3] best_ep=40 | clean bal=0.9706 auc=0.9945 | q60 bal=0.9500 | res75+q60 bal=0.9344 | total=2080.2s

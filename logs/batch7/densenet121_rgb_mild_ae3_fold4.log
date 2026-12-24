@@ -1,0 +1,27 @@
+[fold4/densenet121_rgb_mild_ae3] model=densenet121_rgb aug=native_mild train=6400 val=1600 device=cuda
+  AE hard-neg pools loaded: [3200, 3200, 3200] (ae_prob=0.35)
+  Params: 7.00M
+  Using EMA decay=0.995
+  ep 01/45 | loss=0.6821 | acc=0.5556 bal=0.5556 auc=0.6229 tpr=0.7963 tnr=0.3150 (51.0s) *
+  ep 05/45 | loss=0.4107 | acc=0.5000 bal=0.5000 auc=0.4864 tpr=1.0000 tnr=0.0000 (45.8s)
+  ep 10/45 | loss=0.3291 | acc=0.5088 bal=0.5088 auc=0.7723 tpr=1.0000 tnr=0.0175 (45.6s)
+  ep 12/45 | loss=0.3068 | acc=0.6512 bal=0.6512 auc=0.9184 tpr=1.0000 tnr=0.3025 (45.6s) *
+  ep 13/45 | loss=0.3024 | acc=0.7169 bal=0.7169 auc=0.9578 tpr=1.0000 tnr=0.4338 (45.6s) *
+  ep 15/45 | loss=0.2808 | acc=0.6625 bal=0.6625 auc=0.9550 tpr=1.0000 tnr=0.3250 (45.4s)
+  ep 16/45 | loss=0.2712 | acc=0.9275 bal=0.9275 auc=0.9872 tpr=0.9900 tnr=0.8650 (45.5s) *
+  ep 17/45 | loss=0.2781 | acc=0.9369 bal=0.9369 auc=0.9866 tpr=0.9825 tnr=0.8912 (45.6s) *
+  ep 20/45 | loss=0.2589 | acc=0.9331 bal=0.9331 auc=0.9894 tpr=0.9862 tnr=0.8800 (45.3s)
+  ep 22/45 | loss=0.2421 | acc=0.9625 bal=0.9625 auc=0.9919 tpr=0.9738 tnr=0.9513 (45.5s) *
+  ep 25/45 | loss=0.2245 | acc=0.9625 bal=0.9625 auc=0.9899 tpr=0.9513 tnr=0.9738 (45.5s)
+  ep 26/45 | loss=0.2319 | acc=0.9663 bal=0.9663 auc=0.9935 tpr=0.9637 tnr=0.9688 (45.8s) *
+  ep 27/45 | loss=0.2241 | acc=0.9675 bal=0.9675 auc=0.9934 tpr=0.9788 tnr=0.9563 (45.4s) *
+  ep 30/45 | loss=0.2095 | acc=0.9625 bal=0.9625 auc=0.9944 tpr=0.9525 tnr=0.9725 (45.6s)
+  ep 31/45 | loss=0.2166 | acc=0.9675 bal=0.9675 auc=0.9946 tpr=0.9825 tnr=0.9525 (45.7s) *
+  ep 33/45 | loss=0.2035 | acc=0.9719 bal=0.9719 auc=0.9942 tpr=0.9700 tnr=0.9738 (45.4s) *
+  ep 35/45 | loss=0.1967 | acc=0.9712 bal=0.9712 auc=0.9952 tpr=0.9712 tnr=0.9712 (45.5s)
+  ep 37/45 | loss=0.1934 | acc=0.9756 bal=0.9756 auc=0.9954 tpr=0.9825 tnr=0.9688 (45.6s) *
+  ep 40/45 | loss=0.1782 | acc=0.9731 bal=0.9731 auc=0.9961 tpr=0.9625 tnr=0.9838 (45.7s)
+  ep 43/45 | loss=0.1780 | acc=0.9762 bal=0.9763 auc=0.9961 tpr=0.9775 tnr=0.9750 (45.8s) *
+  ep 44/45 | loss=0.1793 | acc=0.9762 bal=0.9763 auc=0.9963 tpr=0.9788 tnr=0.9738 (45.9s) *
+  ep 45/45 | loss=0.1796 | acc=0.9738 bal=0.9738 auc=0.9965 tpr=0.9700 tnr=0.9775 (45.8s)
+DONE [fold4/densenet121_rgb_mild_ae3] best_ep=44 | clean bal=0.9763 auc=0.9963 | q60 bal=0.9244 | res75+q60 bal=0.9156 | total=2069.0s

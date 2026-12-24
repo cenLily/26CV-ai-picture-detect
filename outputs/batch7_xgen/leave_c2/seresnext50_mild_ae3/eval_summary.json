@@ -1,0 +1,60 @@
+{
+  "split": "leave_c2",
+  "exp_name": "seresnext50_mild_ae3",
+  "model": "seresnext50_npr_srm",
+  "aug": "native_mild",
+  "params_m": 25.56,
+  "epochs": 45,
+  "best_epoch": 16,
+  "total_sec": 2254.8,
+  "results": {
+    "clean": {
+      "acc": 0.9082,
+      "bal_acc": 0.7715,
+      "auroc": 0.8772,
+      "fake_recall": 0.9702,
+      "real_spec": 0.5729,
+      "pred_fake_rate": 0.8854,
+      "per_cluster": {
+        "C2": {
+          "n": 1274,
+          "acc": 0.9082,
+          "fake_n": 1075,
+          "fake_recall": 0.9702
+        }
+      }
+    },
+    "jpeg60": {
+      "acc": 0.5526,
+      "bal_acc": 0.6817,
+      "auroc": 0.8174,
+      "fake_recall": 0.494,
+      "real_spec": 0.8693,
+      "pred_fake_rate": 0.4372,
+      "per_cluster": {
+        "C2": {
+          "n": 1274,
+          "acc": 0.5526,
+          "fake_n": 1075,
+          "fake_recall": 0.494
+        }
+      }
+    },
+    "resize75_q60": {
+      "acc": 0.4639,
+      "bal_acc": 0.6455,
+      "auroc": 0.797,
+      "fake_recall": 0.3814,
+      "real_spec": 0.9095,
+      "pred_fake_rate": 0.3359,
+      "per_cluster": {
+        "C2": {
+          "n": 1274,
+          "acc": 0.4639,
+          "fake_n": 1075,
+          "fake_recall": 0.3814
+        }
+      }
+    }
+  }
+}

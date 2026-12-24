@@ -1,0 +1,23 @@
+[leave_c3/dn121_natjpeg_ae3] model=densenet121_npr_srm aug=native_jpeg train=7239 val=761 device=cuda
+  AE hard-neg pools loaded: [3858, 3858, 3858] (ae_prob=0.35)
+  Params: 7.01M
+  Using EMA decay=0.995
+  ep 01/45 | loss=0.5669 | acc=0.7280 bal=0.6456 auc=0.7177 tpr=0.7771 tnr=0.5141 (57.4s) *
+  ep 05/45 | loss=0.3144 | acc=0.8134 bal=0.5000 auc=0.6916 tpr=1.0000 tnr=0.0000 (51.0s)
+  ep 07/45 | loss=0.2965 | acc=0.8778 bal=0.6752 auc=0.9473 tpr=0.9984 tnr=0.3521 (51.0s) *
+  ep 10/45 | loss=0.2755 | acc=0.8817 bal=0.6858 auc=0.9734 tpr=0.9984 tnr=0.3732 (50.9s) *
+  ep 11/45 | loss=0.2763 | acc=0.8909 bal=0.7105 auc=0.9647 tpr=0.9984 tnr=0.4225 (50.9s) *
+  ep 13/45 | loss=0.2528 | acc=0.9317 bal=0.8305 auc=0.9844 tpr=0.9919 tnr=0.6690 (51.0s) *
+  ep 15/45 | loss=0.2453 | acc=0.9343 bal=0.8321 auc=0.9864 tpr=0.9952 tnr=0.6690 (51.0s) *
+  ep 16/45 | loss=0.2410 | acc=0.9580 bal=0.9009 auc=0.9871 tpr=0.9919 tnr=0.8099 (50.9s) *
+  ep 17/45 | loss=0.2385 | acc=0.9593 bal=0.9126 auc=0.9869 tpr=0.9871 tnr=0.8380 (51.0s) *
+  ep 18/45 | loss=0.2385 | acc=0.9553 bal=0.9481 auc=0.9859 tpr=0.9596 tnr=0.9366 (50.9s) *
+  ep 20/45 | loss=0.2269 | acc=0.9251 bal=0.8020 auc=0.9836 tpr=0.9984 tnr=0.6056 (51.0s)
+  ep 25/45 | loss=0.2170 | acc=0.9317 bal=0.9444 auc=0.9890 tpr=0.9241 tnr=0.9648 (50.8s)
+  ep 27/45 | loss=0.2209 | acc=0.9619 bal=0.9576 auc=0.9918 tpr=0.9645 tnr=0.9507 (50.9s) *
+  ep 30/45 | loss=0.2047 | acc=0.9553 bal=0.9590 auc=0.9919 tpr=0.9532 tnr=0.9648 (50.8s) *
+  ep 34/45 | loss=0.1948 | acc=0.9698 bal=0.9706 auc=0.9936 tpr=0.9693 tnr=0.9718 (50.6s) *
+  ep 35/45 | loss=0.1938 | acc=0.9632 bal=0.9394 auc=0.9915 tpr=0.9774 tnr=0.9014 (50.5s)
+  ep 40/45 | loss=0.1878 | acc=0.9645 bal=0.9511 auc=0.9934 tpr=0.9725 tnr=0.9296 (50.7s)
+  ep 45/45 | loss=0.1773 | acc=0.9685 bal=0.9426 auc=0.9926 tpr=0.9838 tnr=0.9014 (50.8s)
+DONE [leave_c3/dn121_natjpeg_ae3] best_ep=34 | clean bal=0.9706 auc=0.9936 | q60 bal=0.8480 | res75+q60 bal=0.8635 | total=2305.3s

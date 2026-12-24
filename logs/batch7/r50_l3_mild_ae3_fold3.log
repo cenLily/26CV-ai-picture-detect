@@ -1,0 +1,27 @@
+[fold3/r50_l3_mild_ae3] model=resnet50_l3_npr_srm aug=native_mild train=6400 val=1600 device=cuda
+  AE hard-neg pools loaded: [3200, 3200, 3200] (ae_prob=0.35)
+  Params: 8.66M
+  Using EMA decay=0.995
+  ep 01/45 | loss=0.7869 | acc=0.5138 bal=0.5138 auc=0.6350 tpr=0.9675 tnr=0.0600 (40.9s) *
+  ep 05/45 | loss=0.4802 | acc=0.5062 bal=0.5062 auc=0.4131 tpr=0.1212 tnr=0.8912 (36.6s)
+  ep 07/45 | loss=0.4279 | acc=0.5619 bal=0.5619 auc=0.6868 tpr=0.5575 tnr=0.5663 (36.5s) *
+  ep 08/45 | loss=0.4113 | acc=0.6388 bal=0.6387 auc=0.8033 tpr=0.6312 tnr=0.6462 (36.4s) *
+  ep 09/45 | loss=0.3955 | acc=0.9044 bal=0.9044 auc=0.9466 tpr=0.9337 tnr=0.8750 (36.3s) *
+  ep 10/45 | loss=0.3843 | acc=0.7631 bal=0.7631 auc=0.8761 tpr=0.9912 tnr=0.5350 (36.5s)
+  ep 14/45 | loss=0.3298 | acc=0.9150 bal=0.9150 auc=0.9861 tpr=0.9950 tnr=0.8350 (36.5s) *
+  ep 15/45 | loss=0.3306 | acc=0.8800 bal=0.8800 auc=0.9842 tpr=0.9962 tnr=0.7638 (36.5s)
+  ep 18/45 | loss=0.3160 | acc=0.9750 bal=0.9750 auc=0.9943 tpr=0.9812 tnr=0.9688 (36.6s) *
+  ep 20/45 | loss=0.2999 | acc=0.9738 bal=0.9738 auc=0.9957 tpr=0.9613 tnr=0.9862 (36.4s)
+  ep 22/45 | loss=0.2839 | acc=0.9806 bal=0.9806 auc=0.9959 tpr=0.9850 tnr=0.9762 (36.4s) *
+  ep 25/45 | loss=0.2863 | acc=0.9831 bal=0.9831 auc=0.9956 tpr=0.9800 tnr=0.9862 (36.4s) *
+  ep 26/45 | loss=0.2745 | acc=0.9838 bal=0.9838 auc=0.9962 tpr=0.9800 tnr=0.9875 (36.7s) *
+  ep 29/45 | loss=0.2697 | acc=0.9838 bal=0.9838 auc=0.9964 tpr=0.9775 tnr=0.9900 (36.7s) *
+  ep 30/45 | loss=0.2720 | acc=0.9738 bal=0.9738 auc=0.9961 tpr=0.9525 tnr=0.9950 (36.6s)
+  ep 35/45 | loss=0.2471 | acc=0.9700 bal=0.9700 auc=0.9969 tpr=0.9437 tnr=0.9962 (36.7s)
+  ep 36/45 | loss=0.2459 | acc=0.9838 bal=0.9838 auc=0.9974 tpr=0.9738 tnr=0.9938 (36.7s) *
+  ep 37/45 | loss=0.2515 | acc=0.9862 bal=0.9863 auc=0.9974 tpr=0.9788 tnr=0.9938 (36.5s) *
+  ep 38/45 | loss=0.2377 | acc=0.9869 bal=0.9869 auc=0.9977 tpr=0.9825 tnr=0.9912 (36.7s) *
+  ep 40/45 | loss=0.2265 | acc=0.9862 bal=0.9862 auc=0.9975 tpr=0.9812 tnr=0.9912 (36.6s)
+  ep 43/45 | loss=0.2317 | acc=0.9869 bal=0.9869 auc=0.9980 tpr=0.9825 tnr=0.9912 (36.8s) *
+  ep 45/45 | loss=0.2340 | acc=0.9875 bal=0.9875 auc=0.9981 tpr=0.9862 tnr=0.9888 (36.7s) *
+DONE [fold3/r50_l3_mild_ae3] best_ep=45 | clean bal=0.9875 auc=0.9981 | q60 bal=0.9344 | res75+q60 bal=0.9231 | total=1660.4s

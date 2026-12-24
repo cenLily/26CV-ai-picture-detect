@@ -126,11 +126,13 @@ def main():
             "resnet50_l3_npr",
             "resnet50_l3_npr_srm",
             "densenet121_npr_srm",
+            "densenet121_rgb",
             "freq_ycbcr_cnn",
             "patch16_r18_npr_srm",
             "convnext_tiny",
             "convnext_tiny_s1_npr_srm",
             "seresnext50_npr_srm",
+            "seresnext50_rgb",
         ],
     )
     parser.add_argument("--aug", required=True, choices=["clean", "native_jpeg", "native_mild", "antishortcut"])

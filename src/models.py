@@ -553,6 +553,75 @@ class SEResNeXt50NPRSRM(nn.Module):
         return self.head(h).squeeze(1)
 
 
+class SEResNeXt50RGB(nn.Module):
+    """From-scratch pure-RGB SE-ResNeXt-50 (32x4d) with stride-1-preserving 3-ch stem (no NPR/SRM)."""
+
+    def __init__(self):
+        super().__init__()
+        backbone = timm.create_model("seresnext50_32x4d", pretrained=False, num_classes=1)
+        self.stem = nn.Sequential(
+            nn.Conv2d(3, 32, kernel_size=3, stride=1, padding=1, bias=False),
+            nn.BatchNorm2d(32),
+            nn.SiLU(inplace=True),
+            nn.Conv2d(32, 64, kernel_size=3, stride=2, padding=1, bias=False),
+            nn.BatchNorm2d(64),
+            nn.SiLU(inplace=True),
+            nn.Conv2d(64, 64, kernel_size=3, stride=2, padding=1, bias=False),
+            nn.BatchNorm2d(64),
+            nn.SiLU(inplace=True),
+        )
+        self.layer1 = backbone.layer1
+        self.layer2 = backbone.layer2
+        self.layer3 = backbone.layer3
+        self.layer4 = backbone.layer4
+        self.head = nn.Sequential(nn.Dropout(0.2), nn.Linear(2048, 1))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        h = self.stem(normalize_rgb(x))
+        h = self.layer1(h)
+        h = self.layer2(h)
+        h = self.layer3(h)
+        h = self.layer4(h)
+        h = F.adaptive_avg_pool2d(h, 1).flatten(1)
+        return self.head(h).squeeze(1)
+
+
+class DenseNet121RGB(nn.Module):
+    """From-scratch pure-RGB DenseNet-121 with stride-1-preserving 3-ch stem (no NPR/SRM)."""
+
+    def __init__(self):
+        super().__init__()
+        dn = models.densenet121(weights=None)
+        f = dn.features
+        self.stem = nn.Sequential(
+            nn.Conv2d(3, 32, kernel_size=3, stride=1, padding=1, bias=False),
+            nn.BatchNorm2d(32),
+            nn.SiLU(inplace=True),
+            nn.Conv2d(32, 64, kernel_size=3, stride=2, padding=1, bias=False),
+            nn.BatchNorm2d(64),
+            nn.SiLU(inplace=True),
+            nn.Conv2d(64, 64, kernel_size=3, stride=2, padding=1, bias=False),
+            nn.BatchNorm2d(64),
+            nn.SiLU(inplace=True),
+        )
+        self.body = nn.Sequential(
+            f.denseblock1,
+            f.transition1,
+            f.denseblock2,
+            f.transition2,
+            f.denseblock3,
+            f.transition3,
+            f.denseblock4,
+            f.norm5,
+        )
+        self.head = nn.Sequential(nn.Dropout(0.2), nn.Linear(1024, 1))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        h = F.silu(self.body(self.stem(normalize_rgb(x))), inplace=True)
+        h = F.adaptive_avg_pool2d(h, 1).flatten(1)
+        return self.head(h).squeeze(1)
+
+
 class ConvNeXtTinyScratch(nn.Module):
     def __init__(self, drop_path_rate: float = 0.2):
         super().__init__()
@@ -596,4 +665,8 @@ def build_model(name: str) -> nn.Module:
         return ConvNeXtTinyS1NPRSRM(drop_path_rate=0.1)
     if name == "seresnext50_npr_srm":
         return SEResNeXt50NPRSRM()
+    if name == "seresnext50_rgb":
+        return SEResNeXt50RGB()
+    if name == "densenet121_rgb":
+        return DenseNet121RGB()
     raise ValueError(f"Unknown model: {name}")

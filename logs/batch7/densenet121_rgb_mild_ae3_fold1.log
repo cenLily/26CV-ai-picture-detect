@@ -1,0 +1,24 @@
+[fold1/densenet121_rgb_mild_ae3] model=densenet121_rgb aug=native_mild train=6400 val=1600 device=cuda
+  AE hard-neg pools loaded: [3200, 3200, 3200] (ae_prob=0.35)
+  Params: 7.00M
+  Using EMA decay=0.995
+  ep 01/45 | loss=0.6748 | acc=0.5244 bal=0.5244 auc=0.5639 tpr=0.8350 tnr=0.2137 (51.2s) *
+  ep 05/45 | loss=0.4077 | acc=0.5000 bal=0.5000 auc=0.5267 tpr=1.0000 tnr=0.0000 (45.5s)
+  ep 09/45 | loss=0.3288 | acc=0.5400 bal=0.5400 auc=0.8941 tpr=0.9975 tnr=0.0825 (45.4s) *
+  ep 10/45 | loss=0.3156 | acc=0.5644 bal=0.5644 auc=0.9203 tpr=0.9988 tnr=0.1300 (45.3s) *
+  ep 13/45 | loss=0.3060 | acc=0.9213 bal=0.9213 auc=0.9729 tpr=0.9487 tnr=0.8938 (45.5s) *
+  ep 15/45 | loss=0.2878 | acc=0.9281 bal=0.9281 auc=0.9800 tpr=0.9712 tnr=0.8850 (45.5s) *
+  ep 20/45 | loss=0.2592 | acc=0.6825 bal=0.6825 auc=0.9581 tpr=0.9988 tnr=0.3663 (45.3s)
+  ep 22/45 | loss=0.2505 | acc=0.9550 bal=0.9550 auc=0.9902 tpr=0.9525 tnr=0.9575 (45.5s) *
+  ep 25/45 | loss=0.2394 | acc=0.9587 bal=0.9587 auc=0.9933 tpr=0.9337 tnr=0.9838 (45.3s) *
+  ep 27/45 | loss=0.2253 | acc=0.9613 bal=0.9612 auc=0.9934 tpr=0.9387 tnr=0.9838 (45.3s) *
+  ep 29/45 | loss=0.2251 | acc=0.9663 bal=0.9663 auc=0.9949 tpr=0.9513 tnr=0.9812 (45.3s) *
+  ep 30/45 | loss=0.2155 | acc=0.9544 bal=0.9544 auc=0.9948 tpr=0.9150 tnr=0.9938 (45.3s)
+  ep 32/45 | loss=0.2053 | acc=0.9719 bal=0.9719 auc=0.9953 tpr=0.9712 tnr=0.9725 (45.2s) *
+  ep 35/45 | loss=0.2025 | acc=0.9694 bal=0.9694 auc=0.9958 tpr=0.9563 tnr=0.9825 (45.5s)
+  ep 36/45 | loss=0.2006 | acc=0.9725 bal=0.9725 auc=0.9957 tpr=0.9563 tnr=0.9888 (45.2s) *
+  ep 37/45 | loss=0.1912 | acc=0.9744 bal=0.9744 auc=0.9962 tpr=0.9625 tnr=0.9862 (45.2s) *
+  ep 40/45 | loss=0.1877 | acc=0.9750 bal=0.9750 auc=0.9962 tpr=0.9575 tnr=0.9925 (45.6s) *
+  ep 41/45 | loss=0.1867 | acc=0.9775 bal=0.9775 auc=0.9966 tpr=0.9625 tnr=0.9925 (45.4s) *
+  ep 45/45 | loss=0.1847 | acc=0.9731 bal=0.9731 auc=0.9966 tpr=0.9712 tnr=0.9750 (45.2s)
+DONE [fold1/densenet121_rgb_mild_ae3] best_ep=41 | clean bal=0.9775 auc=0.9966 | q60 bal=0.9381 | res75+q60 bal=0.9106 | total=2060.8s
