@@ -2,32 +2,27 @@
 
 import csv
 import math
+import sys
 from pathlib import Path
 
-from calibrate_gmm import (
-    SUB_DIR,
+REPO_ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(REPO_ROOT / "src"))
+
+from calibration_utils import (
     find_cutoff_between,
     fit_gmm_1d,
     gmm_posterior_fake,
+    load_logits,
     load_v3_pos,
     log_gauss,
     otsu_threshold,
     print_hist,
     save_csv,
-    to_logit,
 )
 
-
-def load_logits_and_ids(fname: str):
-    path = SUB_DIR / fname
-    with path.open(encoding="utf-8-sig", newline="") as f:
-        rows = list(csv.DictReader(f))
-    ids = [r["image_id"] for r in rows]
-    if "logit" in rows[0]:
-        z = [float(r["logit"]) for r in rows]
-    else:
-        z = [to_logit(float(r["prob"])) for r in rows]
-    return ids, z
+EXP = REPO_ROOT / "experiments"
+B4_SUB = EXP / "04_batch4_orthogonal_families" / "submissions"
+B6_SUB = EXP / "06_batch6_logit_mild_40models" / "submissions"
 
 
 def load_pos_set(path: Path):
@@ -35,7 +30,7 @@ def load_pos_set(path: Path):
         return {r["image_id"] for r in csv.DictReader(f) if int(r["label"]) == 1}
 
 
-def compare_with_ref(name: str, ref_ids, preds, ref_pos: set, v3_pos: set):
+def compare_with_ref(ref_ids, preds, ref_pos: set, v3_pos: set):
     pos = {iid for iid, p in zip(ref_ids, preds) if p == 1}
     inter = len(pos & ref_pos)
     union = len(pos | ref_pos)
@@ -73,21 +68,21 @@ def run_calibration(prefix: str, ref_ids, z_vals, b4_pos: set, v3_pos: set):
     print(f"  Left-tail flips (z < mu0 predicted Fake): post={lf_post}, eqprior={lf_eq}")
 
     for tag, preds in [("otsu", preds_otsu), ("gmm", preds_gmm), ("gmm_eqprior", preds_eq)]:
-        out_path = SUB_DIR / f"{prefix}_{tag}.csv"
+        out_path = B6_SUB / f"{prefix}_{tag}.csv"
         save_csv(out_path, ref_ids, preds, v3_pos)
-        compare_with_ref(tag, ref_ids, preds, b4_pos, v3_pos)
+        compare_with_ref(ref_ids, preds, b4_pos, v3_pos)
 
 
 def main():
-    ref_ids, z_pt = load_logits_and_ids("b6_5fold_patch16_ltta2.probs.csv")
-    ids2, z_l2 = load_logits_and_ids("b6_5fold_r50_l2_ltta2.probs.csv")
-    ids3, z_l3 = load_logits_and_ids("b6_5fold_r50_l3_ltta2.probs.csv")
-    ids4, z_l4 = load_logits_and_ids("b6_5fold_r50_full_ltta2.probs.csv")
-    ids5, z_dn = load_logits_and_ids("b6_5fold_densenet121_ltta2.probs.csv")
+    ref_ids, z_pt = load_logits(B6_SUB / "b6_5fold_patch16_ltta2.probs.csv")
+    ids2, z_l2 = load_logits(B6_SUB / "b6_5fold_r50_l2_ltta2.probs.csv")
+    ids3, z_l3 = load_logits(B6_SUB / "b6_5fold_r50_l3_ltta2.probs.csv")
+    ids4, z_l4 = load_logits(B6_SUB / "b6_5fold_r50_full_ltta2.probs.csv")
+    ids5, z_dn = load_logits(B6_SUB / "b6_5fold_densenet121_ltta2.probs.csv")
     assert ref_ids == ids2 == ids3 == ids4 == ids5, "image_id mismatch!"
 
     v3_pos = load_v3_pos()
-    b4_pos = load_pos_set(SUB_DIR / "b4_spatial3fam_otsu.csv")
+    b4_pos = load_pos_set(B4_SUB / "b4_spatial3fam_otsu.csv")
 
     n = len(ref_ids)
     z_3fam = [(z_dn[i] + z_pt[i] + (z_l2[i] + z_l3[i] + z_l4[i]) / 3.0) / 3.0 for i in range(n)]

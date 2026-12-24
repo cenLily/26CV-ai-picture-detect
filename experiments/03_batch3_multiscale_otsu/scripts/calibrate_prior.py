@@ -2,10 +2,15 @@
 
 import csv
 import math
+import sys
 from pathlib import Path
 
-SUB_DIR = Path(__file__).resolve().parent.parent / "outputs" / "submissions"
-V3_CSV = Path(__file__).resolve().parent.parent.parent / "handout" / "04-kaggle-submission.csv"
+REPO_ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(REPO_ROOT / "src"))
+
+from calibration_utils import V3_CSV, load_probs, otsu_threshold, to_logit
+
+SUB_DIR = REPO_ROOT / "experiments" / "03_batch3_multiscale_otsu" / "submissions"
 
 MODEL_PROBS = [
     "b3_r50_l2_npr_ae3.probs.csv",
@@ -13,36 +18,6 @@ MODEL_PROBS = [
     "b3_r50_l3_npr_ae3.probs.csv",
     "b3_r50_full_npr_ae3.probs.csv",
 ]
-
-
-def load_probs(path: Path):
-    with path.open(encoding="utf-8-sig", newline="") as f:
-        rows = list(csv.DictReader(f))
-    return [r["image_id"] for r in rows], [float(r["prob"]) for r in rows]
-
-
-def to_logit(p: float) -> float:
-    p = min(max(p, 1e-6), 1.0 - 1e-6)
-    return math.log(p / (1.0 - p))
-
-
-def otsu_threshold(values):
-    sv = sorted(values)
-    n = len(sv)
-    total = sum(sv)
-    c_sum = 0.0
-    best_var, best_t = -1.0, 0.0
-    for k in range(100, n - 100):
-        c_sum += sv[k - 1]
-        w0 = k / n
-        w1 = 1.0 - w0
-        m0 = c_sum / k
-        m1 = (total - c_sum) / (n - k)
-        bv = w0 * w1 * (m0 - m1) ** 2
-        if bv > best_var:
-            best_var = bv
-            best_t = 0.5 * (sv[k - 1] + sv[k])
-    return best_t
 
 
 def top_k_labels(scores, k=500):
@@ -85,7 +60,6 @@ def main():
 
     n = len(ref_ids)
 
-    # 1. Rank-averaged across all 4 Batch 3 models -> Top-500 prior match
     rank_sum = [0.0] * n
     for probs in all_probs:
         order = sorted(range(n), key=lambda i: probs[i])
@@ -93,7 +67,6 @@ def main():
             rank_sum[idx] += r / n
     write_and_verify(SUB_DIR / "b3_ens4_rank_prior500.csv", ref_ids, top_k_labels(rank_sum, 500), v3_pos)
 
-    # 2. Mean logit across all 4 Batch 3 models -> unsupervised 1D Otsu split
     mean_logit = [sum(to_logit(all_probs[m][i]) for m in range(len(all_probs))) / len(all_probs) for i in range(n)]
     thr_z = otsu_threshold(mean_logit)
     thr_p = 1.0 / (1.0 + math.exp(-thr_z))
@@ -105,7 +78,6 @@ def main():
         v3_pos,
     )
 
-    # 3. Single 1.53M r50_l2_npr_srm_ae3 (0.9981 val AUC) -> Top-500 prior match
     write_and_verify(SUB_DIR / "b3_r50_l2_srm_prior500.csv", ref_ids, top_k_labels(all_probs[1], 500), v3_pos)
 
 

@@ -2,29 +2,27 @@
 
 import csv
 import math
+import sys
 from pathlib import Path
 
-from calibrate_gmm import (
-    SUB_DIR,
+REPO_ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(REPO_ROOT / "src"))
+
+from calibration_utils import (
     find_cutoff_between,
     fit_gmm_1d,
     gmm_posterior_fake,
+    load_logits,
     load_v3_pos,
     log_gauss,
     otsu_threshold,
     print_hist,
     save_csv,
-    to_logit,
 )
 
-
-def load_logits(fname: str):
-    path = SUB_DIR / fname
-    with path.open(encoding="utf-8-sig", newline="") as f:
-        rows = list(csv.DictReader(f))
-    ids = [r["image_id"] for r in rows]
-    z = [float(r["logit"]) for r in rows] if "logit" in rows[0] else [to_logit(float(r["prob"])) for r in rows]
-    return ids, z
+EXP = REPO_ROOT / "experiments"
+B4_SUB = EXP / "04_batch4_orthogonal_families" / "submissions"
+B6_SUB = EXP / "06_batch6_logit_mild_40models" / "submissions"
 
 
 def load_pos_set(path: Path):
@@ -71,18 +69,18 @@ def calibrate_and_export(prefix: str, ref_ids, z_vals, b4_pos: set, v3_pos: set,
 
     if export_050:
         p050 = [1 if z >= 0.0 else 0 for z in z_vals]
-        save_csv(SUB_DIR / f"{prefix}_050.csv", ref_ids, p050, v3_pos)
+        save_csv(B6_SUB / f"{prefix}_050.csv", ref_ids, p050, v3_pos)
         compare_vs_b4(ref_ids, p050, b4_pos, v3_pos)
 
     p_otsu = [1 if z >= t_otsu else 0 for z in z_vals]
-    save_csv(SUB_DIR / f"{prefix}_otsu.csv", ref_ids, p_otsu, v3_pos)
+    save_csv(B6_SUB / f"{prefix}_otsu.csv", ref_ids, p_otsu, v3_pos)
     compare_vs_b4(ref_ids, p_otsu, b4_pos, v3_pos)
 
-    save_csv(SUB_DIR / f"{prefix}_gmm.csv", ref_ids, preds_gmm, v3_pos)
+    save_csv(B6_SUB / f"{prefix}_gmm.csv", ref_ids, preds_gmm, v3_pos)
     compare_vs_b4(ref_ids, preds_gmm, b4_pos, v3_pos)
 
     if export_eqprior:
-        save_csv(SUB_DIR / f"{prefix}_gmm_eqprior.csv", ref_ids, preds_eq, v3_pos)
+        save_csv(B6_SUB / f"{prefix}_gmm_eqprior.csv", ref_ids, preds_eq, v3_pos)
         compare_vs_b4(ref_ids, preds_eq, b4_pos, v3_pos)
 
 
@@ -100,7 +98,7 @@ def main():
     ref_ids = None
     zs = {}
     for k, fn in files.items():
-        ids, z = load_logits(fn)
+        ids, z = load_logits(B6_SUB / fn)
         if ref_ids is None:
             ref_ids = ids
         else:
@@ -108,7 +106,7 @@ def main():
         zs[k] = z
 
     v3_pos = load_v3_pos()
-    b4_pos = load_pos_set(SUB_DIR / "b4_spatial3fam_otsu.csv")
+    b4_pos = load_pos_set(B4_SUB / "b4_spatial3fam_otsu.csv")
     n = len(ref_ids)
 
     z_15 = [(zs["rgb"][i] + zs["serx"][i] + zs["mdn"][i]) / 3.0 for i in range(n)]
