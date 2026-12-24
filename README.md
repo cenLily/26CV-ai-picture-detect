@@ -1,7 +1,7 @@
 # From-Scratch AI-Generated Image Detection
 
 > **100% trained from random initialization** (`weights=None` / `pretrained=False`), zero external data or pretrained weights.  
-> **Current Kaggle Public LB Best**: **0.77900** (`b4_spatial3fam_otsu.csv`, single-fold `fold0` 3 Spatial Families + unsupervised Otsu logit calibration), surpassing our previous V3 3-seed baseline (**0.74100**) and V4/V5 (**0.59600 / 0.59800**). Full 5-fold 20-model ensemble (`b5_20model_*.csv`, 8,000-image OOF AUROC **0.9982** clean / **0.9847** Q60 / **0.9802** Res75+Q60) + heteroscedastic GMM calibration is ready for LB evaluation.  
+> **Current Kaggle Public LB Best**: **0.77900** (`b4_spatial3fam_otsu.csv`, single-fold `fold0` 3 Spatial Families + unsupervised Otsu logit calibration), surpassing our previous V3 3-seed baseline (**0.74100**) and V4/V5 (**0.59600 / 0.59800**). Full **8-family 5-fold 40-model Grand Heterogeneous Ensemble** (`b6_40model_grand_*.csv`, 8,000-image OOF Clean **0.9850 / AUROC 0.9985**, Q60 **0.9436 / AUROC 0.9875**, Res75+Q60 **0.9364 / AUROC 0.9843**) with logit-space H-flip TTA (`ltta2`) is ready for tomorrow's Kaggle quota!  
 > **易读版技术报告（含架构图与设计动机）**：[docs/TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md)  
 > **详细公式与实验配置**：[docs/METHOD_AND_EXPERIMENTS.md](docs/METHOD_AND_EXPERIMENTS.md) · **专业术语速查（NPR/SRM/Otsu 等）**：[docs/GLOSSARY.md](docs/GLOSSARY.md) · **Checkpoint 清单与外链**：[CHECKPOINTS.md](CHECKPOINTS.md)
 
@@ -35,7 +35,14 @@
 
 5. **Batch 5: Full 5-Fold CV & 20-Model 4× Dihedral TTA Ensemble** ([outputs/batch5/batch5_summary.md](outputs/batch5/batch5_summary.md)):
    - All 4 winning spatial families (`patch16_r18_npr_srm`, `resnet50_l2_npr_srm`, `resnet50_l3_npr_srm`, `densenet121_npr_srm`) were trained across all 5 stratified folds (20 total models) with **strictly leakage-free AE pools** (each fold excludes AE reconstructions of its own validation Real images).
-   - **8,000-image OOF Ensemble** (equal-weight logit mean across 4 families): Clean **0.9824 / AUROC 0.9982**, JPEG Q60 **0.9381 / AUROC 0.9847** (+0.0035 over best single family), Res75+Q60 **0.9245 / AUROC 0.9802** (+0.0060 Bal / +0.0057 AUROC over best single family).
+   - **8,000-image OOF Ensemble** (equal-weight logit mean across 4 families): Clean **0.9824 / AUROC 0.9982**, JPEG Q60 **0.9381 / AUROC 0.9847**, Res75+Q60 **0.9245 / AUROC 0.9802**.
+   - **Root-cause diagnosis of B5 (`0.769–0.774`) vs B4 (`0.779`)**: (1) `infer_test.py` averaged folds & inverted `tta4` views in probability space rather than logit space; (2) B5 omitted global-RF `resnet50_npr` (L4); (3) unsupervised `test.zip` forensic check revealed low JPEG blocking (`blk≈1.002`) and ~30% weaker `NPR` residual energy (`0.014` vs `0.020` in train), creating a shared blind spot across the 4 homogeneous NPR+SRM `native_jpeg` families (`r=0.92–0.98`).
+
+6. **Batch 6: Logit-Space `ltta2`, Gentle `native_mild`, Stride-1 ConvNeXt & 40-Model Grand Heterogeneous Ensemble** ([outputs/batch6/batch6_final_summary.md](outputs/batch6/batch6_final_summary.md)):
+   - Fixed `infer_test.py` to average TTA views and checkpoints in **logit space** (`ltta2`: H-flip only) and completed 5-fold global-RF `resnet50_npr` (25-model OOF Res75+Q60 **0.9307 / AUROC 0.9815**).
+   - Added gentle anti-resampling augmentation **`native_mild`** (`p=0.40` roundtrip `0.75–0.95→512` + `JPEG Q50–95`, no blur/crop/dropout) and 3 orthogonal architectures: pure RGB `resnet50_rgb`, `seresnext50_npr_srm` (**F4 record: `bal=0.9875 / AUROC=0.9993`!**), and stride-1-stem **`convnext_tiny_s1_npr_srm`** (fixing the patchify `4×4` stem jumped `fold0` from **0.5731 → 0.9581 / AUROC 0.9915**, kept as ablation).
+   - Expanded the 3 forensic-verified `native_mild` winners (`resnet50_rgb`, `seresnext50_npr_srm`, `densenet121_npr_srm`) to all 5 folds (**8 families × 5 folds = 40 models**).
+   - **8,000-image OOF Grand Heterogeneous Ensemble**: Clean **0.9850 / AUROC 0.9985**, JPEG Q60 **0.9436 / AUROC 0.9875**, Res75+Q60 **0.9364 / AUROC 0.9843** (**+1.19 pt** Bal over B5 20-model!). `35-Model NPR+SRM+Mild` hit **0.9856 / AUROC 0.9986** clean. Zero left-tail GMM flips across all calibrated submissions.
 
 ## Kaggle Leaderboard Progression
 
@@ -57,12 +64,18 @@
 | `b4_grand4fam_prior500.csv` | `fold0` 4-Family Grand Ensemble Top-500 | 500 | 0.71800 |
 | `b4_grand4fam_otsu.csv` | `fold0` 4-Family Grand Ensemble logit Otsu | 318 | 0.76200 |
 | `b4_spatial3fam_otsu.csv` | `fold0` 3 Spatial Families logit Otsu (`z>=-1.87`) | 313 | **0.77900** |
-| `b4_spatial3fam_gmm.csv` | `fold0` 3 Spatial Families heteroscedastic GMM (`P>=0.5`) | 435 | *Ready for LB* |
-| `b4_spatial3fam_gmm_eqprior.csv` | `fold0` 3 Spatial Families GMM eq-prior (`z*>=-2.90`) | 438 | *Ready for LB* |
-| `b5_20model_050.csv` | 5-Fold × 4 Families (20 models, `tta4`, `thr=0.50`) | 145 | *Ready for LB* |
-| `b5_20model_otsu.csv` | 5-Fold × 4 Families (20 models, `tta4`, Otsu `z>=-2.08`) | 325 | *Ready for LB* |
-| `b5_20model_gmm.csv` | 5-Fold × 4 Families (20 models, `tta4`, GMM `P>=0.5`) | 386 | *Ready for LB* |
-| `b5_20model_gmm_eqprior.csv` | 5-Fold × 4 Families (20 models, `tta4`, GMM eq-prior) | 396 | *Ready for LB* |
+| `b4_spatial3fam_gmm.csv` | `fold0` 3 Spatial Families heteroscedastic GMM (`P>=0.5`) | 435 | *Not submitted* |
+| `b4_spatial3fam_gmm_eqprior.csv` | `fold0` 3 Spatial Families GMM eq-prior (`z*>=-2.90`) | 438 | 0.77000 |
+| `b5_20model_050.csv` | 5-Fold × 4 Families (20 models, `tta4`, `thr=0.50`) | 145 | *Not submitted* |
+| `b5_20model_otsu.csv` | 5-Fold × 4 Families (20 models, `tta4`, Otsu `z>=-2.08`) | 325 | 0.76900 |
+| `b5_20model_gmm.csv` | 5-Fold × 4 Families (20 models, `tta4`, GMM `P>=0.5`) | 386 | 0.77400 |
+| `b5_20model_gmm_eqprior.csv` | 5-Fold × 4 Families (20 models, `tta4`, GMM eq-prior) | 396 | 0.77400 |
+| `b6_40model_grand_otsu.csv` | **40-Model** Grand Heterogeneous (`ltta2`, Otsu `z>=-1.93`) | 340 | *Ready (Day+1 #1)* |
+| `b6_40model_grand_gmm.csv` | **40-Model** Grand Heterogeneous (`ltta2`, GMM `P>=0.5`) | 456 | *Ready (Day+1 #5)* |
+| `b6_35model_npr_mild_otsu.csv` | **35-Model** NPR+SRM+Mild (`ltta2`, Otsu `z>=-1.98`) | 325 | *Ready (Day+1 #2)* |
+| `b6_35model_npr_mild_gmm.csv` | **35-Model** NPR+SRM+Mild (`ltta2`, GMM `P>=0.5`) | 422 | *Ready (Day+1 #4)* |
+| `b6_15model_mild_only_otsu.csv` | **15-Model** Mild-Only (`rgb+serx+mdn`, `ltta2`, Otsu) | 333 | *Ready (Day+1 #3)* |
+| `b6_25model_3fam_otsu.csv` | 25-Model `native_jpeg` (+L4, `ltta2`, Otsu) | 318 | *Ready (ablation)* |
 
 ## Repository Structure
 
@@ -77,17 +90,18 @@
 ├── src/
 │   ├── eda.py                  # Forensic EDA (2D residual FFT, 8x8 blockiness, UMAP)
 │   ├── splits.py               # Stratified 5-fold + leave-C2 / leave-C3 splits
-│   ├── models.py               # ResNet34/50, L2/L3 truncated, DenseNet121, Freq-YCbCr, Patch16-R18
-│   ├── dataset.py              # Native 512x512 loader, native_jpeg/antishortcut, AE pool injection
+│   ├── models.py               # ResNet34/50, RGB, L2/L3, DenseNet121, SEResNeXt50, ConvNeXt-S1, Freq-YCbCr, Patch16-R18
+│   ├── dataset.py              # Native 512x512 loader, native_jpeg/native_mild/antishortcut, leak-free AE injection
 │   ├── train.py                # Unified bf16 training + EMA + RealCentric + patch loss
 │   ├── train_ae.py             # From-scratch Real-only Autoencoders (deconv/bilinear/pixelshuffle/latent8x)
-│   ├── infer_test.py           # Pure-forward test.zip inference with H-flip / 4x Dihedral TTA
+│   ├── infer_test.py           # Pure-forward test.zip inference with logit-space TTA (ltta2/ltta4)
 │   ├── calibrate_prior.py      # Unsupervised prior-matching & 1D Otsu logit calibration
 │   ├── calibrate_grand.py      # Cross-family orthogonality correlation & grand ensemble
 │   ├── calibrate_gmm.py        # 1D 2-component heteroscedastic GMM calibration (pure stdlib)
+│   ├── calibrate_b6*.py        # Batch 6 25/35/40/15-model logit-space calibration & comparisons
 │   ├── plot_curves.py          # Training curves, ablation bars & calibration plots
-│   └── summarize_batch{1..5}.py
-├── logs/                       # Complete EDA and training logs (Batch 1–5)
+│   └── summarize_batch{1..6}*.py
+├── logs/                       # Complete EDA and training logs (Batch 1–6)
 └── outputs/
     ├── eda/                    # Contact sheets, spectra, UMAP, summary.json
     ├── figures/                # training_curves, ablation_progression, grand_ensemble_calibration
@@ -97,6 +111,7 @@
     ├── batch3/                 # 4-AE preview + Batch 3 configs, histories, eval summaries
     ├── batch4/                 # Batch 4 configs, histories, eval summaries & summary table
     ├── batch5/                 # Batch 5 (Folds 1–4 × 4 families) configs, histories, OOF summary
+    ├── batch6/                 # Batch 6 (Wave 6A/6B/6C, 40-model OOF summary & configs)
     └── submissions/            # Ready-to-upload Kaggle submission CSVs & probs
 ```
 

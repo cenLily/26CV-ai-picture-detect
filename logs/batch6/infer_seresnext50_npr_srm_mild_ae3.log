@@ -1,0 +1,2 @@
+  [fold0/seresnext50_npr_srm_mild_ae3] model=seresnext50_npr_srm ep=39 tta=ltta2 | fake=202/1000 (0.202) | mean=0.214 q=[0.016,0.021,0.029,0.277,0.858]
+SAVED /datadrive1/v-xyan/CV-final/outputs/submissions/b6_f0_seresnext50_mild.csv (1000 rows, mode=ltta2) | pred_fake=202/1000 (0.202) | mean_prob=0.214 q=[0.016,0.021,0.029,0.277,0.858]

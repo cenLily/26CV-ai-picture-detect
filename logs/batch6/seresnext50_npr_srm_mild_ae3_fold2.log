@@ -1,0 +1,30 @@
+[fold2/seresnext50_npr_srm_mild_ae3] model=seresnext50_npr_srm aug=native_mild train=6400 val=1600 device=cuda
+  AE hard-neg pools loaded: [3200, 3200, 3200] (ae_prob=0.35)
+  Params: 25.56M
+  Using EMA decay=0.995
+  ep 01/45 | loss=0.6237 | acc=0.5000 bal=0.5000 auc=0.7040 tpr=1.0000 tnr=0.0000 (54.5s) *
+  ep 02/45 | loss=0.5142 | acc=0.5031 bal=0.5031 auc=0.8055 tpr=1.0000 tnr=0.0063 (47.2s) *
+  ep 03/45 | loss=0.4371 | acc=0.5206 bal=0.5206 auc=0.9190 tpr=1.0000 tnr=0.0413 (47.1s) *
+  ep 04/45 | loss=0.3883 | acc=0.6106 bal=0.6106 auc=0.8683 tpr=1.0000 tnr=0.2213 (47.4s) *
+  ep 05/45 | loss=0.3557 | acc=0.5012 bal=0.5012 auc=0.8768 tpr=1.0000 tnr=0.0025 (47.6s)
+  ep 06/45 | loss=0.3232 | acc=0.6125 bal=0.6125 auc=0.9101 tpr=1.0000 tnr=0.2250 (47.4s) *
+  ep 07/45 | loss=0.3031 | acc=0.6687 bal=0.6687 auc=0.9124 tpr=1.0000 tnr=0.3375 (47.3s) *
+  ep 10/45 | loss=0.2772 | acc=0.7419 bal=0.7419 auc=0.9626 tpr=0.9988 tnr=0.4850 (47.3s) *
+  ep 11/45 | loss=0.2607 | acc=0.7794 bal=0.7794 auc=0.9756 tpr=0.9988 tnr=0.5600 (47.0s) *
+  ep 12/45 | loss=0.2569 | acc=0.9213 bal=0.9212 auc=0.9813 tpr=0.9862 tnr=0.8562 (47.2s) *
+  ep 14/45 | loss=0.2475 | acc=0.9394 bal=0.9394 auc=0.9912 tpr=0.9900 tnr=0.8888 (47.1s) *
+  ep 15/45 | loss=0.2402 | acc=0.8000 bal=0.8000 auc=0.9733 tpr=0.9988 tnr=0.6012 (47.4s)
+  ep 17/45 | loss=0.2373 | acc=0.9487 bal=0.9487 auc=0.9905 tpr=0.9850 tnr=0.9125 (47.3s) *
+  ep 18/45 | loss=0.2246 | acc=0.9650 bal=0.9650 auc=0.9930 tpr=0.9663 tnr=0.9637 (47.3s) *
+  ep 20/45 | loss=0.2182 | acc=0.9688 bal=0.9688 auc=0.9951 tpr=0.9800 tnr=0.9575 (47.3s) *
+  ep 21/45 | loss=0.2143 | acc=0.9694 bal=0.9694 auc=0.9939 tpr=0.9712 tnr=0.9675 (47.2s) *
+  ep 24/45 | loss=0.2045 | acc=0.9756 bal=0.9756 auc=0.9961 tpr=0.9800 tnr=0.9712 (47.3s) *
+  ep 25/45 | loss=0.1938 | acc=0.9750 bal=0.9750 auc=0.9947 tpr=0.9725 tnr=0.9775 (47.3s)
+  ep 30/45 | loss=0.1865 | acc=0.9731 bal=0.9731 auc=0.9961 tpr=0.9725 tnr=0.9738 (47.2s)
+  ep 32/45 | loss=0.1766 | acc=0.9762 bal=0.9762 auc=0.9956 tpr=0.9712 tnr=0.9812 (47.3s) *
+  ep 35/45 | loss=0.1742 | acc=0.9750 bal=0.9750 auc=0.9955 tpr=0.9788 tnr=0.9712 (46.9s)
+  ep 36/45 | loss=0.1725 | acc=0.9812 bal=0.9812 auc=0.9951 tpr=0.9762 tnr=0.9862 (47.4s) *
+  ep 37/45 | loss=0.1673 | acc=0.9812 bal=0.9812 auc=0.9954 tpr=0.9750 tnr=0.9875 (47.1s) *
+  ep 40/45 | loss=0.1655 | acc=0.9794 bal=0.9794 auc=0.9953 tpr=0.9750 tnr=0.9838 (47.1s)
+  ep 45/45 | loss=0.1575 | acc=0.9812 bal=0.9812 auc=0.9959 tpr=0.9800 tnr=0.9825 (47.5s) *
+DONE [fold2/seresnext50_npr_srm_mild_ae3] best_ep=45 | clean bal=0.9812 auc=0.9959 | q60 bal=0.9300 | res75+q60 bal=0.9119 | total=2152.2s

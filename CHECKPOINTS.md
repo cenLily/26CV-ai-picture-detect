@@ -43,21 +43,30 @@
 - `outputs/batch4/fold0/patch16_r18_npr_srm_ae3/best.pt`（11.26M）
 - `outputs/batch4/fold0/r50_l3_npr_srm_ae3/best.pt`（8.66M）
 
-### Batch 5（全 5 折交叉验证 · 4 大空间家族共 20 模型，零泄漏 3-AE 池）
+### Batch 5（全 5 折交叉验证 · 4 大空间家族共 20 模型，零泄漏 3-AE 池，Kaggle `0.77400`）
 Fold 0 复用 Batch 3/4 同配置最优权重，Folds 1–4 均独立训练（`seed = 42 + fold`），且每折 `ImageForensicDataset` 严格过滤掉本折验证集 Real 图对应的 AE 重建图（每池严格 3,200 张）：
 - `outputs/batch5/fold{1..4}/patch16_r18_npr_srm/best.pt`（11.26M，5-Fold Clean `0.9808 ± 0.0025`）
 - `outputs/batch5/fold{1..4}/resnet50_l2_npr_srm/best.pt`（1.53M，5-Fold Clean `0.9775 ± 0.0019`）
 - `outputs/batch5/fold{1..4}/resnet50_l3_npr_srm/best.pt`（8.66M，5-Fold Clean `0.9824 ± 0.0036`，F3 AUROC **0.9987**）
 - `outputs/batch5/fold{1..4}/densenet121_npr_srm/best.pt`（7.01M，5-Fold Clean `0.9816 ± 0.0044`，Q60 **0.9381**）
 
+### Batch 6（全 8 家族 40 模型异构大集成 · 全局 L4 + `native_mild` + 消融对照，零泄漏 3-AE 池）
+- **Wave 6A — 全局感受野 `resnet50_npr`（`native_jpeg`，Fold 0 复用 Batch 3 `r50_full_npr_ae3`）**：
+  - `outputs/batch6/fold{1..4}/resnet50_npr/best.pt`（23.56M，5-Fold Clean `0.9749 ± 0.0048`）
+- **Wave 6B — Stride-1 ConvNeXt 消融对照（仅 `fold0`，不扩折）**：
+  - `outputs/batch6/fold0/convnext_s1_npr_srm_mild_ae3/best.pt`（27.95M，Clean `0.9581` / AUC `0.9915`，较 Batch 1 `0.5731` 提升 **+38.5 pt**）
+- **Wave 6C — 3 大 `native_mild` 正交胜出家族（全 5 折，F0–F4 独立训练）**：
+  - `outputs/batch6/fold{0..4}/r50_rgb_mild_ae3/best.pt`（23.56M，纯 RGB 无 NPR/SRM，5-Fold Clean `0.9710 ± 0.0027`）
+  - `outputs/batch6/fold{0..4}/seresnext50_npr_srm_mild_ae3/best.pt`（25.56M，5-Fold Clean **`0.9841 ± 0.0023`**，**F4 `bal=0.9875 / AUC=0.9993`**）
+  - `outputs/batch6/fold{0..4}/densenet121_npr_srm_mild_ae3/best.pt`（7.01M，5-Fold Clean **`0.9835 ± 0.0043`**，AUC `0.9978 ± 0.0013`）
+
 ## 三、推理复现示例
 
 ```bash
-# 以 Batch 5 的 20 模型 4× Dihedral TTA 为例（每个家族独立输出 probs，再做异方差 GMM / Otsu 校准）
-python src/infer_test.py --tta4 --save_probs \
-  --ckpts outputs/batch4/fold0/patch16_r18_npr_srm_ae3/best.pt \
-          outputs/batch5/fold{1,2,3,4}/patch16_r18_npr_srm/best.pt \
-  --out_csv outputs/submissions/b5_5fold_patch16.csv
+# Logit 空间 2× 水平翻转 TTA（ltta2），每个 5 折家族输出 probs + exact logit，再用 calibrate_b6_final.py 校准
+python src/infer_test.py --tta --save_probs \
+  --ckpts outputs/batch6/fold{0,1,2,3,4}/seresnext50_npr_srm_mild_ae3/best.pt \
+  --out_csv outputs/submissions/b6_5fold_seresnext50_mild_ltta2.csv
 
-python src/calibrate_gmm.py --mode b5_20model
+python src/calibrate_b6_final.py
 ```

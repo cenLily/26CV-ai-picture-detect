@@ -47,6 +47,10 @@ class ZipTestDataset(Dataset):
         return tensor, iid
 
 
+def np_sigmoid(z: np.ndarray) -> np.ndarray:
+    return 1.0 / (1.0 + np.exp(-np.clip(z, -40.0, 40.0)))
+
+
 @torch.no_grad()
 def predict_single_ckpt(ckpt_path, loader, device, tta=False, tta4=False):
     ckpt = torch.load(ckpt_path, map_location=device, weights_only=False)
@@ -55,20 +59,20 @@ def predict_single_ckpt(ckpt_path, loader, device, tta=False, tta4=False):
     model.load_state_dict(ckpt["model"])
     model.eval()
 
-    probs_all = []
+    logits_all = []
     for x, _ in loader:
         x = x.to(device, non_blocking=True)
         with torch.amp.autocast("cuda", dtype=torch.bfloat16):
-            p = torch.sigmoid(model(x))
+            z = model(x)
             if tta4:
-                p_h = torch.sigmoid(model(torch.flip(x, dims=[-1])))
-                p_v = torch.sigmoid(model(torch.flip(x, dims=[-2])))
-                p_r = torch.sigmoid(model(torch.rot90(x, 1, dims=[-2, -1])))
-                p = 0.25 * (p + p_h + p_v + p_r)
+                z_h = model(torch.flip(x, dims=[-1]))
+                z_v = model(torch.flip(x, dims=[-2]))
+                z_r = model(torch.rot90(x, 1, dims=[-2, -1]))
+                z = 0.25 * (z + z_h + z_v + z_r)
             elif tta:
-                p = 0.5 * (p + torch.sigmoid(model(torch.flip(x, dims=[-1]))))
-        probs_all.append(p.float().cpu().numpy())
-    return np.concatenate(probs_all), model_name, ckpt.get("epoch", -1)
+                z = 0.5 * (z + model(torch.flip(x, dims=[-1])))
+        logits_all.append(z.float().cpu().numpy())
+    return np.concatenate(logits_all), model_name, ckpt.get("epoch", -1)
 
 
 def main():
@@ -105,10 +109,11 @@ def main():
     ds = ZipTestDataset(image_ids, member_map, TEST_ZIP, size=512)
     loader = DataLoader(ds, batch_size=args.batch_size, shuffle=False, num_workers=args.num_workers, pin_memory=True)
 
-    prob_list = []
-    tta_mode = "tta4" if args.tta4 else ("tta2" if args.tta else "off")
+    logit_list = []
+    tta_mode = "ltta4" if args.tta4 else ("ltta2" if args.tta else "off")
     for cp in args.ckpts:
-        probs, mname, ep = predict_single_ckpt(cp, loader, device, tta=args.tta, tta4=args.tta4)
+        logits, mname, ep = predict_single_ckpt(cp, loader, device, tta=args.tta, tta4=args.tta4)
+        probs = np_sigmoid(logits)
         q = np.quantile(probs, [0.1, 0.25, 0.5, 0.75, 0.9])
         print(
             f"  [{Path(cp).parent.parent.name}/{Path(cp).parent.name}] model={mname} ep={ep} tta={tta_mode} | "
@@ -116,10 +121,11 @@ def main():
             f"mean={probs.mean():.3f} q=[{q[0]:.3f},{q[1]:.3f},{q[2]:.3f},{q[3]:.3f},{q[4]:.3f}]",
             flush=True,
         )
-        prob_list.append(probs)
+        logit_list.append(logits)
 
-    ens_probs = np.mean(prob_list, axis=0)
-    preds = (ens_probs >= 0.5).astype(int)
+    ens_logits = np.mean(logit_list, axis=0)
+    ens_probs = np_sigmoid(ens_logits)
+    preds = (ens_logits >= 0.0).astype(int)
     q = np.quantile(ens_probs, [0.1, 0.25, 0.5, 0.75, 0.9])
 
     out_path = Path(args.out_csv)
@@ -128,11 +134,16 @@ def main():
     out_df.to_csv(out_path, index=False)
 
     if args.save_probs:
-        prob_df = pd.DataFrame({id_col: image_ids, "prob": np.round(ens_probs, 6), lbl_col: preds})
+        prob_df = pd.DataFrame({
+            id_col: image_ids,
+            "prob": np.round(ens_probs, 6),
+            lbl_col: preds,
+            "logit": np.round(ens_logits, 6),
+        })
         prob_df.to_csv(out_path.with_suffix(".probs.csv"), index=False)
 
     print(
-        f"SAVED {out_path} ({len(out_df)} rows) | "
+        f"SAVED {out_path} ({len(out_df)} rows, mode={tta_mode}) | "
         f"pred_fake={preds.sum()}/{len(preds)} ({preds.mean():.3f}) | "
         f"mean_prob={ens_probs.mean():.3f} q=[{q[0]:.3f},{q[1]:.3f},{q[2]:.3f},{q[3]:.3f},{q[4]:.3f}]",
         flush=True,

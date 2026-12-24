@@ -1,0 +1,2 @@
+  [fold0/convnext_s1_npr_srm_mild_ae3] model=convnext_tiny_s1_npr_srm ep=43 tta=ltta2 | fake=210/1000 (0.210) | mean=0.253 q=[0.033,0.052,0.114,0.404,0.734]
+SAVED /datadrive1/v-xyan/CV-final/outputs/submissions/b6_f0_convnext_s1_mild.csv (1000 rows, mode=ltta2) | pred_fake=210/1000 (0.210) | mean_prob=0.253 q=[0.033,0.052,0.114,0.404,0.734]

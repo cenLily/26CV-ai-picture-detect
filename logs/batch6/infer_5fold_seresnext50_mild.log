@@ -1,0 +1,6 @@
+  [fold0/seresnext50_npr_srm_mild_ae3] model=seresnext50_npr_srm ep=39 tta=ltta2 | fake=202/1000 (0.202) | mean=0.214 q=[0.016,0.021,0.029,0.277,0.858]
+  [fold1/seresnext50_npr_srm_mild_ae3] model=seresnext50_npr_srm ep=42 tta=ltta2 | fake=168/1000 (0.168) | mean=0.192 q=[0.020,0.024,0.031,0.205,0.788]
+  [fold2/seresnext50_npr_srm_mild_ae3] model=seresnext50_npr_srm ep=45 tta=ltta2 | fake=175/1000 (0.175) | mean=0.194 q=[0.022,0.024,0.031,0.174,0.803]
+  [fold3/seresnext50_npr_srm_mild_ae3] model=seresnext50_npr_srm ep=37 tta=ltta2 | fake=258/1000 (0.258) | mean=0.264 q=[0.020,0.024,0.034,0.546,0.927]
+  [fold4/seresnext50_npr_srm_mild_ae3] model=seresnext50_npr_srm ep=38 tta=ltta2 | fake=249/1000 (0.249) | mean=0.262 q=[0.024,0.028,0.040,0.497,0.897]
+SAVED /datadrive1/v-xyan/CV-final/outputs/submissions/b6_5fold_seresnext50_mild_ltta2.csv (1000 rows, mode=ltta2) | pred_fake=206/1000 (0.206) | mean_prob=0.224 q=[0.022,0.024,0.032,0.356,0.858]

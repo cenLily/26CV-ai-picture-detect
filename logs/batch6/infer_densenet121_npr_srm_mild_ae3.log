@@ -1,0 +1,2 @@
+  [fold0/densenet121_npr_srm_mild_ae3] model=densenet121_npr_srm ep=43 tta=ltta2 | fake=157/1000 (0.157) | mean=0.177 q=[0.015,0.019,0.024,0.224,0.688]
+SAVED /datadrive1/v-xyan/CV-final/outputs/submissions/b6_f0_densenet121_mild.csv (1000 rows, mode=ltta2) | pred_fake=157/1000 (0.157) | mean_prob=0.177 q=[0.015,0.019,0.024,0.224,0.688]

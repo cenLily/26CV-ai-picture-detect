@@ -120,6 +120,7 @@ def main():
             "resnet34_nostride",
             "resnet34_npr",
             "resnet50_npr",
+            "resnet50_rgb",
             "resnet50_l2_npr",
             "resnet50_l2_npr_srm",
             "resnet50_l3_npr",
@@ -128,9 +129,11 @@ def main():
             "freq_ycbcr_cnn",
             "patch16_r18_npr_srm",
             "convnext_tiny",
+            "convnext_tiny_s1_npr_srm",
+            "seresnext50_npr_srm",
         ],
     )
-    parser.add_argument("--aug", required=True, choices=["clean", "native_jpeg", "antishortcut"])
+    parser.add_argument("--aug", required=True, choices=["clean", "native_jpeg", "native_mild", "antishortcut"])
     parser.add_argument("--split", required=True, choices=["fold0", "fold1", "fold2", "fold3", "fold4", "leave_c2", "leave_c3"])
     parser.add_argument("--epochs", type=int, default=40)
     parser.add_argument("--batch_size", type=int, default=64)

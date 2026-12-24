@@ -1,0 +1,6 @@
+  [fold0/r50_rgb_mild_ae3] model=resnet50_rgb ep=42 tta=ltta2 | fake=234/1000 (0.234) | mean=0.261 q=[0.012,0.020,0.093,0.475,0.801]
+  [fold1/r50_rgb_mild_ae3] model=resnet50_rgb ep=42 tta=ltta2 | fake=219/1000 (0.219) | mean=0.242 q=[0.014,0.021,0.068,0.409,0.815]
+  [fold2/r50_rgb_mild_ae3] model=resnet50_rgb ep=43 tta=ltta2 | fake=267/1000 (0.267) | mean=0.277 q=[0.015,0.024,0.072,0.549,0.874]
+  [fold3/r50_rgb_mild_ae3] model=resnet50_rgb ep=44 tta=ltta2 | fake=209/1000 (0.209) | mean=0.239 q=[0.016,0.023,0.054,0.390,0.820]
+  [fold4/r50_rgb_mild_ae3] model=resnet50_rgb ep=45 tta=ltta2 | fake=246/1000 (0.246) | mean=0.279 q=[0.015,0.031,0.117,0.481,0.850]
+SAVED /datadrive1/v-xyan/CV-final/outputs/submissions/b6_5fold_r50_rgb_mild_ltta2.csv (1000 rows, mode=ltta2) | pred_fake=226/1000 (0.226) | mean_prob=0.255 q=[0.016,0.022,0.085,0.445,0.809]

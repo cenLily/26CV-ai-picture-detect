@@ -1,0 +1,2 @@
+  [fold0/r50_rgb_mild_ae3] model=resnet50_rgb ep=42 tta=ltta2 | fake=234/1000 (0.234) | mean=0.261 q=[0.012,0.020,0.093,0.475,0.801]
+SAVED /datadrive1/v-xyan/CV-final/outputs/submissions/b6_f0_r50_rgb_mild.csv (1000 rows, mode=ltta2) | pred_fake=234/1000 (0.234) | mean_prob=0.261 q=[0.012,0.020,0.093,0.475,0.801]

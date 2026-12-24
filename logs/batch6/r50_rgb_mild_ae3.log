@@ -1,0 +1,24 @@
+[fold0/r50_rgb_mild_ae3] model=resnet50_rgb aug=native_mild train=6400 val=1600 device=cuda
+  AE hard-neg pools loaded: [3200, 3200, 3200] (ae_prob=0.35)
+  Params: 23.56M
+  Using EMA decay=0.995
+  ep 01/45 | loss=0.7358 | acc=0.5144 bal=0.5144 auc=0.5366 tpr=0.6562 tnr=0.3725 (41.2s) *
+  ep 05/45 | loss=0.5969 | acc=0.5000 bal=0.5000 auc=0.4883 tpr=0.0000 tnr=1.0000 (36.5s)
+  ep 10/45 | loss=0.3866 | acc=0.5000 bal=0.5000 auc=0.4766 tpr=1.0000 tnr=0.0000 (36.1s)
+  ep 12/45 | loss=0.3541 | acc=0.5406 bal=0.5406 auc=0.9076 tpr=0.9988 tnr=0.0825 (36.2s) *
+  ep 13/45 | loss=0.3396 | acc=0.7650 bal=0.7650 auc=0.9566 tpr=0.9962 tnr=0.5337 (36.2s) *
+  ep 14/45 | loss=0.3382 | acc=0.8775 bal=0.8775 auc=0.9693 tpr=0.9800 tnr=0.7750 (36.6s) *
+  ep 15/45 | loss=0.3194 | acc=0.8812 bal=0.8813 auc=0.9794 tpr=0.9938 tnr=0.7688 (36.5s) *
+  ep 20/45 | loss=0.2847 | acc=0.9469 bal=0.9469 auc=0.9903 tpr=0.9725 tnr=0.9213 (36.5s) *
+  ep 23/45 | loss=0.2727 | acc=0.9587 bal=0.9587 auc=0.9924 tpr=0.9762 tnr=0.9413 (36.3s) *
+  ep 25/45 | loss=0.2658 | acc=0.9263 bal=0.9263 auc=0.9882 tpr=0.9912 tnr=0.8612 (36.2s)
+  ep 26/45 | loss=0.2530 | acc=0.9606 bal=0.9606 auc=0.9930 tpr=0.9663 tnr=0.9550 (36.2s) *
+  ep 27/45 | loss=0.2550 | acc=0.9644 bal=0.9644 auc=0.9941 tpr=0.9675 tnr=0.9613 (36.1s) *
+  ep 30/45 | loss=0.2441 | acc=0.9494 bal=0.9494 auc=0.9940 tpr=0.9125 tnr=0.9862 (36.2s)
+  ep 35/45 | loss=0.2169 | acc=0.9613 bal=0.9612 auc=0.9947 tpr=0.9337 tnr=0.9888 (36.4s)
+  ep 38/45 | loss=0.2163 | acc=0.9650 bal=0.9650 auc=0.9953 tpr=0.9500 tnr=0.9800 (36.4s) *
+  ep 39/45 | loss=0.2104 | acc=0.9663 bal=0.9663 auc=0.9958 tpr=0.9587 tnr=0.9738 (36.6s) *
+  ep 40/45 | loss=0.2098 | acc=0.9625 bal=0.9625 auc=0.9954 tpr=0.9413 tnr=0.9838 (36.2s)
+  ep 42/45 | loss=0.2078 | acc=0.9700 bal=0.9700 auc=0.9958 tpr=0.9725 tnr=0.9675 (36.5s) *
+  ep 45/45 | loss=0.2036 | acc=0.9675 bal=0.9675 auc=0.9959 tpr=0.9775 tnr=0.9575 (36.5s)
+DONE [fold0/r50_rgb_mild_ae3] best_ep=42 | clean bal=0.9700 auc=0.9958 | q60 bal=0.9300 | res75+q60 bal=0.9094 | total=1654.0s

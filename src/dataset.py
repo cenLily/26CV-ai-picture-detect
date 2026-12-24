@@ -104,6 +104,29 @@ class ImageForensicDataset(Dataset):
             img = jpeg_recompress(img, q)
         return img
 
+    def _augment_native_mild(self, img: np.ndarray, rng: np.random.Generator) -> np.ndarray:
+        """Gentle anti-resampling augmentation: mild 0.75-0.95 roundtrip resize + JPEG Q50-95, no blur/crop/dropout."""
+        if rng.random() < 0.5:
+            img = np.ascontiguousarray(img[:, ::-1])
+        if rng.random() < 0.15:
+            k = int(rng.integers(1, 4))
+            img = np.ascontiguousarray(np.rot90(img, k))
+        if img.shape[0] != self.size or img.shape[1] != self.size:
+            img = cv2.resize(img, (self.size, self.size), interpolation=cv2.INTER_CUBIC)
+        if rng.random() < 0.40:
+            factor = float(rng.uniform(0.75, 0.95))
+            s = max(64, int(round(self.size * factor)))
+            dn_interps = (cv2.INTER_CUBIC, cv2.INTER_LANCZOS4, cv2.INTER_AREA)
+            up_interps = (cv2.INTER_CUBIC, cv2.INTER_LANCZOS4)
+            dn_i = dn_interps[int(rng.integers(0, len(dn_interps)))]
+            up_i = up_interps[int(rng.integers(0, len(up_interps)))]
+            img = cv2.resize(img, (s, s), interpolation=dn_i)
+            img = cv2.resize(img, (self.size, self.size), interpolation=up_i)
+        if rng.random() < 0.45:
+            q = int(rng.integers(50, 96))
+            img = jpeg_recompress(img, q)
+        return img
+
     def _augment_antishortcut(self, img: np.ndarray, rng: np.random.Generator) -> np.ndarray:
         if rng.random() < 0.5:
             img = np.ascontiguousarray(img[:, ::-1])
@@ -155,6 +178,8 @@ class ImageForensicDataset(Dataset):
                 img_bgr = self._augment_clean(img_bgr, rng)
             elif self.aug == "native_jpeg":
                 img_bgr = self._augment_native_jpeg(img_bgr, rng)
+            elif self.aug == "native_mild":
+                img_bgr = self._augment_native_mild(img_bgr, rng)
             elif self.aug == "antishortcut":
                 img_bgr = self._augment_antishortcut(img_bgr, rng)
             else:

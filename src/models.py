@@ -493,6 +493,66 @@ class Patch16ResNet18MIL(nn.Module):
         return pooled
 
 
+class ConvNeXtTinyS1NPRSRM(nn.Module):
+    """From-scratch ConvNeXt-Tiny with stride-1-preserving 15-ch [RGB, NPR, SRM] stem."""
+
+    def __init__(self, drop_path_rate: float = 0.1):
+        super().__init__()
+        self.net = timm.create_model(
+            "convnext_tiny",
+            pretrained=False,
+            num_classes=1,
+            drop_path_rate=drop_path_rate,
+        )
+        self.net.stem[0] = nn.Sequential(
+            nn.Conv2d(15, 48, kernel_size=3, stride=1, padding=1, bias=False),
+            nn.BatchNorm2d(48),
+            nn.SiLU(inplace=True),
+            nn.Conv2d(48, 96, kernel_size=3, stride=2, padding=1, bias=False),
+            nn.BatchNorm2d(96),
+            nn.SiLU(inplace=True),
+            nn.Conv2d(96, 96, kernel_size=3, stride=2, padding=1, bias=False),
+        )
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        inp = torch.cat([normalize_rgb(x), compute_npr(x), compute_srm(x)], dim=1)
+        return self.net(inp).squeeze(1)
+
+
+class SEResNeXt50NPRSRM(nn.Module):
+    """From-scratch SE-ResNeXt-50 (32x4d) with stride-1-preserving 15-ch [RGB, NPR, SRM] stem."""
+
+    def __init__(self):
+        super().__init__()
+        backbone = timm.create_model("seresnext50_32x4d", pretrained=False, num_classes=1)
+        self.stem = nn.Sequential(
+            nn.Conv2d(15, 32, kernel_size=3, stride=1, padding=1, bias=False),
+            nn.BatchNorm2d(32),
+            nn.SiLU(inplace=True),
+            nn.Conv2d(32, 64, kernel_size=3, stride=2, padding=1, bias=False),
+            nn.BatchNorm2d(64),
+            nn.SiLU(inplace=True),
+            nn.Conv2d(64, 64, kernel_size=3, stride=2, padding=1, bias=False),
+            nn.BatchNorm2d(64),
+            nn.SiLU(inplace=True),
+        )
+        self.layer1 = backbone.layer1
+        self.layer2 = backbone.layer2
+        self.layer3 = backbone.layer3
+        self.layer4 = backbone.layer4
+        self.head = nn.Sequential(nn.Dropout(0.2), nn.Linear(2048, 1))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        inp = torch.cat([normalize_rgb(x), compute_npr(x), compute_srm(x)], dim=1)
+        h = self.stem(inp)
+        h = self.layer1(h)
+        h = self.layer2(h)
+        h = self.layer3(h)
+        h = self.layer4(h)
+        h = F.adaptive_avg_pool2d(h, 1).flatten(1)
+        return self.head(h).squeeze(1)
+
+
 class ConvNeXtTinyScratch(nn.Module):
     def __init__(self, drop_path_rate: float = 0.2):
         super().__init__()
@@ -514,6 +574,8 @@ def build_model(name: str) -> nn.Module:
         return ResNet34NoStride(use_npr=True)
     if name == "resnet50_npr":
         return ResNet50NoStride(use_npr=True)
+    if name == "resnet50_rgb":
+        return ResNet50NoStride(use_npr=False)
     if name == "resnet50_l2_npr":
         return ResNet50Truncated(stage="layer2", use_npr=True, use_srm=False)
     if name == "resnet50_l2_npr_srm":
@@ -530,4 +592,8 @@ def build_model(name: str) -> nn.Module:
         return Patch16ResNet18MIL(train_tiles=8)
     if name == "convnext_tiny":
         return ConvNeXtTinyScratch(drop_path_rate=0.2)
+    if name == "convnext_tiny_s1_npr_srm":
+        return ConvNeXtTinyS1NPRSRM(drop_path_rate=0.1)
+    if name == "seresnext50_npr_srm":
+        return SEResNeXt50NPRSRM()
     raise ValueError(f"Unknown model: {name}")
