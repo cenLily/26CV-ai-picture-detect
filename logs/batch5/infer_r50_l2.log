@@ -1,0 +1,6 @@
+  [fold0/r50_l2_npr_srm_ae3] model=resnet50_l2_npr_srm ep=44 tta=tta4 | fake=153/1000 (0.153) | mean=0.189 q=[0.011,0.020,0.046,0.217,0.716]
+  [fold1/resnet50_l2_npr_srm] model=resnet50_l2_npr_srm ep=45 tta=tta4 | fake=133/1000 (0.133) | mean=0.165 q=[0.009,0.016,0.036,0.158,0.675]
+  [fold2/resnet50_l2_npr_srm] model=resnet50_l2_npr_srm ep=44 tta=tta4 | fake=105/1000 (0.105) | mean=0.148 q=[0.008,0.013,0.032,0.136,0.553]
+  [fold3/resnet50_l2_npr_srm] model=resnet50_l2_npr_srm ep=43 tta=tta4 | fake=99/1000 (0.099) | mean=0.144 q=[0.009,0.018,0.044,0.133,0.497]
+  [fold4/resnet50_l2_npr_srm] model=resnet50_l2_npr_srm ep=45 tta=tta4 | fake=115/1000 (0.115) | mean=0.154 q=[0.009,0.016,0.035,0.134,0.578]
+SAVED /datadrive1/v-xyan/CV-final/outputs/submissions/b5_5fold_r50_l2.csv (1000 rows) | pred_fake=117/1000 (0.117) | mean_prob=0.160 q=[0.009,0.017,0.039,0.164,0.585]

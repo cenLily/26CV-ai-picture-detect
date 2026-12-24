@@ -48,7 +48,7 @@ class ZipTestDataset(Dataset):
 
 
 @torch.no_grad()
-def predict_single_ckpt(ckpt_path, loader, device, tta=False):
+def predict_single_ckpt(ckpt_path, loader, device, tta=False, tta4=False):
     ckpt = torch.load(ckpt_path, map_location=device, weights_only=False)
     model_name = ckpt["args"]["model"]
     model = build_model(model_name).to(device)
@@ -60,7 +60,12 @@ def predict_single_ckpt(ckpt_path, loader, device, tta=False):
         x = x.to(device, non_blocking=True)
         with torch.amp.autocast("cuda", dtype=torch.bfloat16):
             p = torch.sigmoid(model(x))
-            if tta:
+            if tta4:
+                p_h = torch.sigmoid(model(torch.flip(x, dims=[-1])))
+                p_v = torch.sigmoid(model(torch.flip(x, dims=[-2])))
+                p_r = torch.sigmoid(model(torch.rot90(x, 1, dims=[-2, -1])))
+                p = 0.25 * (p + p_h + p_v + p_r)
+            elif tta:
                 p = 0.5 * (p + torch.sigmoid(model(torch.flip(x, dims=[-1]))))
         probs_all.append(p.float().cpu().numpy())
     return np.concatenate(probs_all), model_name, ckpt.get("epoch", -1)
@@ -72,6 +77,7 @@ def main():
     parser.add_argument("--out_csv", required=True)
     parser.add_argument("--batch_size", type=int, default=64)
     parser.add_argument("--tta", action="store_true")
+    parser.add_argument("--tta4", action="store_true")
     parser.add_argument("--num_workers", type=int, default=4)
     parser.add_argument("--save_probs", action="store_true")
     args = parser.parse_args()
@@ -100,11 +106,12 @@ def main():
     loader = DataLoader(ds, batch_size=args.batch_size, shuffle=False, num_workers=args.num_workers, pin_memory=True)
 
     prob_list = []
+    tta_mode = "tta4" if args.tta4 else ("tta2" if args.tta else "off")
     for cp in args.ckpts:
-        probs, mname, ep = predict_single_ckpt(cp, loader, device, tta=args.tta)
+        probs, mname, ep = predict_single_ckpt(cp, loader, device, tta=args.tta, tta4=args.tta4)
         q = np.quantile(probs, [0.1, 0.25, 0.5, 0.75, 0.9])
         print(
-            f"  [{Path(cp).parent.name}] model={mname} ep={ep} tta={args.tta} | "
+            f"  [{Path(cp).parent.parent.name}/{Path(cp).parent.name}] model={mname} ep={ep} tta={tta_mode} | "
             f"fake={(probs >= 0.5).sum()}/{len(probs)} ({(probs >= 0.5).mean():.3f}) | "
             f"mean={probs.mean():.3f} q=[{q[0]:.3f},{q[1]:.3f},{q[2]:.3f},{q[3]:.3f},{q[4]:.3f}]",
             flush=True,

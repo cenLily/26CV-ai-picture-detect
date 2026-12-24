@@ -1,0 +1,25 @@
+[fold1/resnet50_l3_npr_srm] model=resnet50_l3_npr_srm aug=native_jpeg train=6400 val=1600 device=cuda
+  AE hard-neg pools loaded: [3200, 3200, 3200] (ae_prob=0.35)
+  Params: 8.66M
+  Using EMA decay=0.995
+  ep 01/45 | loss=0.8241 | acc=0.5256 bal=0.5256 auc=0.5711 tpr=0.1113 tnr=0.9400 (40.9s) *
+  ep 05/45 | loss=0.4566 | acc=0.5000 bal=0.5000 auc=0.7846 tpr=0.0000 tnr=1.0000 (36.0s)
+  ep 09/45 | loss=0.3842 | acc=0.8363 bal=0.8362 auc=0.9481 tpr=0.9862 tnr=0.6863 (36.2s) *
+  ep 10/45 | loss=0.3653 | acc=0.9050 bal=0.9050 auc=0.9730 tpr=0.9788 tnr=0.8313 (36.0s) *
+  ep 12/45 | loss=0.3253 | acc=0.9369 bal=0.9369 auc=0.9867 tpr=0.9675 tnr=0.9062 (35.9s) *
+  ep 14/45 | loss=0.3160 | acc=0.9613 bal=0.9612 auc=0.9925 tpr=0.9463 tnr=0.9762 (35.9s) *
+  ep 15/45 | loss=0.3142 | acc=0.9513 bal=0.9512 auc=0.9899 tpr=0.9812 tnr=0.9213 (36.2s)
+  ep 18/45 | loss=0.2955 | acc=0.9725 bal=0.9725 auc=0.9950 tpr=0.9700 tnr=0.9750 (36.1s) *
+  ep 19/45 | loss=0.2889 | acc=0.9731 bal=0.9731 auc=0.9949 tpr=0.9788 tnr=0.9675 (36.2s) *
+  ep 20/45 | loss=0.2810 | acc=0.9625 bal=0.9625 auc=0.9951 tpr=0.9350 tnr=0.9900 (36.1s)
+  ep 23/45 | loss=0.2793 | acc=0.9738 bal=0.9737 auc=0.9965 tpr=0.9762 tnr=0.9712 (36.1s) *
+  ep 24/45 | loss=0.2771 | acc=0.9775 bal=0.9775 auc=0.9965 tpr=0.9700 tnr=0.9850 (36.0s) *
+  ep 25/45 | loss=0.2687 | acc=0.9700 bal=0.9700 auc=0.9963 tpr=0.9425 tnr=0.9975 (36.2s)
+  ep 27/45 | loss=0.2640 | acc=0.9819 bal=0.9819 auc=0.9967 tpr=0.9688 tnr=0.9950 (36.1s) *
+  ep 30/45 | loss=0.2628 | acc=0.9806 bal=0.9806 auc=0.9969 tpr=0.9712 tnr=0.9900 (36.1s)
+  ep 35/45 | loss=0.2467 | acc=0.9819 bal=0.9819 auc=0.9978 tpr=0.9750 tnr=0.9888 (36.1s) *
+  ep 39/45 | loss=0.2341 | acc=0.9819 bal=0.9819 auc=0.9980 tpr=0.9725 tnr=0.9912 (36.1s) *
+  ep 40/45 | loss=0.2319 | acc=0.9806 bal=0.9806 auc=0.9980 tpr=0.9750 tnr=0.9862 (35.9s)
+  ep 43/45 | loss=0.2270 | acc=0.9831 bal=0.9831 auc=0.9980 tpr=0.9838 tnr=0.9825 (35.8s) *
+  ep 45/45 | loss=0.2324 | acc=0.9819 bal=0.9819 auc=0.9980 tpr=0.9775 tnr=0.9862 (36.0s)
+DONE [fold1/resnet50_l3_npr_srm] best_ep=43 | clean bal=0.9831 auc=0.998 | q60 bal=0.9363 | res75+q60 bal=0.9100 | total=1638.8s

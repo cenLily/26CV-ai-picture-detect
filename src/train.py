@@ -90,8 +90,9 @@ def evaluate(model, loader, device):
 
 def get_split_dfs(split_name: str):
     df = pd.read_csv(SPLITS_CSV)
-    if split_name == "fold0":
-        val_mask = df["fold"] == 0
+    if split_name.startswith("fold"):
+        fold_idx = int(split_name[4:])
+        val_mask = df["fold"] == fold_idx
     elif split_name == "leave_c2":
         val_mask = df["cluster"] == 2
     elif split_name == "leave_c3":
@@ -130,7 +131,7 @@ def main():
         ],
     )
     parser.add_argument("--aug", required=True, choices=["clean", "native_jpeg", "antishortcut"])
-    parser.add_argument("--split", required=True, choices=["fold0", "leave_c2", "leave_c3"])
+    parser.add_argument("--split", required=True, choices=["fold0", "fold1", "fold2", "fold3", "fold4", "leave_c2", "leave_c3"])
     parser.add_argument("--epochs", type=int, default=40)
     parser.add_argument("--batch_size", type=int, default=64)
     parser.add_argument("--lr", type=float, default=1e-3)

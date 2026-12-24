@@ -1,0 +1,32 @@
+[fold2/resnet50_l3_npr_srm] model=resnet50_l3_npr_srm aug=native_jpeg train=6400 val=1600 device=cuda
+  AE hard-neg pools loaded: [3200, 3200, 3200] (ae_prob=0.35)
+  Params: 8.66M
+  Using EMA decay=0.995
+  ep 01/45 | loss=0.7888 | acc=0.5000 bal=0.5000 auc=0.5501 tpr=1.0000 tnr=0.0000 (40.7s) *
+  ep 02/45 | loss=0.5725 | acc=0.5031 bal=0.5031 auc=0.4916 tpr=0.0125 tnr=0.9938 (36.1s) *
+  ep 03/45 | loss=0.4844 | acc=0.5062 bal=0.5062 auc=0.5308 tpr=0.0138 tnr=0.9988 (36.2s) *
+  ep 05/45 | loss=0.4209 | acc=0.5131 bal=0.5131 auc=0.8560 tpr=0.0275 tnr=0.9988 (35.7s) *
+  ep 06/45 | loss=0.4112 | acc=0.5175 bal=0.5175 auc=0.8612 tpr=0.0350 tnr=1.0000 (36.1s) *
+  ep 07/45 | loss=0.4120 | acc=0.6512 bal=0.6512 auc=0.8972 tpr=0.3137 tnr=0.9888 (36.0s) *
+  ep 08/45 | loss=0.3955 | acc=0.7113 bal=0.7112 auc=0.8586 tpr=0.6275 tnr=0.7950 (36.0s) *
+  ep 09/45 | loss=0.3715 | acc=0.7869 bal=0.7869 auc=0.9557 tpr=0.6112 tnr=0.9625 (36.0s) *
+  ep 10/45 | loss=0.3645 | acc=0.8712 bal=0.8713 auc=0.9630 tpr=0.9563 tnr=0.7863 (36.0s) *
+  ep 12/45 | loss=0.3452 | acc=0.8944 bal=0.8944 auc=0.9744 tpr=0.9688 tnr=0.8200 (35.9s) *
+  ep 13/45 | loss=0.3285 | acc=0.9100 bal=0.9100 auc=0.9755 tpr=0.9600 tnr=0.8600 (36.1s) *
+  ep 14/45 | loss=0.3306 | acc=0.9113 bal=0.9113 auc=0.9776 tpr=0.9550 tnr=0.8675 (36.1s) *
+  ep 15/45 | loss=0.3156 | acc=0.9194 bal=0.9194 auc=0.9799 tpr=0.9487 tnr=0.8900 (35.9s) *
+  ep 16/45 | loss=0.3097 | acc=0.9269 bal=0.9269 auc=0.9846 tpr=0.9587 tnr=0.8950 (35.7s) *
+  ep 18/45 | loss=0.3000 | acc=0.9481 bal=0.9481 auc=0.9887 tpr=0.9400 tnr=0.9563 (35.8s) *
+  ep 20/45 | loss=0.2984 | acc=0.9356 bal=0.9356 auc=0.9865 tpr=0.9450 tnr=0.9263 (36.0s)
+  ep 22/45 | loss=0.2789 | acc=0.9619 bal=0.9619 auc=0.9914 tpr=0.9500 tnr=0.9738 (35.6s) *
+  ep 23/45 | loss=0.2736 | acc=0.9625 bal=0.9625 auc=0.9915 tpr=0.9475 tnr=0.9775 (36.0s) *
+  ep 24/45 | loss=0.2727 | acc=0.9663 bal=0.9663 auc=0.9916 tpr=0.9487 tnr=0.9838 (35.6s) *
+  ep 25/45 | loss=0.2661 | acc=0.9637 bal=0.9637 auc=0.9917 tpr=0.9437 tnr=0.9838 (35.9s)
+  ep 28/45 | loss=0.2710 | acc=0.9719 bal=0.9719 auc=0.9937 tpr=0.9587 tnr=0.9850 (35.6s) *
+  ep 30/45 | loss=0.2437 | acc=0.9675 bal=0.9675 auc=0.9940 tpr=0.9500 tnr=0.9850 (35.8s)
+  ep 35/45 | loss=0.2420 | acc=0.9656 bal=0.9656 auc=0.9941 tpr=0.9413 tnr=0.9900 (36.1s)
+  ep 37/45 | loss=0.2346 | acc=0.9725 bal=0.9725 auc=0.9948 tpr=0.9587 tnr=0.9862 (35.9s) *
+  ep 39/45 | loss=0.2329 | acc=0.9756 bal=0.9756 auc=0.9954 tpr=0.9625 tnr=0.9888 (36.0s) *
+  ep 40/45 | loss=0.2348 | acc=0.9775 bal=0.9775 auc=0.9958 tpr=0.9688 tnr=0.9862 (36.0s) *
+  ep 45/45 | loss=0.2227 | acc=0.9762 bal=0.9763 auc=0.9958 tpr=0.9625 tnr=0.9900 (35.7s)
+DONE [fold2/resnet50_l3_npr_srm] best_ep=40 | clean bal=0.9775 auc=0.9958 | q60 bal=0.9269 | res75+q60 bal=0.8862 | total=1634.2s

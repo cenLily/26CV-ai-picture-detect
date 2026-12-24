@@ -328,7 +328,7 @@ def make_preview4(val_df, ckpt_dir: Path, out_jpg: Path, device):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--decoder", choices=["deconv", "bilinear", "latent8x", "pixelshuffle", "preview", "preview4"], required=True)
+    parser.add_argument("--decoder", choices=["deconv", "bilinear", "latent8x", "pixelshuffle", "preview", "preview4", "recon_val"], required=True)
     parser.add_argument("--epochs", type=int, default=25)
     parser.add_argument("--batch_size", type=int, default=32)
     parser.add_argument("--lr", type=float, default=1e-3)
@@ -359,6 +359,20 @@ def main():
             ROOT / "outputs" / "batch3" / "ae4_preview.jpg",
             device,
         )
+        return
+    if args.decoder == "recon_val":
+        va_loader = DataLoader(RealOnlyDataset(va_df, train=False), batch_size=args.batch_size, shuffle=False,
+                               num_workers=args.num_workers, pin_memory=True)
+        for name in ("deconv", "bilinear", "pixelshuffle"):
+            cp = out_root / "ae_ckpts" / f"ae_{name}_best.pt"
+            m = ConvAE(name).to(device)
+            ckpt = torch.load(cp, map_location=device, weights_only=False)
+            m.load_state_dict(ckpt["model"])
+            recon_dir = out_root / "ae_recon_fold0" / name
+            print(f"[AE-recon_val:{name}] Reconstructing {len(va_df)} fold0-val Real PNGs -> {recon_dir}...", flush=True)
+            save_reconstructions(m, va_loader, recon_dir, device)
+            n_png = len(list(recon_dir.glob("*.png")))
+            print(f"  [{name}] total PNGs in {recon_dir}: {n_png}", flush=True)
         return
 
     seed_everything(args.seed)

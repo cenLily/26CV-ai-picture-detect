@@ -1,0 +1,6 @@
+  [fold0/patch16_r18_npr_srm_ae3] model=patch16_r18_npr_srm ep=44 tta=tta4 | fake=133/1000 (0.133) | mean=0.184 q=[0.015,0.022,0.054,0.211,0.666]
+  [fold1/patch16_r18_npr_srm] model=patch16_r18_npr_srm ep=32 tta=tta4 | fake=135/1000 (0.135) | mean=0.181 q=[0.010,0.022,0.056,0.217,0.622]
+  [fold2/patch16_r18_npr_srm] model=patch16_r18_npr_srm ep=38 tta=tta4 | fake=98/1000 (0.098) | mean=0.155 q=[0.011,0.021,0.048,0.169,0.483]
+  [fold3/patch16_r18_npr_srm] model=patch16_r18_npr_srm ep=43 tta=tta4 | fake=129/1000 (0.129) | mean=0.179 q=[0.010,0.020,0.053,0.209,0.626]
+  [fold4/patch16_r18_npr_srm] model=patch16_r18_npr_srm ep=36 tta=tta4 | fake=124/1000 (0.124) | mean=0.182 q=[0.015,0.024,0.059,0.215,0.617]
+SAVED /datadrive1/v-xyan/CV-final/outputs/submissions/b5_5fold_patch16.csv (1000 rows) | pred_fake=119/1000 (0.119) | mean_prob=0.176 q=[0.013,0.022,0.055,0.210,0.601]

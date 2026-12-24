@@ -70,10 +70,11 @@ class ImageForensicDataset(Dataset):
         self.ae_prob = float(ae_prob)
         self.ae_pools = []
         if mode == "train" and self.ae_prob > 0.0 and ae_dirs:
+            train_real_ids = set(df.loc[df["label"] == 0, "image_id"].tolist())
             for d in ae_dirs:
-                files = sorted(str(p) for p in Path(d).glob("*.png"))
+                files = sorted(str(p) for p in Path(d).glob("*.png") if p.name in train_real_ids)
                 if not files:
-                    raise RuntimeError(f"No PNG reconstructions found in {d}")
+                    raise RuntimeError(f"No PNG reconstructions found in {d} matching train real IDs")
                 self.ae_pools.append(files)
             print(f"  AE hard-neg pools loaded: {[len(p) for p in self.ae_pools]} (ae_prob={self.ae_prob})", flush=True)
 

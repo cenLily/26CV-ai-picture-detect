@@ -1,0 +1,6 @@
+  [fold0/densenet121_npr_srm_ae3] model=densenet121_npr_srm ep=45 tta=tta4 | fake=203/1000 (0.203) | mean=0.216 q=[0.019,0.024,0.036,0.332,0.797]
+  [fold1/densenet121_npr_srm] model=densenet121_npr_srm ep=44 tta=tta4 | fake=198/1000 (0.198) | mean=0.213 q=[0.018,0.022,0.033,0.336,0.782]
+  [fold2/densenet121_npr_srm] model=densenet121_npr_srm ep=41 tta=tta4 | fake=180/1000 (0.180) | mean=0.191 q=[0.016,0.018,0.026,0.270,0.727]
+  [fold3/densenet121_npr_srm] model=densenet121_npr_srm ep=41 tta=tta4 | fake=171/1000 (0.171) | mean=0.203 q=[0.023,0.029,0.040,0.269,0.762]
+  [fold4/densenet121_npr_srm] model=densenet121_npr_srm ep=43 tta=tta4 | fake=213/1000 (0.213) | mean=0.229 q=[0.016,0.020,0.040,0.380,0.825]
+SAVED /datadrive1/v-xyan/CV-final/outputs/submissions/b5_5fold_densenet121.csv (1000 rows) | pred_fake=188/1000 (0.188) | mean_prob=0.210 q=[0.019,0.023,0.036,0.319,0.766]
