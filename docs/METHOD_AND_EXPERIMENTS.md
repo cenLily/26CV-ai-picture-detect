@@ -6,7 +6,7 @@
 
 ## 一、问题诊断与数据取证（EDA）
 
-我们对全部 **8,000 张 `512×512 RGB PNG` 训练图像**（4,000 Real / 4,000 Fake）做了像素级物理取证（详见 [eda.py](../experiments/00_eda_forensics/scripts/eda.py) 与 `experiments/00_eda_forensics/results/`），发现三个决定后续全部设计的关键事实：
+我们对全部 **8,000 张 `512×512 RGB PNG` 训练图像**（4,000 Real / 4,000 Fake）做了像素级物理取证（详见 [src/eda.py](../src/eda.py) 与 `outputs/eda/`），发现三个决定后续全部设计的关键事实：
 
 1. **隐蔽的 8×8 JPEG 压缩历史捷径**
    - 定义 8×8 网格边界与内部相邻像素绝对差分比：
@@ -69,7 +69,7 @@ $$\mathcal{L}_{\text{AE}} = \| \hat{x} - x \|_1 + 0.5\big(\| \nabla_x \hat{x} - 
 - `ae_deconv`（转置卷积 `ConvTranspose2d` 上采样）：验证 PSNR **31.84 dB** ✅
 - `ae_bilinear`（双线性插值 + 轻潜空间噪声 `σ=0.02`）：验证 PSNR **30.85 dB** ✅
 - `ae_pixelshuffle`（`PixelShuffle(2)` 亚像素上采样）：验证 PSNR **31.96 dB** ✅
-- `ae_latent8x`（8× 瓶颈 `16×64×64`）：验证 PSNR 25.83 dB，但**肉眼质检发现绿色树叶出现严重黄褐色偏色**（详见 `experiments/03_batch3_multiscale_otsu/results/ae4_preview.jpg`），已果断剔除以防引入颜色捷径。
+- `ae_latent8x`（8× 瓶颈 `16×64×64`）：验证 PSNR 25.83 dB，但**肉眼质检发现绿色树叶出现严重黄褐色偏色**（详见 `outputs/batch3/ae4_preview.jpg`），已果断剔除以防引入颜色捷径。
 
 训练分类器时，以概率 `ae_prob ∈ {0.25, 0.35, 0.40}` 将假图样本替换为某张真实图的随机 AE 重构版本（再经完全相同的 `native_jpeg` 增强）。由于 `(Real, AE(Real))` **语义、构图、色彩 100% 一致**，网络被迫丢弃物体语义捷径、直接学习“自然成像 vs 神经解码器痕迹”。
 
@@ -82,7 +82,7 @@ $$\mathcal{L}_{\text{AE}} = \| \hat{x} - x \|_1 + 0.5\big(\| \nabla_x \hat{x} - 
 | **3. 原生 16 图块 MIL ResNet-18** | `patch16_r18_npr_srm` | 11.26M | 切为 16 块原生 `128×128` 图块（训练随机抽 8 块、推理看满 16 块），混合 MIL 汇聚 |
 | **4. 2D 频谱 + YCbCr 色度 CNN** | `freq_ycbcr_cnn` | 1.99M | GPU 端提取 16 个 `128×128` 窗口的 `3×3` 残差 2D FFT 功率谱（均值、标准差、高低纹理四分位差、径向相对谱、物理频率坐标 `(fy, fx, r)` 共 15 通道）+ 12 维跨通道色度残差相关性统计，**与空间 CNN 高度正交** |
 
-### 3.5 无监督跨生成器 Logit 校准（[calibrate_prior.py](../experiments/03_batch3_multiscale_otsu/scripts/calibrate_prior.py), [calibrate_grand.py](../experiments/04_batch4_orthogonal_families/scripts/calibrate_grand.py)）
+### 3.5 无监督跨生成器 Logit 校准（[src/batch3/calibrate_prior.py](../src/batch3/calibrate_prior.py), [src/batch4/calibrate_grand.py](../src/batch4/calibrate_grand.py)）
 
 在 `test.zip` 上，由于存在未见生成器域偏移，多个高精度模型在 `thr=0.50` 下均表现为**极高精确率（~93%–97%）但低召回率**（大量测试样本 logit 聚集在 `[-4.5, -2.0)`，假图则拉平分布在 `[-1.5, +4.0)`）。
 
@@ -97,7 +97,7 @@ $$t^* = \arg\max_t \; \omega_0(t)\,\omega_1(t)\,\big(\mu_0(t) - \mu_1(t)\big)^2$
 - **硬件与精度**：4× NVIDIA A100 80GB PCIe，`bfloat16` 混合精度，PyTorch `2.6.0+cu124`。
 - **优化器**：`AdamW(lr=1e-3, wd=0.02)`，4 轮线性 warmup + Cosine 退火至 `1e-5`，梯度裁剪 `1.0`，标签平滑 `0.05`，`EMA decay=0.995`（Batch 2–4），推理统一使用水平翻转 TTA。
 
-### 4.1 关键消融汇总（`fold0`，详见 `experiments/01..04_*/results/`）
+### 4.1 关键消融汇总（`fold0`，详见 `outputs/batch{1..4}/`）
 
 - **`r34_clean`（无增强）**：Clean **98.19%**（AUC 0.9978），但 `JPEG60` 跌至 **64.50%**、`Res75+Q60` 跌至 **61.31%**（`leave_c3` / `leave_c2` 加 JPEG60 直接跌成 **50.4% / 50.0%** 抛硬币！）。
 - **`native_jpeg` + NPR + Real-AE 单调递进**：

@@ -5,7 +5,7 @@ import math
 import sys
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
+REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from calibration_utils import (
@@ -21,10 +21,10 @@ from calibration_utils import (
     to_logit,
 )
 
-EXP = REPO_ROOT / "experiments"
-B3_SUB = EXP / "03_batch3_multiscale_otsu" / "submissions"
-B4_SUB = EXP / "04_batch4_orthogonal_families" / "submissions"
-B5_SUB = EXP / "05_batch5_5fold_20models" / "submissions"
+SUB_ROOT = REPO_ROOT / "outputs" / "submissions"
+B3_SUB = SUB_ROOT / "batch3"
+B4_SUB = SUB_ROOT / "batch4"
+B5_SUB = SUB_ROOT / "batch5"
 
 
 def calibrate_logits(ref_ids, z_vals, prefix: str, out_dir: Path, include_050_otsu: bool = False):

@@ -5,7 +5,7 @@ import math
 import sys
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
+REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from calibration_utils import (
@@ -19,9 +19,9 @@ from calibration_utils import (
     save_csv,
 )
 
-EXP = REPO_ROOT / "experiments"
-B6_SUB = EXP / "06_batch6_logit_mild_40models" / "submissions"
-B7_SUB = EXP / "07_batch7_pure_rgb_xgen_55models" / "submissions"
+SUB_ROOT = REPO_ROOT / "outputs" / "submissions"
+B6_SUB = SUB_ROOT / "batch6"
+B7_SUB = SUB_ROOT / "batch7"
 
 
 def load_pos_set(path: Path):

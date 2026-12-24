@@ -40,7 +40,7 @@
 ### 3. 8×8 JPEG 块效应（Blockiness Ratio）
 
 - **一句话直觉**：JPEG 压缩是把图片切成无数个 $8\times 8$ 小格子分别压缩的，如果一张图曾经被 JPEG 压过（哪怕后来转存成 PNG 看起来毫无区别），**每间隔 8 个像素的那条接缝上，像素跳变幅度会系统性大于格子内部**。
-- **本项目公式**（见 [`eda.py`](../experiments/00_eda_forensics/scripts/eda.py) 中的 `blockiness_8x8`）：
+- **本项目公式**（见 [`src/eda.py`](../src/eda.py) 中的 `blockiness_8x8`）：
   $$B_h = \frac{\mathbb{E}_{i \equiv 7 \pmod 8}|I_{i+1,j}-I_{i,j}|}{\mathbb{E}_{i \not\equiv 7 \pmod 8}|I_{i+1,j}-I_{i,j}|}, \quad B_v = \frac{\mathbb{E}_{j \equiv 7 \pmod 8}|I_{i,j+1}-I_{i,j}|}{\mathbb{E}_{j \not\equiv 7 \pmod 8}|I_{i,j+1}-I_{i,j}|}$$
   - 无 JPEG 历史时，接缝和内部没区别，比值贴着 **1.00**；
   - 有 JPEG 历史时，接缝跳变偏大，比值会 **> 1.00**（甚至达到 1.15–1.35）。
@@ -184,7 +184,7 @@
 
 ### 17. UMAP 与留一噪声簇验证（Leave-One-Cluster-Out）
 
-- **UMAP**：一种非线性降维可视化算法，能把我们提取的高维“无内容噪声指纹”（频谱形状、方向能量、块效应、通道相关性）投影到 2D 平面，肉眼看出**哪些图在底层噪声机制上属于同一类来源**（见 [noise_umap_clusters.png](../experiments/00_eda_forensics/results/noise_umap_clusters.png)）。
+- **UMAP**：一种非线性降维可视化算法，能把我们提取的高维“无内容噪声指纹”（频谱形状、方向能量、块效应、通道相关性）投影到 2D 平面，肉眼看出**哪些图在底层噪声机制上属于同一类来源**（见 `outputs/eda/noise_umap_clusters.png`）。
 - **Leave-One-Cluster-Out（`leave_c2` / `leave_c3`）**：把整个噪声簇 C2（模糊重压缩假图）或 C3（高频锐利假图）从训练集里完整拿掉，只拿剩余数据训练、再测这个没见过的簇——用它来模拟真实比赛中“遇到未见生成器 / 未见后处理分布”的泛化难题。
 
 ---

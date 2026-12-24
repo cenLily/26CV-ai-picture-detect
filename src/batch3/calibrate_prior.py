@@ -5,12 +5,12 @@ import math
 import sys
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
+REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from calibration_utils import V3_CSV, load_probs, otsu_threshold, to_logit
 
-SUB_DIR = REPO_ROOT / "experiments" / "03_batch3_multiscale_otsu" / "submissions"
+SUB_DIR = REPO_ROOT / "outputs" / "submissions" / "batch3"
 
 MODEL_PROBS = [
     "b3_r50_l2_npr_ae3.probs.csv",

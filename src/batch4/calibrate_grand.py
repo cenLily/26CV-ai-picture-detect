@@ -5,14 +5,14 @@ import math
 import sys
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
+REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from calibration_utils import load_probs, load_v3_pos, otsu_threshold, pearson, to_logit
 
-EXP = REPO_ROOT / "experiments"
-B3_SUB = EXP / "03_batch3_multiscale_otsu" / "submissions"
-B4_SUB = EXP / "04_batch4_orthogonal_families" / "submissions"
+SUB_ROOT = REPO_ROOT / "outputs" / "submissions"
+B3_SUB = SUB_ROOT / "batch3"
+B4_SUB = SUB_ROOT / "batch4"
 
 
 def save_csv_compact(filename: str, ref_ids, preds, v3_pos):

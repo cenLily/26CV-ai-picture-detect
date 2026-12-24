@@ -7,7 +7,7 @@
 
 ## 一、系统总架构图
 
-![整体系统架构图](../figures/overall_framework.png)
+![整体系统架构图](../outputs/figures/overall_framework.png)
 
 整套流程非常简单直观，一共 4 步：
 1. **输入与训练增强**：坚持使用 **原分辨率 `512×512`**（绝不缩小），训练时只做无损翻转/旋转 + 适度 JPEG 重编码（`native_jpeg`），同时混入我们自己用真图训出来的 **3 个解码器 AE 重建图** 当“高难度假图”；
@@ -19,9 +19,9 @@
 
 ## 二、先找病根：为什么以前本地 98%，上榜却暴跌到 60%？
 
-动手搭模型前，我们先对 8,000 张训练集做了像素级“体检”（[forensic_spectra.png](../experiments/00_eda_forensics/results/forensic_spectra.png)、[noise_umap_clusters.png](../experiments/00_eda_forensics/results/noise_umap_clusters.png)），一眼抓出三个真凶：
+动手搭模型前，我们先对 8,000 张训练集做了像素级“体检”（[forensic_spectra.png](../outputs/eda/forensic_spectra.png)、[noise_umap_clusters.png](../outputs/eda/noise_umap_clusters.png)），一眼抓出三个真凶：
 
-![数据取证频谱与块效应对比](../experiments/00_eda_forensics/results/forensic_spectra.png)
+![数据取证频谱与块效应对比](../outputs/eda/forensic_spectra.png)
 
 1. **假图偷偷带着“JPEG 压缩印记”**：虽然 8,000 张图表面全是 `.png`，但假图在 `8×8` 像素边界处的跳变明显更强（块效应比中位数 **1.053 vs 1.002**）。**只靠这 2 个数字做最简单的线性分类，准确率就能直接飙到 77.2%（AUC 0.782）！**
 2. **真图自带“中频驼峰”**：真图（ImageNet 风格实拍）在空间频率 `r ≈ 0.22–0.25` 处有一个大驼峰，假图却是单调下降的。模型不用懂画面，光背这两条捷径就能在本地轻松刷出 **98.2%**。
@@ -29,7 +29,7 @@
    - **C2（84.4% 假）**：极糊、强 JPEG 块效应（`1.092`）、文件小（377 KB）；
    - **C3（81.3% 假）**：非常锐利、几乎无块效应（`1.026`）、高频噪声强、文件大（638 KB）。
 
-![噪声指纹 UMAP 聚类图](../experiments/00_eda_forensics/results/noise_umap_clusters.png)
+![噪声指纹 UMAP 聚类图](../outputs/eda/noise_umap_clusters.png)
 
 **结果一验证就破案了**：不加防护的 `r34_clean` 原图考 **98.19%**，只要给同一批验证图做一次 `JPEG Q60`，得分立刻**暴跌到 64.50%**；如果考没见过的 `C3` 或 `C2` 簇，更是直接变成 **50.4% / 50.0%（纯抛硬币）**！  
 再结合 Kaggle 分数反推：旧版模型不是误报爆炸，而是**把没见过的新生成器全漏判成了真图**（预测假图比例一路萎缩到 10%–28%）。
@@ -38,7 +38,7 @@
 
 ## 三、五大核心方案（动机 → 核心思想 → 做法）
 
-![三大核心模块原理图](../figures/module_details.png)
+![三大核心模块原理图](../outputs/figures/module_details.png)
 
 ### 方案 1：用 `native_jpeg` 替代破坏性重增强
 - **动机**：我们一开始尝试了“强缩放 + 高斯模糊 + 频带遮蔽”（`antishortcut`），结果线上只有 **65.0%**——因为它把真图里本来很珍贵的原生像素细节也一起抹糊了，误报飙升到约 100 张。
@@ -61,10 +61,10 @@
   - `Deconv AE`（转置卷积上采样，**31.8 dB**）
   - `Bilinear AE`（双线性插值 + 轻噪声，**30.9 dB**）
   - `PixelShuffle AE`（亚像素卷积，**32.0 dB**）
-  - *(肉眼质检立功：我们原本还训了一个 8× 瓶颈 `latent8x`，但看 [ae4_preview.jpg](../experiments/03_batch3_multiscale_otsu/results/ae4_preview.jpg) 发现它把绿色树叶染偏成了黄褐色，立刻果断剔除，防止模型学到“偏黄=假图”的蠢捷径！)*
+  - *(肉眼质检立功：我们原本还训了一个 8× 瓶颈 `latent8x`，但看 [ae4_preview.jpg](../outputs/batch3/ae4_preview.jpg) 发现它把绿色树叶染偏成了黄褐色，立刻果断剔除，防止模型学到“偏黄=假图”的蠢捷径！)*
 - **效果**：**在零缩放增强的前提下**，加入 Real-AE 后，`ResNet34-NPR` 在**完全没见过的 `Resize75+Q60`** 上从 **89.94% 暴涨到 93.87%**（比无增强基线高 **+32.56 个百分点**！），测试集假图检出数也直接多了 **72~92 张**！
 
-![4 解码器自编码器重建画质对比](../experiments/03_batch3_multiscale_otsu/results/ae4_preview.jpg)
+![4 解码器自编码器重建画质对比](../outputs/batch3/ae4_preview.jpg)
 
 ### 方案 4：感受野截断（L2/L3）+ 四大正交模型家族（见上图 c）
 - **动机**：深层 `ResNet-50`（`layer4`）能看到整张 `512×512` 画面，容易记住“某种狗/背景=假”，而且全局平均池化容易把局部伪影稀释掉；此外，单一空间 CNN 家族在测试集上仍有约 150 张难假图认不出。
@@ -77,7 +77,7 @@
     - `Freq-YCbCr CNN`（1.99M）：**完全不看 RGB 像素**，只看 16 个窗口的 2D 傅里叶残差功率谱（均值、方差、高低纹理差、径向相对谱、物理频率坐标）+ 12 维色度相关性。
 - **效果**：`Freq-YCbCr` 与三个空间家族的 logit 相关系数**只有 `0.497 ~ 0.521`（强正交！）**，但自己仍能打到 **0.9938 AUROC**；`DenseNet-121` 单模型更是刷新全场最高 **0.9985 AUROC**！
 
-![4 家族相关性矩阵与 Otsu 校准图](../figures/grand_ensemble_calibration.png)
+![4 家族相关性矩阵与 Otsu 校准图](../outputs/figures/grand_ensemble_calibration.png)
 
 ### 方案 5：无监督 Otsu Logit 谷底校准
 - **动机**：在测试集上，我们的多尺度集成 `b3_ens_l2_l4` 精确率高达 **~97.0%**（201 张假图里仅 ~6 张误报！），但卡死在 `prob = 0.50` 阈值把一大堆概率落在 `0.15 ~ 0.49` 的真假图全切成了 Real。
@@ -89,9 +89,9 @@
 
 ## 四、关键实验结果一览
 
-![训练曲线](../figures/training_curves.png)
+![训练曲线](../outputs/figures/training_curves.png)
 
-![消融与 Kaggle 榜单进展](../figures/ablation_progression.png)
+![消融与 Kaggle 榜单进展](../outputs/figures/ablation_progression.png)
 
 ### 精选消融与跨家族对比（`fold0`）
 
@@ -107,7 +107,7 @@
 | B4 | **`densenet121_npr_srm_ae3`** | 7.01M | **98.31%** | **0.9985** | 94.25% | 90.25% |
 | B4 | `freq_ycbcr_ae3`（纯频域+色度） | **1.99M** | 95.75% | 0.9938 | 88.50% | 80.37% |
 
-*(完整逐轮日志与指标已按轮次归档在 [`experiments/00..07/`](../experiments/) 下；偏技术细节的公式与超参清单见 [METHOD_AND_EXPERIMENTS.md](METHOD_AND_EXPERIMENTS.md)。)*
+*(完整 12+ 组逐轮日志与指标见 `logs/` 和 `outputs/batch{1..4}/`；偏技术细节的公式与超参清单见 [METHOD_AND_EXPERIMENTS.md](METHOD_AND_EXPERIMENTS.md)。)*
 
 ---
 

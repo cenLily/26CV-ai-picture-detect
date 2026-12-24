@@ -3,8 +3,7 @@
 按课程提交要求 **(1) 最终代码和检查点文件（checkpoint），允许 link 到外部文件**：  
 为保持 GitHub 仓库轻量清晰，所有 `.pt` 权重文件未直接提交到 Git，均完整保存在远端 A100 服务器 `/datadrive1/v-xyan/CV-final/outputs/` 下。最终提交 eLearning 前，可将选中集成模型的 `.pt` 文件打包上传至 **GitHub Release / Hugging Face / 网盘**，在此处填入下载链接即可。
 
-> **外部下载链接（待最终选模后补充）**：`<TBD: GitHub Release / Hugging Face / Cloud Drive URL>`  
-> **本地目录映射**：为方便浏览与提交，本仓库已按轮次归档到 `experiments/00..07/`（远端 `/datadrive1/v-xyan/CV-final/outputs/batch{N}/` 对应本地 `experiments/0{N}_batch{N}_*/results/`；`outputs/batch7_xgen/` 对应 `experiments/07_batch7_pure_rgb_xgen_55models/results/xgen/`）。远端权重目录结构保持不变。
+> **外部下载链接（待最终选模后补充）**：`<TBD: GitHub Release / Hugging Face / Cloud Drive URL>`
 
 ## 一、从零自训 Real-Only 自编码器检查点（`outputs/batch2/ae_ckpts/`）
 
@@ -76,7 +75,7 @@ Fold 0 复用 Batch 3/4 同配置最优权重，Folds 1–4 均独立训练（`s
 # Logit 空间 2× 水平翻转 TTA（ltta2），每个 5 折家族输出 probs + exact logit，再用 calibrate_b7_final.py 校准
 python src/infer_test.py --tta --save_probs \
   --ckpts outputs/batch7/fold{0,1,2,3,4}/seresnext50_rgb_mild_ae3/best.pt \
-  --out_csv outputs/submissions/b7_5fold_seresnext50_rgb_mild_ltta2.csv
+  --out_csv outputs/submissions/batch7/b7_5fold_seresnext50_rgb_mild_ltta2.csv
 
-python experiments/07_batch7_pure_rgb_xgen_55models/scripts/calibrate_b7_final.py
+python src/batch7/calibrate_b7_final.py
 ```
