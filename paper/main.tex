@@ -1,0 +1,421 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[pagenumbers]{cvpr}
+\usepackage{xeCJK}
+\setCJKmainfont[AutoFakeSlant=0.15]{FandolSong-Regular.otf}
+\usepackage{multirow}
+\usepackage{array}
+\setlength{\textfloatsep}{7pt plus 1pt minus 1pt}
+\setlength{\dbltextfloatsep}{7pt plus 1pt minus 1pt}
+\setlength{\floatsep}{5pt plus 1pt minus 1pt}
+\setlength{\dblfloatsep}{5pt plus 1pt minus 1pt}
+\setlength{\intextsep}{5pt plus 1pt minus 1pt}
+\captionsetup{skip=3pt}
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+\hypersetup{
+  pdftitle={From Forensic Diagnosis to Heterogeneous From-Scratch Ensembles in AI-Generated Image Detection},
+  pdfauthor={郑德泓, 严淅, 高鑫}
+}
+\graphicspath{{figures/}}
+\setcounter{dbltopnumber}{4}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\textfraction}{0.04}
+\renewcommand{\floatpagefraction}{0.85}
+
+\title{From Forensic Diagnosis to Heterogeneous From-Scratch Ensembles:\\Resisting Shortcuts and Distribution Shift in AI-Generated Image Detection}
+\input{authors.tex}
+
+\begin{document}
+\setlength{\abovedisplayskip}{4pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{4pt plus 1pt minus 1pt}
+\maketitle
+
+\begin{abstract}
+Detecting AI-generated images strictly from random initialization—without pretrained backbones or external data—exposes neural classifiers to severe dataset shortcuts and cross-generator distribution shift. Prior iterations of our course project achieved 96\%--98\% on clean validation yet dropped to 59.6\%--74.1\% on the Kaggle public leaderboard. Starting from a pixel-level forensic audit of the 8,000-image training archive, we uncover three dominant shortcuts: hidden $8{\times}8$ JPEG blockiness (yielding 77.21\% accuracy from two scalar features alone), a mid-frequency real-photo spectral hump, and heterogeneous synthetic noise clusters (blurry/blocked vs.\ sharp/high-frequency). Guided by these findings, we design an end-to-end from-scratch forensic framework combining: (i) stride-1 anti-aliased stems with explicit NPR and $5{\times}5$ SRM high-pass operators (resurrecting from-scratch ConvNeXt-Tiny by +38.50~pt); (ii) a visual-QC-filtered, leak-free bank of three from-scratch real-only autoencoders providing semantically identical hard negatives (+3.93~pt on unseen Resize75+Q60 with zero resize augmentation); (iii) a progression from destructive augmentation (\texttt{antishortcut}) to lossless \texttt{native\_jpeg} and gentle \texttt{native\_mild}; and (iv) logit-space \texttt{ltta2} fusion across heterogeneous architectures (including a complementary Pure-RGB branch) with unsupervised 1D Otsu calibration. Across 55 full 5-fold models (11 families), our winning 40-model 8-family ensemble achieves \textbf{98.50\%} 8,000-image out-of-fold balanced accuracy (AUROC \textbf{0.9985}), boosts cross-generator \texttt{leave\_c3} Q60 accuracy from 50.40\% to \textbf{86.85\%}, and reaches \textbf{79.60\%} on the Kaggle public leaderboard (\textbf{+5.50~pt} over our best prior baseline, 74.10\%).
+\end{abstract}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.78\textwidth]{overall_framework.png}
+  \caption{Overview of our final 40-model from-scratch AI-generated image detection framework (Kaggle Public LB \textbf{79.60\%}, 8,000-image OOF \textbf{98.50\%} / AUROC \textbf{0.9985}). All weights are randomly initialized with zero external data. Five equal-weight ($w=0.20$) 5-fold super-families combine high-pass \texttt{[RGB, NPR, 3$\times$SRM]} descriptors with a complementary Pure-RGB branch, fused in logit space (\texttt{ltta2}) and calibrated via unsupervised 1D Otsu thresholding.}
+  \label{fig:framework}
+\end{figure*}
+
+\section{Introduction}
+Distinguishing synthetic images from authentic photographs is a critical visual forensics task~\cite{courseKaggle}. Under strict academic constraints—no pretrained weights and no external datasets—models must discover generalizable forensic cues from a modest 8,000-image archive~\cite{courseDataset}. When trained na\"ively, high-capacity networks achieve deceptively strong clean validation accuracy ($>$98\%) while collapsing toward chance under mild recompression or unseen synthesis sources.
+
+Earlier versions of our project illustrated this gap starkly: a 3-seed patch detector (V3) scored 96.00\% on labeled holdout yet 74.10\% on the public leaderboard, while dual-stream and proxy-cohort variants (V4/V5) scored only 59.60\%/59.80\%. Rather than tuning hyperparameters blindly, we ask \emph{why} models fail under shift and redesign every stage of the pipeline from forensic first principles.
+
+Our main contributions are fourfold:
+\begin{itemize}
+  \item \textbf{Forensic Shortcut \& Shift Diagnosis (Sec.~\ref{sec:eda}).} We quantify hidden $8{\times}8$ JPEG blockiness, real-photo mid-frequency humps, Nyquist periodic peaks, and two distinct synthetic sub-domains (C2 vs.\ C3). Unsupervised \texttt{test.zip} statistics further reveal low blocking ($\approx$1.002) and 30\% weaker NPR residual energy than training images, directly motivating gentle augmentation and Pure-RGB diversity.
+  \item \textbf{From-Scratch Forensic Architecture \& Hard-Negative Bank (Sec.~\ref{sec:method}).} We combine stride-1 anti-aliased stems with NPR~\cite{tan2024npr} and SRM~\cite{fridrich2012srm} filters—showing that fixing ConvNeXt-Tiny's $4{\times}4$ patchify stem raises \texttt{fold0} accuracy from 57.31\% to 95.81\% (+38.50~pt)—alongside a leak-free bank of three real-only autoencoders (visual QC excludes a color-shifted 8$\times$ variant) and truncated restricted-receptive-field (RF) ResNet-50 heads with hybrid pooling.
+  \item \textbf{Controlled Representation \& Calibration Studies (Sec.~\ref{sec:exp}).} Across 7 systematic batches (55 full 5-fold models in 11 families plus negative controls), we isolate the effects of augmentation strength, cross-generator generalization (\texttt{leave\_c3/c2}), Pure-RGB vs.\ high-pass ratios (revealing a clear U-shaped curve peaking at 20\% Pure-RGB), and unsupervised calibration—explaining why equal-variance 1D Otsu (79.60\%) outperforms heteroscedastic 1D GMM (73.00\%--76.60\%) when real peaks sharpen.
+  \item \textbf{Interpretability \& Reproducibility.} Spatial logit maps on \texttt{fold0} validation (zero test images) localize forensic evidence and explain residual false positives and negatives. All code, logs, checkpoints, and reproduction scripts are released cleanly.
+\end{itemize}
+
+\section{Related Work}
+\paragraph{Local, spectral, and high-pass forensic cues.}
+Wang \etal~\cite{wang2020cnn} showed that CNN-generated image detectors generalize across synthesis models when trained with appropriate JPEG/blur augmentations. Chai \etal~\cite{chai2020detectable} demonstrated that truncated, restricted-RF classifiers focus on local patch traces rather than global semantics. Frequency-domain analyses~\cite{frank2020frequency,corvi2023detection} revealed periodic upsampling artifacts and their sensitivity to resizing and compression. Explicit residual operators—classical steganalysis rich model (SRM) filters~\cite{fridrich2012srm} and Neighboring Pixel Relationships (NPR)~\cite{tan2024npr}—amplify micro-scale pixel dependencies before downsampling, while PatchCraft~\cite{zhong2024patchcraft} exploits texture-region contrast. Our spatial front-end unifies stride-1 stems, NPR, SRM, and restricted-RF hybrid pooling~\cite{ilse2018attention} while testing pure spectral representations as a controlled ablation.
+
+\paragraph{Reconstruction-based hard negatives and bias.}
+DIRE~\cite{wang2023dire} and DRCT~\cite{chen2024drct} leverage the observation that synthetic images pass through neural decoders whereas real photographs do not, using pretrained diffusion models to generate reconstructions. Because pretrained models are forbidden here, we adapt this principle by training lightweight \emph{real-only} autoencoders strictly from scratch on each training fold's authentic images. Recent studies also warn that JPEG/container history creates spurious correlations~\cite{grommelt2024fake,guillaro2025biasfree}; our EDA confirms this bias exists even when all files are released as $512{\times}512$ PNGs.
+
+\paragraph{Multi-architecture diversity and calibration.}
+DenseNet~\cite{huang2017densenet}, SE-ResNeXt~\cite{hu2018senet}, and ConvNeXt~\cite{liu2022convnet} offer distinct inductive biases for low-level texture propagation. Under unseen-generator logit shift, fixed probability thresholds ($p{=}0.50$) severely hurt recall; we therefore analyze unsupervised 1D Otsu thresholding~\cite{otsu1979threshold} against heteroscedastic 1D Gaussian Mixture Models (GMM) strictly without test labels.
+
+\section{Forensic Diagnosis of Shortcuts and Shift}
+\label{sec:eda}
+The released archive~\cite{courseDataset} contains 8,000 labeled $512{\times}512$ RGB PNGs (4,000 Real, 4,000 Fake) and 1,000 unlabeled test images in \texttt{test.zip}. Standardizing container format and dimensions hides deeper statistical biases, which we expose in Fig.~\ref{fig:eda} and Table~\ref{tab:eda}.
+
+\begin{figure*}[t]
+  \centering
+  \begin{subfigure}[t]{0.44\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{forensic_spectra.png}
+    \caption{Residual 2D-FFT spectra, radial profiles, and $8{\times}8$ JPEG blockiness.}
+    \label{fig:spectra}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.34\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{noise_umap_clusters.png}
+    \caption{UMAP clustering of content-suppressed noise fingerprints.}
+    \label{fig:umap}
+  \end{subfigure}
+  \caption{Forensic EDA of the 8,000 training images. (a) Fake images exhibit strong $8{\times}8$ JPEG blockiness and Nyquist peaks while Real images show a mid-frequency hump ($r{\approx}0.22$--$0.25$). (b) Synthetic images split into distinct sub-domains, notably blurry/blocked C2 and sharp/high-frequency C3.}
+  \label{fig:eda}
+\end{figure*}
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3.0pt}
+  \caption{Left: 5-fold linear shortcut probes on the 8,000 PNGs. Right: KMeans(6) clusters over content-suppressed noise fingerprints.}
+  \label{tab:eda}
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{@{}lcc|lccc@{}}
+    \toprule
+    \multicolumn{3}{c|}{Linear Shortcut Probe} & \multicolumn{4}{c}{Noise Fingerprint Clusters} \\
+    Feature & Acc & AUC & Cl. & $N$ & Fake\% & Blk / KB \\
+    \midrule
+    Sharpness & 52.6 & .613 & C0 & 1664 & 56.2 & 1.031 / 511 \\
+    File size & 57.3 & .604 & C1 & 1362 & 60.9 & 1.029 / 574 \\
+    RGB corr. & 59.2 & .606 & \textbf{C2} & 1274 & \textbf{84.4} & \textbf{1.092} / 377 \\
+    \textbf{8$\times$8 Block.} & \textbf{77.2} & \textbf{.782} & \textbf{C3} & 761 & \textbf{81.3} & 1.026 / 638 \\
+    Noise shape & 84.5 & .923 & C4 & 1318 & 29.7 & 1.016 / 616 \\
+    Noise full & 85.4 & .932 & \textbf{C5} & 1621 & \textbf{9.3} & 1.009 / 646 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\paragraph{Hidden $8{\times}8$ JPEG blockiness.}
+Define boundary-to-interior pixel-difference ratios $B_h, B_v$ along the $8{\times}8$ JPEG grid ($i{\equiv}7\bmod 8$ vs.\ interior). Real photos center tightly around 1.002/1.002 (\texttt{block\_max} median 1.010, p90 1.040), whereas Fake images are heavily right-skewed (median 1.053, p90 1.164). A two-parameter logistic regression on $(B_h,B_v)$ alone achieves \textbf{77.21\%} accuracy (AUROC 0.782).
+
+\paragraph{Spectral mismatch and synthetic sub-domains.}
+From Hann-windowed 2D FFTs of $3{\times}3$ median residuals on center $256{\times}256$ crops, Real photos display a pronounced mid-frequency hump at $r{\approx}0.22$--$0.25$ cycles/px (exceeding Fake by $+0.386/+0.396$ at $(0.25,0)/(0,0.25)$), whereas Fake images decay monotonically with elevated Nyquist peaks at $(0.5,0)/(0,0.5)$ ($+0.493/+0.507$). Clustering content-suppressed noise descriptors (radial spectrum, directional energy, periodic peaks, blockiness, RGB residual correlations) yields two strongly distinct Fake sub-domains: \textbf{C2} (84.4\% Fake, small 377~KB files, strong blocking 1.092, blurry) and \textbf{C3} (81.3\% Fake, large 638~KB files, weak blocking 1.026, sharp high-frequency energy), contrasted with natural camera cluster \textbf{C5} (90.7\% Real).
+
+\paragraph{Unsupervised target shift check.}
+Measuring only unsupervised scalar statistics on \texttt{test.zip} (zero labels, zero training/tuning), we observe minimal JPEG blocking (\texttt{blk}$\approx$1.002) and roughly 30\% lower average NPR residual energy ($0.014$ vs.\ $0.020$ in training). Consequently, detectors relying solely on JPEG blockiness or strong high-pass residuals suffer a shared blind spot on unseen test generators.
+
+\section{Method}
+\label{sec:method}
+Figure~\ref{fig:framework} illustrates the full system and Fig.~\ref{fig:modules} details the three core forensic components.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.72\textwidth]{module_details.png}
+  \caption{Core forensic modules grounded in our EDA: (a) stride-1 anti-aliased stem preserving pixel phase prior to downsampling, concatenated with NPR and $3{\times}$SRM filters (15~ch); (b) leak-free from-scratch real-only 3-decoder autoencoder bank with visual QC excluding color-shifted \texttt{latent8x}; (c) restricted-RF ResNet-50 truncation with hybrid spatial pooling and weak patch-level supervision.}
+  \label{fig:modules}
+\end{figure*}
+
+\subsection{Stride-1 Anti-Aliased Stem and High-Pass Inputs}
+Standard ImageNet stems ($7{\times}7$ stride-2 convolution + max-pool, or ConvNeXt's $4{\times}4$ stride-4 patchify stem) alias high-frequency micro-textures immediately at input. We replace every spatial model's stem with three $3{\times}3$ Conv-BN-SiLU layers using strides $(1,2,2)$ so pixel correlations are extracted \emph{before} any spatial reduction.
+
+We supply two complementary front-ends:
+\begin{enumerate}
+  \item \textbf{15-ch High-Pass Residual Stack} $\mathbf{[x_{\mathrm{norm}}, \mathrm{NPR}(x), \mathrm{SRM}(x)]}$: concatenates normalized RGB with Neighboring Pixel Relationships~\cite{tan2024npr},
+  \begin{equation}
+  \begin{aligned}
+    \mathrm{NPR}(x) = \mathrm{clip}\Big(4\big(&x - \mathrm{Up}_{\mathrm{nn}}(\mathrm{Down}_{\mathrm{nn}}(x, 0.5))\big),\\
+    &-4, 4\Big),
+  \end{aligned}
+  \end{equation}
+  and 9 channels from three symmetric $5{\times}5$ SRM kernels~\cite{fridrich2012srm} (2nd-order Laplacian$/4$, 3rd-order Square$/12$, and diagonal cross$/2$) applied depthwise per RGB channel, scaled by $8$ and clipped to $[-4,4]$.
+  \item \textbf{3-ch Pure-RGB Stack} $\mathbf{[x_{\mathrm{norm}}]}$: retains only the stride-1 stem without high-pass filtering, providing a complementary representation that avoids the weak-NPR blind spot observed on \texttt{test.zip}.
+\end{enumerate}
+
+\subsection{Native-Resolution Augmentation Progression}
+Batch~1 experiments showed that heavy destructive augmentation (\texttt{antishortcut}: strong resizing $0.6$--$0.95$, Gaussian blur, spectral band dropout) erases authentic pixel traces, lowering Kaggle precision. We therefore operate at native $512{\times}512$ resolution:
+\begin{itemize}
+  \item \textbf{\texttt{native\_jpeg}}: lossless flips ($p{=}0.50$) and $90^\circ$ rotations ($p{=}0.25$) plus whole-frame JPEG recompression $Q{\in}[45,95]$ ($p{=}0.50$), breaking $8{\times}8$ shortcuts while preserving native pixel geometry.
+  \item \textbf{\texttt{native\_mild}}: retains zero blur/crop/dropout and adds a gentle anti-resampling roundtrip ($p{=}0.40$: scale $0.75$--$0.95\to 512$) with JPEG $Q{\in}[50,95]$ to better match the weaker-NPR target domain.
+\end{itemize}
+
+\subsection{Leak-Free From-Scratch Real-Only Autoencoders}
+All generative models pass images through neural decoders, leaving subtle synthesis traces absent from camera optics. To mimic DRCT~\cite{chen2024drct} without external weights, we train lightweight $4\times$-bottleneck autoencoders (latent $16{\times}128{\times}128$) \emph{solely} on the 3,200 \texttt{fold0}-train Real photos using a sharpness-preserving loss:
+\begin{equation}
+  \mathcal{L}_{\mathrm{AE}} = \|\hat{x}-x\|_1 + 0.5\big(\|\nabla_x \hat{x}-\nabla_x x\|_1 + \|\nabla_y \hat{x}-\nabla_y x\|_1\big).
+\end{equation}
+Three architecturally distinct upsamplers pass visual quality control (Fig.~\ref{fig:ae}): \textbf{\texttt{ae\_deconv}} (\texttt{ConvTranspose2d}, 31.84~dB PSNR), \textbf{\texttt{ae\_bilinear}} (bilinear interpolation + latent noise $\sigma{=}0.02$, 30.85~dB), and \textbf{\texttt{ae\_pixelshuffle}} (sub-pixel \texttt{PixelShuffle(2)}, 31.96~dB). Crucially, visual inspection caught a severe green-to-brown tint shift in a fourth $8\times$-bottleneck candidate (\texttt{ae\_latent8x}, 25.83~dB), which was immediately excluded to prevent introducing a color shortcut.
+
+During classifier training, synthetic samples are replaced with random AE reconstructions of real images at probability $p_{\mathrm{AE}}\in\{0.25,0.40\}$, yielding semantically identical $(\mathrm{Real}, \mathrm{AE}(\mathrm{Real}))$ pairs. For full 5-fold CV, the dataset loader strictly filters out AE reconstructions of every fold's own validation Real IDs (keeping exactly 3,200 valid reconstructions per decoder per fold)—guaranteeing zero validation leakage.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.72\columnwidth]{ae4_preview.jpg}
+  \caption{Visual QC of from-scratch real-only autoencoders (original vs.\ four decoders). The three $4\times$-bottleneck models preserve color fidelity (30.85--31.96~dB); \texttt{latent8x} (25.83~dB) shifts green foliage to brown and is excluded.}
+  \label{fig:ae}
+\end{figure}
+
+\subsection{Restricted-RF and Heterogeneous Model Families}
+To curb whole-image content memorization, we truncate ResNet-50 after \texttt{layer2} (\textbf{1.53M} params, $64{\times}64$ map) or \texttt{layer3} (\textbf{8.66M}, $32{\times}32$ map)~\cite{chai2020detectable}. A $1{\times}1$ convolution produces a spatial patch-logit map $L\in\mathbb{R}^{N}$, aggregated by hybrid pooling:
+\begin{equation}
+  z = 0.4\,\bar{L} + 0.3\sum_{i=1}^{N}\alpha_i L_i + 0.3\,\mathrm{Top}_{25\%}(L),
+\end{equation}
+where $\alpha_i = \mathrm{softmax}(a(h_i))$ is a learned attention branch~\cite{ilse2018attention}. Training adds weak patch-level supervision $\mathcal{L}_{\mathrm{patch}} = 0.15\cdot\frac{1}{N}\sum_i \mathrm{BCE}(\sigma(L_i), y)$ alongside label-smoothed ($\epsilon{=}0.05$) image BCE.
+
+Beyond truncated ResNet-50, we train diverse from-scratch backbones: \textbf{DenseNet-121} (7.01M, cross-layer feature reuse)~\cite{huang2017densenet}, \textbf{Patch16-MIL ResNet-18} (11.26M, $4{\times}4$ native $128{\times}128$ tiles; 8 train / 16 eval), global-RF \textbf{ResNet-50-L4} (23.56M), \textbf{SE-ResNeXt-50} (25.56M, channel attention)~\cite{hu2018senet}, \textbf{Pure-RGB} counterparts of ResNet-50/SE-ResNeXt-50/DenseNet-121, and two controlled ablations: \textbf{ConvNeXt-Tiny-S1} (27.95M, stride-1 stem)~\cite{liu2022convnet} and \textbf{Freq-YCbCr CNN} (1.99M, 16-window $128{\times}128$ residual 2D-FFT maps + 12-d chroma correlations).
+
+\subsection{Logit-Space Fusion and Unsupervised Calibration}
+Early multi-fold inference (Batch~5) averaged fold probabilities and 4$\times$ dihedral TTA views in probability space, distorting extreme confidences. We fix inference to average views (2$\times$ horizontal flip, \textbf{\texttt{ltta2}}) and checkpoints in \emph{logit space}: $z_i = \frac{1}{M}\sum_{m} z_{m,i}$. Our final 40-model ensemble weights 5 super-families equally ($0.20$ each): DenseNet-121 (\texttt{nj}+\texttt{mild}, 10M), Patch16-MIL (5M), Multi-Scale ResNet-50 L2/L3/L4 (15M), SE-ResNeXt-50 (\texttt{mild}, 5M), and Pure-RGB ResNet-50 (\texttt{mild}, 5M).
+
+Because cross-generator shift compresses most unseen synthetic logits below $0$, we compare two \emph{label-free} 1D thresholds on the ensemble test-logit distribution $\{z_i\}_{i=1}^{1000}$:
+\begin{itemize}
+  \item \textbf{1D Otsu~\cite{otsu1979threshold}} (equal-variance assumption): maximizes between-class variance, $t^* = \arg\max_t \omega_0(t)\omega_1(t)(\mu_0(t)-\mu_1(t))^2$, cleanly bisecting the valley between Real and Fake modes.
+  \item \textbf{1D Heteroscedastic GMM}: fits two Gaussians $(\mu_k,\sigma_k,\pi_k)$ via EM (300 iters) and thresholds at posterior $P(y{=}1|z)\ge 0.5$ (or $0.75$). As Sec.~\ref{sec:lb} shows, when strong ensembles shrink $\sigma_0$ to $0.17$--$0.40$ while synthetic logits span $\sigma_1\approx 1.85$--$2.12$, the heteroscedastic Bayes boundary slides far leftward into the Real shoulder, degrading precision.
+\end{itemize}
+
+\begin{table*}[t]
+  \centering
+  \footnotesize
+  \begin{minipage}[t]{0.53\textwidth}
+    \centering
+    \setlength{\tabcolsep}{3.5pt}
+    \caption{Controlled \texttt{fold0} ablations (all trained from scratch). Parameters in millions; metrics are Balanced Accuracy (\%) and Clean AUROC.}
+    \label{tab:ablation_f0}
+    \resizebox{\linewidth}{!}{%
+    \begin{tabular}{@{}lrcccc@{}}
+      \toprule
+      Model (Batch / Aug) & M & Clean & AUC & Q60 & R75+Q \\
+      \midrule
+      R34 (B1 / clean) & 21.3 & 98.19 & .9978 & 64.50 & 61.31 \\
+      R34 (B1 / antishortcut) & 21.3 & 92.38 & .9758 & 89.44 & 82.50 \\
+      R34+NPR (B1 / antishort.) & 21.3 & 91.69 & .9722 & 89.25 & 87.25 \\
+      ConvNeXt-T (B1 / patchify) & 27.8 & 57.31 & .6110 & 57.06 & 56.87 \\
+      \midrule
+      R34 (B2 / natjpeg) & 21.3 & 97.56 & .9961 & 94.19 & 80.81 \\
+      R34+NPR (B2 / natjpeg) & 21.3 & 97.94 & .9970 & 94.31 & 89.94 \\
+      R34+NPR+2AE (B2 / nj) & 21.3 & 98.12 & .9971 & \textbf{95.00} & \textbf{93.87} \\
+      R50+NPR+2AE (B2 / nj) & 23.6 & 97.88 & .9972 & 93.87 & 93.13 \\
+      \midrule
+      R50-L2+NPR+SRM (B3/3AE) & \textbf{1.5} & 97.75 & .9981 & 93.50 & 92.25 \\
+      R50-L3+NPR+SRM (B4/3AE) & 8.7 & 98.12 & .9980 & 94.19 & 91.69 \\
+      Patch16-R18 (B4 / 3AE) & 11.3 & 98.19 & .9981 & 94.06 & 92.69 \\
+      DenseNet121 (B4 / 3AE) & 7.0 & 98.31 & \textbf{.9985} & 94.25 & 90.25 \\
+      Freq-YCbCr (B4 / 3AE) & 2.0 & 95.75 & .9938 & 88.50 & 80.37 \\
+      \midrule
+      ConvNeXt-S1 (B6 / mild) & 28.0 & 95.81 & .9915 & 90.25 & 89.00 \\
+      R50-RGB (B6 / mild) & 23.6 & 97.00 & .9958 & 93.00 & 90.94 \\
+      SEResNeXt50 (B6 / mild) & 25.6 & \textbf{98.44} & .9967 & 94.00 & 92.00 \\
+      DenseNet121 (B6 / mild) & 7.0 & 98.31 & .9981 & 93.25 & 93.13 \\
+      \bottomrule
+    \end{tabular}}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.45\textwidth}
+    \centering
+    \setlength{\tabcolsep}{3.0pt}
+    \caption{Cross-generator generalization on held-out noise clusters (\texttt{leave\_c3} sharp; \texttt{leave\_c2} blurry/blocked).}
+    \label{tab:xgen}
+    \resizebox{\linewidth}{!}{%
+    \begin{tabular}{@{}clcccc@{}}
+      \toprule
+      Split & Model / Aug & Clean & AUC & Q60 & R75+Q \\
+      \midrule
+      \multirow{5}{*}{\rotatebox{90}{\texttt{leave\_c3}}}
+      & B1 R34 (clean) & 94.09 & .9849 & 50.40 & 50.08 \\
+      & B1 R34+NPR (anti.) & 88.48 & .9450 & 78.18 & 67.76 \\
+      & B7 DN121 (natjpeg) & 97.06 & .9936 & 84.80 & \textbf{86.35} \\
+      & B7 DN121 (mild) & 96.97 & .9966 & 84.50 & 80.58 \\
+      & B7 SERX50 (mild) & \textbf{97.63} & \textbf{.9976} & \textbf{86.85} & 81.89 \\
+      \midrule
+      \multirow{4}{*}{\rotatebox{90}{\texttt{leave\_c2}}}
+      & B1 R34 (clean) & \textbf{80.53} & .8713 & 50.04 & 49.13 \\
+      & B1 R34+NPR (anti.) & 65.99 & .6962 & 64.24 & 63.69 \\
+      & B7 SERX50 (mild) & 77.15 & \textbf{.8772} & \textbf{68.17} & \textbf{64.55} \\
+      & B7 R50-RGB (mild) & 61.99 & .6600 & 58.45 & 57.55 \\
+      \bottomrule
+    \end{tabular}}
+    \vspace{5pt}
+    \par\noindent\begin{minipage}{\linewidth}
+      \footnotesize\emph{Takeaway:} Without forensic regularization, \texttt{r34\_clean} collapses to chance under JPEG~Q60 on both unseen domains (50.4\%/50.0\%). Leak-free 3-AE + \texttt{native\_mild}/\texttt{natjpeg} recovers up to \textbf{+36.5~pt} (\texttt{leave\_c3}) and \textbf{+18.1~pt} (\texttt{leave\_c2}).
+    \end{minipage}
+  \end{minipage}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.66\textwidth]{training_curves.png}
+  \caption{Training loss, validation balanced accuracy, and AUROC across representative Batches~1--7 milestones on \texttt{fold0}. Replacing ConvNeXt-Tiny's $4{\times}4$ patchify stem with our stride-1 forensic stem raises validation accuracy from 57.3\% to 95.8\% (+38.5~pt).}
+  \label{fig:curves}
+\end{figure*}
+
+\section{Experiments}
+\label{sec:exp}
+
+\subsection{Experimental Protocol}
+We use stratified 5-fold CV (\texttt{fold0..4}: 6,400 train / 1,600 val each) plus two cross-domain holdouts (\texttt{leave\_c2} and \texttt{leave\_c3}) holding out an entire noise cluster as the unseen test set. Every best checkpoint is evaluated under three conditions: \textbf{\texttt{clean}} (original PNG), \textbf{\texttt{jpeg60}} (whole-frame JPEG Q60), and \textbf{\texttt{resize75\_q60}} (bicubic $0.75{\times}{\to}512$ + JPEG Q60).
+
+All 55 models are trained from random initialization on 4$\times$ NVIDIA A100 80GB GPUs (\texttt{bfloat16}) using AdamW ($\mathrm{lr}{=}10^{-3}$, weight decay $0.02$), 4-epoch warmup + cosine decay to $10^{-5}$, gradient clip $1.0$, label smoothing $0.05$, 45 epochs (30--40 in B1), and EMA decay $0.995$ (Batches~2--7). Best checkpoints are selected strictly on validation data; \texttt{test.zip} is only accessed during frozen forward inference.
+
+\subsection{Component and Architecture Ablations (\texttt{fold0})}
+Table~\ref{tab:ablation_f0} summarizes our progressive \texttt{fold0} ablations from Batch~1 through Batch~6:
+\begin{itemize}
+  \item \textbf{Shortcut collapse vs.\ augmentation:} Unregularized \texttt{r34\_clean} hits 98.19\% clean but collapses to 64.50\% (Q60) and 61.31\% (Res75+Q60). Heavy \texttt{antishortcut} flattens the stress curve yet drops clean accuracy to 91.69\%--92.38\%, hurting real-photo precision on Kaggle (0.65000). Switching to \texttt{native\_jpeg} preserves 97.56\%--97.94\% clean accuracy while recovering Q60 to 94.19\%--94.31\%.
+  \item \textbf{NPR + Real-Only AE:} Adding NPR lifts \texttt{Res75+Q60} by +9.13~pt (80.81\%$\to$89.94\%). Adding real-only AE reconstructions lifts it further to \textbf{93.87\%} (+3.93~pt, \textbf{+32.56~pt} over \texttt{r34\_clean}) with \emph{zero} resize augmentation.
+  \item \textbf{Stride-1 stem fix on ConvNeXt-Tiny:} With its default $4{\times}4$ patchify stem, from-scratch ConvNeXt-Tiny stalls at \textbf{57.31\%} (AUC 0.6110). Replacing only the stem with our stride-1 $3{\times}3$ forensic stem (\texttt{convnext\_s1\_npr\_srm}) jumps \texttt{fold0} to \textbf{95.81\%} (AUC \textbf{0.9915}, \textbf{+38.50~pt}; Fig.~\ref{fig:curves}).
+  \item \textbf{Restricted RF and orthogonal families:} Truncated \texttt{r50\_l2\_npr\_srm\_ae3} uses just \textbf{1.53M} parameters yet achieves 0.9981 AUROC and 100.0\% Fake recall on sharp cluster C3. \texttt{densenet121\_npr\_srm\_ae3} achieves \textbf{0.9985} AUROC. Pure frequency \texttt{freq\_ycbcr\_ae3} (1.99M) achieves low logit correlation ($r{\approx}0.50$) with spatial CNNs yet lags in robustness (80.37\% Res75+Q60) and cross-source LB (0.59900), confirming it as a negative ablation.
+\end{itemize}
+
+\begin{table*}[t]
+  \centering
+  \footnotesize
+  \begin{minipage}[t]{0.47\textwidth}
+    \centering
+    \setlength{\tabcolsep}{2.9pt}
+    \caption{Full 5-fold mean$\pm$std (11 families, 55 models) and 8,000-image OOF ensembles. $\mathrm{Sep}=(\mu_1-\mu_0)/\sigma_0$ on \texttt{test.zip}.}
+    \label{tab:5fold}
+    \resizebox{\linewidth}{!}{%
+    \begin{tabular}{@{}lcccc@{}}
+      \toprule
+      5-Fold Family / Ensemble & Clean Bal & Q60 & R75+Q & Sep \\
+      \midrule
+      Patch16-R18 (nj) & 98.08$\pm$.25 & 93.16 & 91.85 & 3.5$\sigma$ \\
+      R50-L2 NPR+SRM (nj) & 97.75$\pm$.19 & 93.03 & 91.13 & 3.5$\sigma$ \\
+      R50-L3 NPR+SRM (nj) & 98.24$\pm$.36 & 93.49 & 90.73 & 6.5$\sigma$ \\
+      R50-Full L4 NPR (nj) & 97.49$\pm$.48 & 92.65 & 90.99 & 7.4$\sigma$ \\
+      DenseNet121 (nj) & 98.16$\pm$.44 & 93.81 & 90.85 & 11.2$\sigma$ \\
+      R50-RGB (mild) & 97.10$\pm$.27 & 92.44 & 90.69 & 8.8$\sigma$ \\
+      SEResNeXt50 (mild) & \textbf{98.41}$\pm$.23 & 93.55 & 91.85 & \textbf{19.8$\sigma$} \\
+      DenseNet121 (mild) & 98.35$\pm$.43 & 93.15 & 91.54 & 11.2$\sigma$ \\
+      SEResNeXt50-RGB (mild) & 97.58$\pm$.59 & \textbf{93.95} & \textbf{93.06} & 14.4$\sigma$ \\
+      DenseNet121-RGB (mild) & 97.64$\pm$.09 & 93.36 & 91.40 & 11.4$\sigma$ \\
+      R50-L3 NPR+SRM (mild) & 98.40$\pm$.29 & 92.88 & 92.11 & 7.8$\sigma$ \\
+      \midrule
+      B5 20M (4-Fam, nj) & 98.24 (.9982) & 93.81 & 92.45 & --- \\
+      B6 15M (Mild-only) & 98.46 (.9982) & 94.27 & 93.40 & --- \\
+      B6 35M (0\% RGB) & \textbf{98.56} (.9986) & 94.26 & 93.29 & --- \\
+      \textbf{B6 40M (20\% RGB) $\star$} & 98.50 (.9985) & 94.36 & 93.64 & 7.6$\sigma$ \\
+      B7 30M (50\% RGB) & 98.45 (.9986) & \textbf{94.64} & 94.26 & 15.2$\sigma$ \\
+      B7 45M (50\% RGB) & 98.38 (.9985) & 94.59 & \textbf{94.35} & 15.4$\sigma$ \\
+      B7 55M (All 11-Fam) & 98.48 (.9986) & 94.51 & 94.10 & --- \\
+      \bottomrule
+    \end{tabular}}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.51\textwidth}
+    \centering
+    \setlength{\tabcolsep}{3.0pt}
+    \caption{Verified Kaggle Public LB progression (1,000 test images). $\star$ marks our final two recommended selections.}
+    \label{tab:lb}
+    \resizebox{\linewidth}{!}{%
+    \begin{tabular}{@{}llrr@{}}
+      \toprule
+      Submission & Calibration / Notes & Fake & LB \\
+      \midrule
+      Old V4 / V5 & Prior dual-stream / proxy & 118/106 & 59.6/59.8 \\
+      Old V3 (3-seed) & 16-tile PatchNet (467K) & 279 & 74.10 \\
+      \midrule
+      B1 \texttt{r34\_npr} & \texttt{antishortcut} heavy aug & 350 & 65.00 \\
+      B2 \texttt{r34\_natjpeg\_ae} & \texttt{native\_jpeg} + 2-AE & 217 & 66.30 \\
+      B2 \texttt{r50\_natjpeg\_ae} & \texttt{native\_jpeg} + 2-AE & 237 & 70.30 \\
+      B3 \texttt{ens\_l2\_l4} & $p{\ge}0.50$ ($\approx$97\% prec.) & 201 & 68.90 \\
+      B3 \texttt{ens4\_rank} & Fixed Top-500 prior & 500 & 73.80 \\
+      B3 \texttt{ens4\_otsu} & Logit Otsu ($z{\ge}{-}1.74$) & 359 & 75.90 \\
+      \midrule
+      B4 \texttt{freq\_ycbcr} & Pure 2D-FFT (neg.\ abl.) & 369 & 59.90 \\
+      B4 \texttt{grand4fam\_otsu} & 3 spatial + Freq-YCbCr & 318 & 76.20 \\
+      B4 \texttt{spatial3fam\_otsu} & Remove Freq, Otsu & 313 & \textbf{77.90} \\
+      B5 \texttt{20model\_otsu} & 5F \texttt{tta4} prob-mean & 325 & 76.90 \\
+      B5 \texttt{20model\_gmm} & 5F \texttt{tta4}, GMM $P{\ge}.5$ & 386 & 77.40 \\
+      \midrule
+      B6 \texttt{35m\_npr\_mild} & 0\% RGB, \texttt{ltta2}, Otsu & 325 & 78.90 \\
+      B6 \texttt{15m\_mild\_only}$\star$ & 15M mild, \texttt{ltta2}, Otsu & 333 & \textbf{79.30} \\
+      \textbf{B6 \texttt{40m\_grand\_otsu}}$\star$ & \textbf{20\% RGB, \texttt{ltta2}, Otsu} & \textbf{340} & \textbf{79.60} \\
+      B6 \texttt{40m\_grand\_gmm} & GMM $P{\ge}.5$ (over-cut) & 456 & 76.60 \\
+      \midrule
+      B7 \texttt{30m\_mild6fam} & 50\% RGB, \texttt{ltta2}, Otsu & 330 & 78.40 \\
+      B7 \texttt{45m\_clean9fam} & 50\% RGB, \texttt{ltta2}, Otsu & 341 & 78.30 \\
+      B7 \texttt{15m\_pure\_rgb} & 100\% RGB, Otsu & 372 & 76.80 \\
+      B7 \texttt{30m\_gmm75} & GMM $P{\ge}.75$ (over-cut) & 542 & 74.80 \\
+      B7 \texttt{45m\_gmm75} & GMM $P{\ge}.75$ (over-cut) & 566 & 73.00 \\
+      \bottomrule
+    \end{tabular}}
+  \end{minipage}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.62\textwidth]{ablation_progression.png}
+  \caption{(a) End-to-end Kaggle Public LB progression from prior iterations (V4 59.6\%, V3 74.1\%) to our 40-model champion (\textbf{79.60\%}, +5.50~pt). (b) Batch~6--7 controlled Pure-RGB share reveals a clear U-shaped curve peaking at 20\% Pure-RGB, while equal-variance 1D Otsu consistently beats heteroscedastic 1D GMM as Real peaks sharpen.}
+  \label{fig:prog}
+\end{figure*}
+
+\subsection{Cross-Generator Generalization (\texttt{leave\_c3/c2})}
+To test true unseen-source transfer without peeking at Kaggle, Table~\ref{tab:xgen} evaluates models when an entire noise cluster is held out from training. Unregularized \texttt{r34\_clean} collapses to chance under JPEG Q60 (50.40\% on \texttt{leave\_c3}, 50.04\% on \texttt{leave\_c2}). By contrast, our forensic \texttt{native\_mild}/\texttt{native\_jpeg} models with leak-free 3-AE achieve massive gains: on \texttt{leave\_c3}, \texttt{seresnext50\_mild\_ae3} boosts Q60 to \textbf{86.85\%} (\textbf{+36.5~pt}, Clean AUC \textbf{0.9976}) and \texttt{dn121\_natjpeg\_ae3} boosts \texttt{Res75+Q60} to \textbf{86.35\%} (\textbf{+36.3~pt}). On the harder blurry/compressed \texttt{leave\_c2} split, \texttt{seresnext50\_mild\_ae3} improves Q60 by \textbf{+18.1~pt} (50.04\%$\to$\textbf{68.17\%}, AUC 0.8772). Interestingly, Pure-RGB alone trails on \texttt{leave\_c2} (58.45\% Q60), previewing why Pure-RGB works best as a \emph{minority} complement to NPR+SRM rather than a standalone replacement.
+
+\subsection{Full 5-Fold CV and 8,000-Image OOF (55 Models)}
+Table~\ref{tab:5fold} presents all 11 full 5-fold families (55 total checkpoints) plus our multi-family 8,000-image OOF ensembles. Every family is remarkably stable across folds ($\mathrm{std}{\le}0.0059$ clean). \texttt{seresnext50\_npr\_srm\_mild} achieves the highest individual 5-fold clean average (\textbf{98.41\%$\pm$0.23\%}, Fold~4 record 98.75\% / AUROC \textbf{0.9993}) and the sharpest test-logit Real peak ($\sigma_0{=}0.168$, $19.8\sigma$ separation). Among Pure-RGB branches, \texttt{seresnext50\_rgb\_mild} reaches \textbf{93.06\%} on \texttt{Res75+Q60} and $14.4\sigma$ separation without any high-pass filters. Ensembling in logit space pushes 8,000-image OOF up to \textbf{98.56\%} clean (35M), \textbf{0.9891} Q60 AUROC (45M), and \textbf{94.35\%} Res75+Q60 (45M).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.60\textwidth]{grand_ensemble_calibration.png}
+  \caption{(a) Pairwise \texttt{test.zip} logit correlations across all 11 5-fold families (55 models), revealing two distinct representation blocks: NPR+SRM (top-left $8{\times}8$) and Pure-RGB (bottom-right $3{\times}3$), with cross-block $r{\approx}0.85$--$0.89$. (b) B6 40-model mean-logit histogram ($n{=}1{,}000$) overlaid with fitted GMM densities ($\mu_0{=}{-}3.71,\sigma_0{=}0.40$ vs.\ $\mu_1{=}{-}0.66,\sigma_1{=}1.85$). Otsu ($z^*{=}{-}1.93$, 340 fakes) hits the optimal valley (\textbf{79.60\%}), whereas GMM $P{\ge}0.5$ ($z^*{=}{-}2.86$, 456 fakes) cuts into the Real right shoulder (\textbf{76.60\%}).}
+  \label{fig:calib}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.52\textwidth]{qualitative_heatmaps.jpg}
+  \caption{Qualitative spatial anomaly localization on \texttt{fold0} clean validation images (strictly zero \texttt{test.zip} images). Rows show input RGB, amplified $2{\times}2$ NPR residual, \texttt{R50-L2} ($64{\times}64$ patch logits), and \texttt{R50-L3 mild} ($32{\times}32$ patch logits).}
+  \label{fig:qual}
+\end{figure*}
+
+\subsection{Kaggle Leaderboard, RGB Ratio \& Calibration}
+\label{sec:lb}
+Table~\ref{tab:lb} and Fig.~\ref{fig:prog} chart the complete progression across all verified Kaggle public leaderboard submissions.
+
+Three clear empirical laws emerge:
+\begin{enumerate}
+  \item \textbf{From logit-space \texttt{ltta2} to the 79.60\% peak:} Moving from Batch~5 probability-space \texttt{tta4} (76.90\%) to logit-space \texttt{ltta2} while adding global-RF L4, gentle \texttt{native\_mild}, and 20\% Pure-RGB lifted LB to \textbf{79.60\%} (15 \texttt{native\_mild} models alone reach \textbf{79.30\%}).
+  \item \textbf{Pure-RGB ratio U-curve:} On \texttt{test.zip}, Pure-RGB families correlate at $r{=}0.85$--$0.89$ with NPR+SRM (Fig.~\ref{fig:calib}a). Going from 0\% Pure-RGB (B6 35M: 78.90\%) to \textbf{20\%} (B6 40M) peaks at \textbf{79.60\%} (+0.70~pt); 50\% (B7 30M/45M, without Patch16/L2) slips to 78.40\%/78.30\%, and 100\% Pure-RGB scores 76.80\% (+2.70~pt over V3).
+  \item \textbf{Why 1D Otsu beats heteroscedastic GMM:} When the Real peak is relatively broad (B5 \texttt{tta4}), GMM slightly edged Otsu (77.40\% vs.\ 76.90\%). Once \texttt{ltta2} and \texttt{native\_mild} compress the Real peak to $\sigma_0{=}0.17$--$0.40$ against a wide Fake tail ($\sigma_1{\approx}1.85$, Fig.~\ref{fig:calib}b), GMM's quadratic likelihood boundary shifts leftward to $z^*{=}{-}2.86$, misclassifying $\sim$100+ Real photos (456--566 fakes $\to$ 76.60\%/74.80\%/73.00\%). Equal-variance Otsu remains anchored near 325--341 fakes, winning in every strong ensemble.
+\end{enumerate}
+
+\subsection{Spatial Anomaly Localization and Error Analysis}
+Figure~\ref{fig:qual} visualizes patch-level logit maps from \texttt{R50-L2} and \texttt{R50-L3 mild} on six representative \texttt{fold0} validation images:
+\begin{itemize}
+  \item \textbf{Consistent true detections:} Authentic camera photo \texttt{train\_5022.png} (C5) yields uniformly negative logits ($p{=}0.004$). Both blurry/blocked synthetic \texttt{train\_4245.png} (C2, $p{=}0.989/0.980$) and sharp high-frequency synthetic \texttt{train\_5476.png} (C3, $p{=}0.997/0.986$) activate strongly across the frame, confirming that the detectors do not merely track blur or sharpness.
+  \item \textbf{Complementary scale rescue:} Hard synthetic sample \texttt{train\_2124.png} (C1) is missed by local \texttt{R50-L2} ($p{=}0.098$) but correctly detected by the larger-RF \texttt{R50-L3 mild} ($p{=}0.654$), visually illustrating why multi-scale ensembling matters.
+  \item \textbf{Failure modes:} False positive \texttt{train\_4727.png} ($y{=}0$, $p{=}0.955/0.973$) is an authentic photo that fell into the heavy-JPEG cluster \textbf{C2}, showing that extreme historical compression remains the primary source of false alarms. False negative \texttt{train\_7836.png} ($y{=}1$, C1, $p{=}0.038/0.042$) exhibits natural low-NPR texture where conservative spatial thresholds abstain.
+\end{itemize}
+
+\section{Discussion, Limitations, and Conclusion}
+\paragraph{OOF vs.\ leaderboard discrepancy.}
+Although Batch~7 45-model slightly outperformed Batch~6 40-model on \texttt{Res75+Q60} OOF (94.35\% vs.\ 93.64\%) and Q60 AUROC (0.9891 vs.\ 0.9875), it trailed on Kaggle (78.30\% vs.\ 79.60\%). Two factors explain this gap: (i) B7 raised Pure-RGB share from 20\% to 50\%, which under-indexes on NPR+SRM cues crucial for C2-like generators (Table~\ref{tab:xgen}), and (ii) B7 dropped \texttt{Patch16-MIL} and \texttt{R50-L2}, sacrificing ultra-local multi-scale diversity. Future work could explore adaptive per-image fusion weights or self-supervised domain-invariant pretraining inside the allowed dataset.
+
+\paragraph{Limitations.}
+Because the competition fixes $p{=}0.50$ accuracy on an unknown real/fake prior, unsupervised Otsu assumes two separated modes; if a test set were nearly single-class, threshold estimation would require label-free prior estimation or selective abstention. Moreover, heavy pre-existing JPEG compression (C2-like real photos) still causes occasional false positives.
+
+\paragraph{Conclusion.}
+Treating AI-generated image detection as a \emph{forensic diagnosis} problem rather than a hyperparameter race, our fully from-scratch pipeline combines stride-1 NPR+SRM stems, gentle native-resolution augmentation, leak-free real-only autoencoder hard negatives, multi-scale heterogeneous architectures with a 20\% Pure-RGB complement, and unsupervised 1D Otsu calibration—lifting Kaggle LB from 74.10\% (V3) to \textbf{79.60\%}, 5-fold OOF to 98.50\%, and \texttt{leave\_c3} Q60 by +36.5~pt.
+
+\clearpage
+{\small
+\bibliographystyle{ieeenat_fullname}
+\bibliography{references}
+}
+
+\end{document}
