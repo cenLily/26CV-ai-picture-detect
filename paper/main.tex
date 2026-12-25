@@ -37,7 +37,7 @@ Detecting AI-generated images strictly from random initialization—without pret
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.78\textwidth]{overall_framework.png}
+  \includegraphics[width=0.70\textwidth]{overall_framework.png}
   \caption{Overview of our final 40-model from-scratch AI-generated image detection framework (Kaggle Public LB \textbf{79.60\%}, 8,000-image OOF \textbf{98.50\%} / AUROC \textbf{0.9985}). All weights are randomly initialized with zero external data. Five equal-weight ($w=0.20$) 5-fold super-families combine high-pass \texttt{[RGB, NPR, 3$\times$SRM]} descriptors with a complementary Pure-RGB branch, fused in logit space (\texttt{ltta2}) and calibrated via unsupervised 1D Otsu thresholding.}
   \label{fig:framework}
 \end{figure*}
@@ -121,12 +121,12 @@ Measuring only unsupervised scalar statistics on \texttt{test.zip} (zero labels,
 
 \section{Method}
 \label{sec:method}
-Figure~\ref{fig:framework} illustrates the full system and Fig.~\ref{fig:modules} details the three core forensic components.
+Figure~\ref{fig:framework} illustrates the end-to-end system flowchart, while Fig.~\ref{fig:modules} provides the detailed layer-level neural network architectures for every backbone and autoencoder used in our pipeline.
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.72\textwidth]{module_details.png}
-  \caption{Core forensic modules grounded in our EDA: (a) stride-1 anti-aliased stem preserving pixel phase prior to downsampling, concatenated with NPR and $3{\times}$SRM filters (15~ch); (b) leak-free from-scratch real-only 3-decoder autoencoder bank with visual QC excluding color-shifted \texttt{latent8x}; (c) restricted-RF ResNet-50 truncation with hybrid spatial pooling and weak patch-level supervision.}
+  \includegraphics[width=0.68\textwidth]{network_architectures.png}
+  \caption{Detailed neural network architectures coexisting with the macro flowchart in Fig.~\ref{fig:framework} (from scratch; height $\propto$ spatial resolution): (a) dual front-end \& stride-1 stem; (b) multi-scale ResNet-50 (L2/L3/L4/RGB); (c) DenseNet-121; (d) Patch16-MIL ResNet-18 ($4{\times}4$ native $128^2$ tiles); (e) SE-ResNeXt-50 with zoomed SE block; (f) real-only 3-decoder AE.}
   \label{fig:modules}
 \end{figure*}
 
@@ -257,7 +257,7 @@ Because cross-generator shift compresses most unseen synthetic logits below $0$,
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.66\textwidth]{training_curves.png}
+  \includegraphics[width=0.60\textwidth]{training_curves.png}
   \caption{Training loss, validation balanced accuracy, and AUROC across representative Batches~1--7 milestones on \texttt{fold0}. Replacing ConvNeXt-Tiny's $4{\times}4$ patchify stem with our stride-1 forensic stem raises validation accuracy from 57.3\% to 95.8\% (+38.5~pt).}
   \label{fig:curves}
 \end{figure*}
@@ -358,7 +358,7 @@ Table~\ref{tab:ablation_f0} summarizes our progressive \texttt{fold0} ablations 
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.62\textwidth]{ablation_progression.png}
+  \includegraphics[width=0.56\textwidth]{ablation_progression.png}
   \caption{(a) End-to-end Kaggle Public LB progression from prior iterations (V4 59.6\%, V3 74.1\%) to our 40-model champion (\textbf{79.60\%}, +5.50~pt). (b) Batch~6--7 controlled Pure-RGB share reveals a clear U-shaped curve peaking at 20\% Pure-RGB, while equal-variance 1D Otsu consistently beats heteroscedastic 1D GMM as Real peaks sharpen.}
   \label{fig:prog}
 \end{figure*}
@@ -371,14 +371,14 @@ Table~\ref{tab:5fold} presents all 11 full 5-fold families (55 total checkpoints
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.60\textwidth]{grand_ensemble_calibration.png}
+  \includegraphics[width=0.54\textwidth]{grand_ensemble_calibration.png}
   \caption{(a) Pairwise \texttt{test.zip} logit correlations across all 11 5-fold families (55 models), revealing two distinct representation blocks: NPR+SRM (top-left $8{\times}8$) and Pure-RGB (bottom-right $3{\times}3$), with cross-block $r{\approx}0.85$--$0.89$. (b) B6 40-model mean-logit histogram ($n{=}1{,}000$) overlaid with fitted GMM densities ($\mu_0{=}{-}3.71,\sigma_0{=}0.40$ vs.\ $\mu_1{=}{-}0.66,\sigma_1{=}1.85$). Otsu ($z^*{=}{-}1.93$, 340 fakes) hits the optimal valley (\textbf{79.60\%}), whereas GMM $P{\ge}0.5$ ($z^*{=}{-}2.86$, 456 fakes) cuts into the Real right shoulder (\textbf{76.60\%}).}
   \label{fig:calib}
 \end{figure*}
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.52\textwidth]{qualitative_heatmaps.jpg}
+  \includegraphics[width=0.44\textwidth]{qualitative_heatmaps.jpg}
   \caption{Qualitative spatial anomaly localization on \texttt{fold0} clean validation images (strictly zero \texttt{test.zip} images). Rows show input RGB, amplified $2{\times}2$ NPR residual, \texttt{R50-L2} ($64{\times}64$ patch logits), and \texttt{R50-L3 mild} ($32{\times}32$ patch logits).}
   \label{fig:qual}
 \end{figure*}

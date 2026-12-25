@@ -6,7 +6,11 @@
 
 ## 一、最终系统总架构图
 
-![整体系统架构图](../outputs/figures/overall_framework.png)
+![整体系统流程图](../outputs/figures/overall_framework.png)
+
+### 全部神经网络内部结构一览（少字版，与系统流程图互补）
+
+![全部神经网络架构全景图](../outputs/figures/network_architectures.png)
 
 最终胜出方案（**40 模型 · 5 大等权超级家族**）共 4 步：
 1. **输入与训练增强**：坚持 **`512×512` 原生分辨率**（绝不缩放），结合 `native_jpeg` 与温和抗重采样 **`native_mild`**，同时混入零泄漏、仅由 `fold0` 训练集真图从零训出的 **3 个解码器 AE 重建图** 当困难假图；

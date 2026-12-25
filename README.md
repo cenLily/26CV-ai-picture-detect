@@ -10,7 +10,7 @@
 
 ## Visual Summary
 
-- Architecture diagrams: [outputs/figures/overall_framework.png](outputs/figures/overall_framework.png), [outputs/figures/module_details.png](outputs/figures/module_details.png)
+- System flowchart & detailed layer-level network architectures: [outputs/figures/overall_framework.png](outputs/figures/overall_framework.png), [outputs/figures/network_architectures.png](outputs/figures/network_architectures.png) *(module summary: [outputs/figures/module_details.png](outputs/figures/module_details.png))*
 - Forensic EDA & AE QC: [outputs/eda/forensic_spectra.png](outputs/eda/forensic_spectra.png), [outputs/eda/noise_umap_clusters.png](outputs/eda/noise_umap_clusters.png), [outputs/batch3/ae4_preview.jpg](outputs/batch3/ae4_preview.jpg)
 - Training loss / Balanced Acc / AUROC curves (Batches 1–7, incl. ConvNeXt stride-1 `+38.5 pt` fix): [outputs/figures/training_curves.png](outputs/figures/training_curves.png)
 - Kaggle LB progression, Pure-RGB ratio U-curve & Otsu vs GMM: [outputs/figures/ablation_progression.png](outputs/figures/ablation_progression.png)
