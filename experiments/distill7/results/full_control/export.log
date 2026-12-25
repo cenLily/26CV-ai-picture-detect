@@ -1,0 +1,3 @@
+{"checkpoint": "/datadrive1/v-xyan/CV-final/release/kd7_full_control/student.pt", "epoch": 3, "params": 7005281, "threshold": -1.7421875, "fake": 328, "seconds": 3.581}
+/datadrive1/v-xyan/CV-final/release/kd7_full_control.tar 28661760 062c5ee8be575f1766247da3699dce2351bdbaacb0c0f824cb00683287e7755f
+/datadrive1/v-xyan/CV-final/release/kd7_full_control/kd7_full_control.csv acdcc265fe1e6ebb0e2247d9c56d4e7a64d35f457ef833a8dfadbed834cffd62

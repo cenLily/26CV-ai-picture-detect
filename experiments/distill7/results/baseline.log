@@ -1,0 +1,1 @@
+{"checkpoint": "../../outputs/batch6/fold0/densenet121_npr_srm_mild_ae3/best.pt", "epoch": 43, "params": 7005281, "threshold": -2.203125, "fake": 308, "seconds": 7.9928}

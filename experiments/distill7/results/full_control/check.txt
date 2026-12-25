@@ -1,0 +1,10 @@
+epoch 1 view counts [2667, 2667, 2666] order SHA256 551cb8cb34935a4e50b710fba3c4fa9772fea35606cce3ee4df1048c61f574dc
+epoch 2 view counts [2666, 2667, 2667] order SHA256 44c6943fbae83335f162d03ef6703c2798bee04821df38e2a71a1ed85915a08a
+epoch 3 view counts [2667, 2666, 2667] order SHA256 18b0c9bb46f21d8650b844e73cda9caff92b3fdb30bc478c582ac8cd192786c4
+All 8,000 images covered in ['clean', 'jpeg60', 'resize75_q60']
+control threshold -1.9140625 positive 321
+fold0 threshold -2.1171875 positive 327
+control to fold0 real to fake 7 fake to real 1 rank correlation 0.959768
+full_control threshold -1.7421875 positive 328
+full threshold -1.72265625 positive 350
+full_control to full real to fake 22 fake to real 0 rank correlation 0.949902

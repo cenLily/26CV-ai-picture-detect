@@ -1,9 +1,21 @@
-# 检查点文件（Checkpoints）清单与外部链接说明
+# 检查点与复现
 
-按课程提交要求 **(1) 最终代码和检查点文件（checkpoint），允许 link 到外部文件**：  
-为保持 GitHub 仓库轻量清晰，所有 `.pt` 权重文件未直接提交到 Git，均完整保存在远端 A100 服务器 `/datadrive1/v-xyan/CV-final/outputs/` 下，并将最终胜出 **40 模型（Public LB `0.79600`）+ 3 个 AE 权重** 打包为单个归档文件供外部托管与复现。
+## KD7 Full 单模型（主结果 0.80600）
 
-## 零、最终胜出 40 模型归档包（`b6_40model_grand_otsu.csv`, Public LB **`0.79600`**）
+独立推理包位于项目服务器的 `/datadrive1/v-xyan/CV-final/release/kd7_full.tar`。它包含一个 7,005,281 参数的 DenseNet121 NPR+SRM、推理代码、说明、校验清单和参考 CSV。推理不加载教师和 AE。仓库按原约定不提交二进制权重，归档需从项目服务器单独获取。
+
+| 文件 | 字节数 | SHA-256 |
+|---|---:|---|
+| `kd7_full.tar` | 28,661,760 | `401a82b8bc035fa8f4d7901e23f722ad686a62916b60d93c76b805fbffb613ce` |
+| [kd7_full.csv](experiments/distill7/kd7_full.csv) | 17,016 | `bff335831869b0519d11c366e2701580e9e141702300d0fae10f9a5240fd12a9` |
+
+[独立推理步骤](experiments/distill7/USAGE.md) · [完整训练依赖与复现](experiments/distill7/REPRODUCE.md) · [公开榜和配对消融](experiments/distill7/README.md)
+
+同目录还有 [kd7_fold0.tar](experiments/distill7/results/fold0/export.log)（0.79700）、[kd7_control.tar](experiments/distill7/results/control/export.log)（0.79500）和 [kd7_full_control.tar](experiments/distill7/results/full_control/export.log)（0.79600）。链接指向对应打包日志和校验值。
+
+## B6 教师集成与早期实验
+
+## 零、B6 教师 40 模型归档包（`b6_40model_grand_otsu.csv`, Public LB **`0.79600`**）
 
 | 属性 | 值 |
 |---|---|
@@ -11,7 +23,7 @@
 | 文件清单 | 40 个胜出分类器（8 家族 × 5 折）+ 3 个 Real-Only AE + `MANIFEST.txt` + `SHA256SUMS.txt`（共 **45** 项） |
 | 归档大小 | **`2,178,785,280` 字节**（约 **2.03 GiB** / 2.1G） |
 | SHA-256 | `6ef8a465e1c947f9889d6e5578f502f3b191e7dc086c3eeb8f95d6710c733f6c` |
-| 外部下载链接 | `<TBD: 请上传至 Hugging Face / 网盘 / GitHub Release (分卷) 后填入此处公开链接>` |
+| 获取方式 | 项目服务器单独获取 |
 
 ### 解压与一键复现（`0.79600`）
 
@@ -57,27 +69,27 @@ bash src/reproduce_final_0796.sh
 
 ### Batch 3（截断感受野深度消融 + 3-AE，4 模型 Otsu 集成 Kaggle **0.75900**）
 - `outputs/batch3/fold0/r50_l2_npr_ae3/best.pt`（**1.53M**）
-- `outputs/batch3/fold0/r50_l2_npr_srm_ae3/best.pt`（**1.53M**，`fold0` AUC **0.9981**）★*含入最终归档*
+- `outputs/batch3/fold0/r50_l2_npr_srm_ae3/best.pt`（**1.53M**，`fold0` AUC **0.9981**）★*含入 B6 归档*
 - `outputs/batch3/fold0/r50_l3_npr_ae3/best.pt`（**8.66M**）
-- `outputs/batch3/fold0/r50_full_npr_ae3/best.pt`（23.56M）★*含入最终归档*
+- `outputs/batch3/fold0/r50_full_npr_ae3/best.pt`（23.56M）★*含入 B6 归档*
 
 ### Batch 4（4 大正交模型家族 + 3-AE，3 空间家族 Otsu 集成 Kaggle **0.77900**）
-- `outputs/batch4/fold0/densenet121_npr_srm_ae3/best.pt`（7.01M）★*含入最终归档*
+- `outputs/batch4/fold0/densenet121_npr_srm_ae3/best.pt`（7.01M）★*含入 B6 归档*
 - `outputs/batch4/fold0/freq_ycbcr_ae3/best.pt`（1.99M，负对照消融，Kaggle **0.59900**）
-- `outputs/batch4/fold0/patch16_r18_npr_srm_ae3/best.pt`（11.26M）★*含入最终归档*
-- `outputs/batch4/fold0/r50_l3_npr_srm_ae3/best.pt`（8.66M）★*含入最终归档*
+- `outputs/batch4/fold0/patch16_r18_npr_srm_ae3/best.pt`（11.26M）★*含入 B6 归档*
+- `outputs/batch4/fold0/r50_l3_npr_srm_ae3/best.pt`（8.66M）★*含入 B6 归档*
 
-### Batch 5（全 5 折交叉验证 · 4 大空间家族，零泄漏 3-AE 池，Kaggle `0.77400`）★*含入最终归档*
+### Batch 5（全 5 折交叉验证 · 4 大空间家族，零泄漏 3-AE 池，Kaggle `0.77400`）★*含入 B6 归档*
 Fold 0 复用 Batch 3/4 同配置权重，Folds 1–4 均独立训练（`seed = 42 + fold`），每折严格过滤本折验证集 Real 图对应的 AE 重建图：
 - `outputs/batch5/fold{1..4}/patch16_r18_npr_srm/best.pt`（11.26M，5-Fold Clean `0.9808 ± 0.0025`）
 - `outputs/batch5/fold{1..4}/resnet50_l2_npr_srm/best.pt`（1.53M，5-Fold Clean `0.9775 ± 0.0019`）
 - `outputs/batch5/fold{1..4}/resnet50_l3_npr_srm/best.pt`（8.66M，5-Fold Clean `0.9824 ± 0.0036`）
 - `outputs/batch5/fold{1..4}/densenet121_npr_srm/best.pt`（7.01M，5-Fold Clean `0.9816 ± 0.0044`）
 
-### Batch 6（最终胜出 **40 模型 8 家族异构大集成** · Kaggle **`0.79600`**）★*含入最终归档*
+### Batch 6（B6 教师 **40 模型 8 家族异构大集成** · Kaggle **`0.79600`**）★*含入 B6 归档*
 - **Wave 6A — 全局感受野 `resnet50_npr`（`native_jpeg`，Fold 0 复用 Batch 3）**：
   - `outputs/batch6/fold{1..4}/resnet50_npr/best.pt`（23.56M，5-Fold Clean `0.9749 ± 0.0048`）
-- **Wave 6B — Stride-1 ConvNeXt 消融对照（仅 `fold0`，未纳入最终集成）**：
+- **Wave 6B — Stride-1 ConvNeXt 消融对照（仅 `fold0`，未纳入 B6 集成）**：
   - `outputs/batch6/fold0/convnext_s1_npr_srm_mild_ae3/best.pt`（27.95M，Clean `0.9581` / AUC `0.9915`，较 Batch 1 `0.5731` 提升 **+38.50 pt**）
 - **Wave 6C — 3 大 `native_mild` 胜出家族（全 5 折，F0–F4 独立训练）**：
   - `outputs/batch6/fold{0..4}/r50_rgb_mild_ae3/best.pt`（23.56M，纯 RGB，5-Fold Clean `0.9710 ± 0.0027`）

@@ -1,0 +1,10 @@
+condition,model,n,correct,bal_acc,auc,gained_vs_initial,lost_vs_initial,gained_vs_control,lost_vs_control
+clean,initial,1600,1573,0.983125,0.998064,,,,
+clean,control,1600,1572,0.9825,0.997911,4,5,,
+clean,fold0,1600,1573,0.983125,0.998284,4,4,2,1
+jpeg60,initial,1600,1492,0.9325,0.98516,,,,
+jpeg60,control,1600,1499,0.936875,0.985551,24,17,,
+jpeg60,fold0,1600,1500,0.9375,0.985398,17,9,11,10
+resize75_q60,initial,1600,1490,0.93125,0.979577,,,,
+resize75_q60,control,1600,1476,0.9225,0.979201,29,43,,
+resize75_q60,fold0,1600,1482,0.92625,0.97907,22,30,14,8

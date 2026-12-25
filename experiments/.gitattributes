@@ -1,0 +1,4 @@
+# Keep the exact submission bytes so package checksums match on Linux and Windows.
+**/kd7_*.csv -text whitespace=cr-at-eol
+**/single7_f0.csv -text whitespace=cr-at-eol
+**/slim*_f0.csv -text whitespace=cr-at-eol

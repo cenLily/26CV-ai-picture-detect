@@ -1,10 +1,38 @@
-# From-Scratch AI-Generated Image Detection
+# AI-Generated Image Detection with Out-of-Fold Distillation
 
-> **100% trained from random initialization** (`weights=None` / `pretrained=False`), zero external data or pretrained weights.  
-> **Final Kaggle Public LB Champion**: **`0.79600`** (`b6_40model_grand_otsu.csv`, 40-model 8-family Grand Heterogeneous Ensemble + `ltta2` + 1D Otsu, **+5.50 pt** over prior V3 `0.74100` and +20.0 pt over V4 `0.59600`!).  
-> **Secondary Selection**: **`0.79300`** (`b6_15model_mild_only_otsu.csv`, 15-model `native_mild` only).  
-> **CVPR 2027 实验报告 (≤8 页双栏 PDF)**: [paper/03-experiment-report.pdf](paper/03-experiment-report.pdf) · **eLearning 提交指南**: [SUBMISSION_GUIDE.md](SUBMISSION_GUIDE.md)  
-> **易读版技术报告**: [docs/TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md) · **详细公式与实验配置**: [docs/METHOD_AND_EXPERIMENTS.md](docs/METHOD_AND_EXPERIMENTS.md) · **专业术语速查**: [docs/GLOSSARY.md](docs/GLOSSARY.md) · **Checkpoint 清单与复现**: [CHECKPOINTS.md](CHECKPOINTS.md)
+**KD7 Full** scores **0.80600** on the Kaggle public leaderboard with a single DenseNet121 detector. The B6 ensemble scores 0.79600 with 40 classifiers. All models originated from random initialization on the course data. The student starts from our own fold-0 checkpoint and trains for three more epochs.
+
+| Model | Parameters | Forward time per 1,000 images | Public score |
+|---|---:|---:|---:|
+| B6 Grand, 40 classifiers | 540.69M | 107.24 s | 0.79600 |
+| Slim58, four classifiers | 57.65M | 11.47 s | 0.79000 |
+| Slim15, three classifiers | 15.54M | 8.66 s | 0.78800 |
+| KD7 Full control, hard labels only | 7.01M | 3.58 s | 0.79600 |
+| **KD7 Full, out-of-fold distillation** | **7.01M** | **3.52 s** | **0.80600** |
+
+The student uses 98.70% fewer inference parameters. Timings cover two views per image on an A100 80GB PCIe with cached inputs, batch size 64 and BF16. They exclude decoding, loading weights and calibration. The B6 time sums 40 sequential passes. Slim timings average the single-fold configurations. These are forward-pass measurements from the project runs.
+
+For each training image, eight teachers from the fold that held it out supply soft targets. Both full-data runs see the same 8,000 images in three conditions. The student changes 22 decisions relative to the hard-label control and gains 1.00 percentage point on the public split. Neither full-data model has an independent validation split.
+
+- [Primary prediction CSV](experiments/distill7/kd7_full.csv) · [Paired ablations and logs](experiments/distill7/README.md) · [Model subset study](experiments/slimming/README.md)
+- [Inference package and checksums](CHECKPOINTS.md) · [Training protocol](experiments/distill7/REPRODUCE.md) · [Course submission guide](SUBMISSION_GUIDE.md)
+- [Earlier Batches 1–7 report](paper/03-experiment-report.pdf) · [Technical background](docs/TECHNICAL_REPORT.md) · [Glossary](docs/GLOSSARY.md)
+
+## Run KD7 Full
+
+Obtain the verified package described in [CHECKPOINTS.md](CHECKPOINTS.md). Extract it into a new directory. The archive includes the inference code and a reference CSV. The original course test files are required.
+
+```bash
+tar -xf kd7_full.tar
+cd kd7_full
+sha256sum -c SHA256SUMS.txt
+python -B predict.py --data /path/to/data/raw --out replay.csv
+cmp replay.csv kd7_full.csv
+```
+
+The package preserves the historical batch threshold implementation for reproducibility. Its cumulative sum omits the smallest 99 logits. It is specific to this 1,000-image submission. See [inference notes](experiments/distill7/USAGE.md).
+
+## Historical experiments and teacher construction (Batches 1–7)
 
 ![整体系统架构图](outputs/figures/overall_framework.png)
 
@@ -94,6 +122,7 @@
 │   ├── TECHNICAL_REPORT.md     # 易读版技术报告（完整 Batch 1–7）
 │   ├── METHOD_AND_EXPERIMENTS.md  # Full principles, formulas, protocols & results
 │   └── GLOSSARY.md             # 核心专业术语速查手册（NPR/SRM/MIL/AE/Otsu 等）
+├── experiments/                # slimming/ and distill7/ with predictions, logs and scripts
 ├── paper/
 │   ├── 03-experiment-report.pdf # Compiled CVPR 2027 double-column report (≤8 pp body)
 │   ├── main.tex / authors.tex / references.bib
@@ -105,7 +134,7 @@
 └── outputs/                    # eda/, figures/, batch{1..7}/, submissions/batch{1..7}/
 ```
 
-## Quick Reproduction (Winning `0.79600` Ensemble)
+## Reproduce the B6 teacher ensemble (0.79600)
 
 ```bash
 source env.sh

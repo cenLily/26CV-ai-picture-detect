@@ -1,0 +1,3 @@
+{"checkpoint": "/datadrive1/v-xyan/CV-final/release/kd7_fold0/student.pt", "epoch": 3, "params": 7005281, "threshold": -2.1171875, "fake": 327, "seconds": 3.5164}
+/datadrive1/v-xyan/CV-final/release/kd7_fold0.tar 28661760 85b6c68199dfcc239815b74755504ada49af058e9680d4f44894ab61a47910f2
+/datadrive1/v-xyan/CV-final/release/kd7_fold0/kd7_fold0.csv d7aa527c5968589ef9d1576a83fc316f41faba3353a73379f3883121132f9d24

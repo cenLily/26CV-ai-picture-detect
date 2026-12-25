@@ -1,0 +1,18 @@
+  AE hard-neg pools loaded: [3200, 3200, 3200] (ae_prob=0.35)
+1 0 seconds 2.4
+1 25 seconds 19.5
+1 50 seconds 36.6
+1 75 seconds 53.9
+Saved /datadrive1/v-xyan/CV-final/experiments/distill7/teacher_1.npz 70.6
+  AE hard-neg pools loaded: [3200, 3200, 3200] (ae_prob=0.35)
+2 0 seconds 1.9
+2 25 seconds 19.2
+2 50 seconds 36.5
+2 75 seconds 53.9
+Saved /datadrive1/v-xyan/CV-final/experiments/distill7/teacher_2.npz 70.7
+  AE hard-neg pools loaded: [3200, 3200, 3200] (ae_prob=0.35)
+3 0 seconds 1.9
+3 25 seconds 19.4
+3 50 seconds 41.5
+3 75 seconds 58.8
+Saved /datadrive1/v-xyan/CV-final/experiments/distill7/teacher_3.npz 75.4
