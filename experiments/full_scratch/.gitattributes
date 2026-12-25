@@ -1,0 +1,5 @@
+full_scratch_e44.csv -text whitespace=cr-at-eol
+run.sh text eol=lf
+results/history.csv -text whitespace=cr-at-eol
+results/config.json text eol=lf
+USAGE.md text eol=lf

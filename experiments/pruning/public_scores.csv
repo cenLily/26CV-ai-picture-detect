@@ -1,0 +1,7 @@
+removed,score,source
+none,0.79600,b6_40model_grand_otsu.csv
+densenet,,b6_drop_densenet.csv
+pt16,,b6_drop_pt16.csv
+multiscale,,b6_drop_multiscale.csv
+serx,,b6_drop_serx.csv
+rgb,0.78900,b6_35model_npr_mild_otsu.csv

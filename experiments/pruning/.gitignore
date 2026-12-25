@@ -1,0 +1,10 @@
+inputs/
+__pycache__/
+
+archive/
+preview.aux
+preview.fls
+preview.fdb_latexmk
+preview.out
+preview.xdv
+*.log
