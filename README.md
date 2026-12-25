@@ -35,11 +35,14 @@ The package preserves the historical batch threshold implementation for reproduc
 
 ## Historical experiments and teacher construction (Batches 1–7)
 
-![整体系统架构图](outputs/figures/overall_framework.png)
+The B6 teacher combines five families, eight variants and five folds per variant. KD7 Full uses one student at inference.
+
+![B6 teacher training and inference pipeline](paper/figures/overall_framework_final.png)
 
 ## Visual Summary
 
-- System flowchart & detailed layer-level network architectures: [outputs/figures/overall_framework.png](outputs/figures/overall_framework.png), [outputs/figures/network_architectures.png](outputs/figures/network_architectures.png) *(module summary: [outputs/figures/module_details.png](outputs/figures/module_details.png))*
+- [B6 pipeline](paper/figures/overall_framework_final.pdf) · [Teacher architectures](paper/figures/network_architectures_final.png) · [Forensic inputs, autoencoders and hybrid pooling](paper/figures/module_details_final.png)
+- Earlier detailed diagrams for reference — [Pipeline](outputs/figures/overall_framework.png) · [Networks](outputs/figures/network_architectures.png) · [Modules](outputs/figures/module_details.png)
 - Forensic EDA & AE QC: [outputs/eda/forensic_spectra.png](outputs/eda/forensic_spectra.png), [outputs/eda/noise_umap_clusters.png](outputs/eda/noise_umap_clusters.png), [outputs/batch3/ae4_preview.jpg](outputs/batch3/ae4_preview.jpg)
 - Training loss / Balanced Acc / AUROC curves (Batches 1–7, incl. ConvNeXt stride-1 `+38.5 pt` fix): [outputs/figures/training_curves.png](outputs/figures/training_curves.png)
 - Kaggle LB progression, Pure-RGB ratio U-curve & Otsu vs GMM: [outputs/figures/ablation_progression.png](outputs/figures/ablation_progression.png)

@@ -1,22 +1,21 @@
 # AI 生成图像识别 · 技术报告（终版，易读版）
 
-> **一句话总结**：在**禁止任何预训练模型与外部数据**的前提下，我们从“像素级取证诊断数据集捷径”出发，迭代完成了 **7 批共 55 个全 5 折从零训练模型（11 大家族）+ 跨源留出实验 + 严格消融**。最终胜出模型 **`b6_40model_grand_otsu.csv`**（40 模型 8 家族异构大集成 + Logit 空间 `ltta2` + 无监督 1D Otsu）在 **8,000 张全 5 折 OOF 上达 98.50% Balanced Acc（AUROC 0.9985）**，并在 **Kaggle 公开榜取得 `0.79600`**，较旧版 V3（`0.74100`）提升 **+5.50 个百分点**、较 V4/V5（`0.59600/0.59800`）提升 **+20.0 个百分点**。
+> **一句话总结**：在**禁止任何预训练模型与外部数据**的前提下，我们从“像素级取证诊断数据集捷径”出发，迭代完成了 **7 批共 55 个全 5 折从零训练模型（11 个变体）+ 跨源留出实验 + 严格消融**。B6 教师集成 **`b6_40model_grand_otsu.csv`**（5 个家族、8 个变体、40 个分类器）在 **8,000 张全 5 折 OOF 上达 98.50% Balanced Acc（AUROC 0.9985）**，并在 **Kaggle 公开榜取得 `0.79600`**，较旧版 V3（`0.74100`）提升 **+5.50 个百分点**、较 V4/V5（`0.59600/0.59800`）提升 **+20.0 个百分点**。
 
 ---
 
-## 一、最终系统总架构图
+## 一、B6 教师集成的训练和推理流程
 
-![整体系统流程图](../outputs/figures/overall_framework.png)
+![B6 教师集成流程图](../paper/figures/overall_framework_final.png)
 
-### 全部神经网络内部结构一览（少字版，与系统流程图互补）
+### 教师网络与训练用自编码器
 
-![全部神经网络架构全景图](../outputs/figures/network_architectures.png)
+![取证前端、多尺度 ResNet、DenseNet、Patch16、SE-ResNeXt 和三个独立自编码器](../paper/figures/network_architectures_final.png)
 
-最终胜出方案（**40 模型 · 5 大等权超级家族**）共 4 步：
-1. **输入与训练增强**：坚持 **`512×512` 原生分辨率**（绝不缩放），结合 `native_jpeg` 与温和抗重采样 **`native_mild`**，同时混入零泄漏、仅由 `fold0` 训练集真图从零训出的 **3 个解码器 AE 重建图** 当困难假图；
-2. **双路物理取证前端**：7 个高通家族（35 模型）吃 **`RGB + NPR + 3×SRM` 共 15 通道残差图**；纯 RGB 家族（5 模型）吃 **`3 通道纯 RGB`**（补足弱 NPR 测试图的盲区）；
-3. **五大等权超级家族（每组权重 `0.20`）**：`DenseNet-121 (nj + mild, 10M)`、`Patch16-MIL ResNet-18 (5M)`、`Multi-Scale ResNet-50 L2/L3/L4 (15M)`、`SEResNeXt-50 (mild, 5M)`、`ResNet-50 Pure-RGB (mild, 5M)`；
-4. **融合与无监督校准**：全模型在 **Logit 空间**做 `ltta2`（原图 + 水平翻转）平均，再用 **1D Otsu** 自动找真假分布谷底（`z* = −1.9285`，340/1000 预测为 Fake），**全程零测试标签**。
+1. **训练增强**。两种策略均输出 `512×512` 图像。`native_jpeg` 保持原始几何尺寸，JPEG 质量范围为 45–95。`native_mild` 加入轻度缩放往返，JPEG 质量范围为 50–95。
+2. **输入通道**。30 个分类器使用 RGB、NPR 和 SRM 共 15 通道。ResNet-50 L4 的 5 个分类器仅用 RGB 和 NPR 共 6 通道，纯 RGB 分支的 5 个分类器只用 3 通道。
+3. **五家族融合**。DenseNet、Patch16、多尺度 ResNet、SE-ResNeXt 和纯 RGB 各占 20%。家族内的变体等权，每个变体训练 5 折，共 8 个变体、40 个分类器。
+4. **教师推理**。先平均原图与水平翻转图的 logit，再按变体和家族融合。沿用项目的 Otsu 变体，B6 阈值为 −1.9285，1,000 张测试图中 340 张判为生成图。最终部署只运行 [KD7 单模型](../experiments/distill7/README.md)。
 
 ---
 
@@ -38,15 +37,19 @@
 
 ## 三、核心技术演进（Batch 1 → Batch 7 完整闭环）
 
-![三大核心模块原理图](../outputs/figures/module_details.png)
+![取证前端、训练样本构造与 L2 混合池化](../paper/figures/module_details_final.png)
+
+[新版流程图 PDF](../paper/figures/overall_framework_final.pdf) · [新版网络图 PDF](../paper/figures/network_architectures_final.pdf) · [新版模块图 PDF](../paper/figures/module_details_final.pdf)
+
+旧版详细图供查阅：[流程图](../outputs/figures/overall_framework.png) · [网络图](../outputs/figures/network_architectures.png) · [模块图](../outputs/figures/module_details.png)
 
 1. **增强甜点区：`antishortcut` → `native_jpeg` → `native_mild`**
    - 破坏性重增强 `antishortcut` 抹掉了真图微痕，Kaggle 仅 `0.65000` / `0.58300`；
    - 无损 `native_jpeg`（仅翻转/旋转 + JPEG Q45–95）压回高精确率（**92.8%**），单折 `r50_npr_natjpeg_ae` 跃升至 **`0.70300`**；
    - 对 `test.zip` 的无监督体检发现测试集块效应极低（`blk≈1.002`）、`NPR` 残差弱 30%（`0.014` vs `0.020`），据此设计温和 **`native_mild`**（`p=0.40` 轻缩放往返 `0.75–0.95→512` + `JPEG Q50–95`）。**仅 15 个 `native_mild` 模型就冲到 `0.79300`！**
-2. **零泄漏 3 解码器 Real-Only 自编码器（AE）**
-   - 仅用 3,200 张 `fold0` 真图从零训练 `Deconv (31.84 dB)`、`Bilinear (30.85 dB)`、`PixelShuffle (31.96 dB)`；肉眼质检发现 `latent8x (25.83 dB)` 把绿色染偏成黄褐色，果断剔除（[ae4_preview.jpg](../outputs/batch3/ae4_preview.jpg)）。
-   - 零缩放增强下，`Res75+Q60` 从 **89.94% → 93.87%**（+3.93 pt）。全 5 折训练时按折过滤验证集真图 ID，确保**零泄漏**。
+2. **三个独立训练的真图自编码器（AE）**
+   - 仅用 `fold0` 训练部分的 3,200 张真图从零训练 `Deconv (31.84 dB)`、`Bilinear (30.85 dB)`、`PixelShuffle (31.96 dB)`；肉眼质检发现 `latent8x (25.83 dB)` 把绿色染偏成黄褐色，果断剔除（[ae4_preview.jpg](../outputs/batch3/ae4_preview.jpg)）。
+   - 零缩放增强下，`Res75+Q60` 从 **89.94% → 93.87%**（+3.93 pt）。各折复用同一组 AE 权重。分类器只采样源图 ID 属于本折训练集的重建图。
 3. **`stride=1` 取证前端 + `ConvNeXt` 起死回生**
    - 传统 `4×4` patchify stem 直接毁掉像素相位，从零训练的 `ConvNeXt-Tiny` 在 Batch 1 只有 **`57.31%`**；换成 `stride=1` 3×3 取证前端后，`fold0` 飙升至 **`95.81% / AUROC 0.9915`（+38.50 pt！）**。
 4. **感受野截断与正交家族消融（含负对照）**
@@ -56,7 +59,7 @@
    - Batch 5 全 5 折 20 模型使用概率空间 `tta4`（且漏掉全局感受野 `L4`），LB 停在 `0.76900–0.77400`。
    - Batch 6 改为 **Logit 空间 `ltta2`** 并加入全局 `L4` + `native_mild` + 纯 RGB `ResNet50-RGB`，一举突破至 **`0.79600`**（无纯 RGB 的 35 模型为 `0.78900`，证明纯 RGB 单独贡献 **`+0.70 pt`**！）。
 6. **Batch 7：Pure-RGB 比例 U 型曲线 & Otsu vs GMM 校准机理**
-   - 扩至 **11 大家族共 55 个全 5 折模型**后，45 模型高分离度 OOF 在 `Q60` AUROC 达 **`0.9891`**、`Res75+Q60` 达 **`0.9435`**；`leave_c3` Q60 从 **`0.5040` 暴涨到 `0.8685`（+36.5 pt）**。
+   - 扩至 **11 个变体共 55 个全 5 折模型**后，45 模型高分离度 OOF 在 `Q60` AUROC 达 **`0.9891`**、`Res75+Q60` 达 **`0.9435`**；`leave_c3` Q60 从 **`0.5040` 暴涨到 `0.8685`（+36.5 pt）**。
    - 线上对照揭示一条极其清晰的 **Pure-RGB 占比 U 型曲线**：`0%` (`0.789`) → **`20%` (`0.796` 峰值)** → `50%` (`0.784 / 0.783`) → `100%` (`0.768`，纯 RGB 仍超 V3 `+2.7 pt`)。
    - 同时揭露了为什么等方差 **1D Otsu** 全面胜过异方差 **1D GMM**：随着强模型把 Real 峰压得极窄（`σ0 = 0.17–0.40`，最高 `19.8σ` 分离），GMM 会把大量 Real 右肩误切为 Fake（`456–566` 张 → `0.766 / 0.748 / 0.730`），而 Otsu 始终稳稳落在精确率-召回率谷底（`325–341` 张 → `0.783–0.796`）。
 
@@ -68,7 +71,7 @@
 
 ![Kaggle 进展与 Pure-RGB 比例 U 型曲线](../outputs/figures/ablation_progression.png)
 
-![11 家族相关性热力图与 Otsu vs GMM 校准](../outputs/figures/grand_ensemble_calibration.png)
+![11 个变体相关性热力图与 Otsu vs GMM 校准](../outputs/figures/grand_ensemble_calibration.png)
 
 ### 空间异常热力图与错例分析（`fold0` 验证集，零测试图像）
 
