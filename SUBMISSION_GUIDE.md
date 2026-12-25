@@ -23,10 +23,10 @@
 
 | 材料 | 文件与核对项 |
 |---|---|
-| 代码和检查点 | [GitHub 仓库](https://github.com/cenLily/26CV-ai-picture-detect) 与 [kd7_full.tar 校验值](CHECKPOINTS.md)。权重包需随作业附上或提供可访问链接。 |
+| 代码和检查点 | [GitHub 仓库](https://github.com/cenLily/26CV-ai-picture-detect) 与 [Hugging Face 公开权重仓库](https://huggingface.co/cen6655/26CV-ai-gen-images-detect)（含 `student/kd7_full.tar`、`pruning/`、`ablations/`、`teacher/b6_40model.tar` 及 `SHA256SUMS.txt`，详见 [CHECKPOINTS.md](CHECKPOINTS.md)）。 |
 | 训练与评估记录 | [蒸馏日志和消融](experiments/distill7/README.md)、[精简实验](experiments/slimming/README.md)、[教师训练日志](logs/) 与 [历史实验](outputs/)。完整复训还需服务器的逐图预测及训练数据。 |
 | 论文 | [原版报告](paper/03-experiment-report.pdf) 仅覆盖 Batches 1–7，尚未纳入 KD7。提交前核对论文中主结果、署名、页数和权重对应关系。 |
 
 ## 四、结果摘要
 
-项目仅使用课程数据和组内从零训练的权重。我们将 8 个家族、5 折共 40 个分类器的预测用于蒸馏。每张图使用对应验证折的 8 个教师分数。最终推理使用一个 7.01M 参数的 DenseNet121，公开榜达到 0.80600。全量普通续训对照和原 40 模型集成均为 0.79600。
+项目仅使用课程数据和组内从零训练的权重。我们将 8 个家族、5 折共 40 个分类器的预测用于蒸馏。每张图使用对应验证折的 8 个教师分数。最终推理使用一个 7.01M 参数的 DenseNet121，公开榜达到 0.80600。全量普通续训对照和原 40 模型集成均为 0.79600。全部检查点已公开上传至 [Hugging Face](https://huggingface.co/cen6655/26CV-ai-gen-images-detect)（commit `b01bfca9113314d28de6edc591a01e1fa6005b95`）。

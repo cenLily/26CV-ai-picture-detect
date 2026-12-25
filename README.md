@@ -15,15 +15,16 @@ The student uses 98.70% fewer inference parameters. Timings cover two views per 
 For each training image, eight teachers from the fold that held it out supply soft targets. Both full-data runs see the same 8,000 images in three conditions. The student changes 22 decisions relative to the hard-label control and gains 1.00 percentage point on the public split. Neither full-data model has an independent validation split.
 
 - [Primary prediction CSV](experiments/distill7/kd7_full.csv) · [Paired ablations and logs](experiments/distill7/README.md) · [Model subset study](experiments/slimming/README.md)
-- [Inference package and checksums](CHECKPOINTS.md) · [Training protocol](experiments/distill7/REPRODUCE.md) · [Course submission guide](SUBMISSION_GUIDE.md)
+- [Hugging Face checkpoints](https://huggingface.co/cen6655/26CV-ai-gen-images-detect) · [Inference package and checksums](CHECKPOINTS.md) · [Training protocol](experiments/distill7/REPRODUCE.md) · [Course submission guide](SUBMISSION_GUIDE.md)
 - [Earlier Batches 1–7 report](paper/03-experiment-report.pdf) · [Technical background](docs/TECHNICAL_REPORT.md) · [Glossary](docs/GLOSSARY.md)
 
 ## Run KD7 Full
 
-Obtain the verified package described in [CHECKPOINTS.md](CHECKPOINTS.md). Extract it into a new directory. The archive includes the inference code and a reference CSV. The original course test files are required.
+Download the verified package from [Hugging Face](https://huggingface.co/cen6655/26CV-ai-gen-images-detect) (or check [CHECKPOINTS.md](CHECKPOINTS.md) for hashes and alternate bundles). Extract it into a new directory. The archive includes the inference code and a reference CSV. The original course test files are required.
 
 ```bash
-tar -xf kd7_full.tar
+hf download cen6655/26CV-ai-gen-images-detect student/kd7_full.tar --local-dir .
+tar -xf student/kd7_full.tar
 cd kd7_full
 sha256sum -c SHA256SUMS.txt
 python -B predict.py --data /path/to/data/raw --out replay.csv

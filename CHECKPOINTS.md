@@ -1,8 +1,26 @@
 # 检查点与复现
 
+> **公开权重仓库（Hugging Face）**：<https://huggingface.co/cen6655/26CV-ai-gen-images-detect>（commit `b01bfca9113314d28de6edc591a01e1fa6005b95`，公开可访问，含 `SHA256SUMS.txt` 与模型卡 `README.md`，共 20 个文件）
+
+| HF 仓库路径 | 说明 | 参数量 | Kaggle Public LB |
+|---|---|---:|---:|
+| [`student/kd7_full.tar`](https://huggingface.co/cen6655/26CV-ai-gen-images-detect/blob/main/student/kd7_full.tar) | **主结果独立推理包**（权重 + 代码 + CSV） | **7.01M** | **0.80600** |
+| [`student/kd7_full_student.pt`](https://huggingface.co/cen6655/26CV-ai-gen-images-detect/blob/main/student/kd7_full_student.pt) | **主结果单模型权重**（DenseNet121 NPR+SRM） | **7.01M** | **0.80600** |
+| [`ablations/kd7_fold0.tar`](https://huggingface.co/cen6655/26CV-ai-gen-images-detect/blob/main/ablations/kd7_fold0.tar) | 同折 `fold0` 蒸馏消融包 | 7.01M | 0.79700 |
+| [`ablations/kd7_full_control.tar`](https://huggingface.co/cen6655/26CV-ai-gen-images-detect/blob/main/ablations/kd7_full_control.tar) | 全量 8,000 张无蒸馏对照包 | 7.01M | 0.79600 |
+| [`ablations/kd7_control.tar`](https://huggingface.co/cen6655/26CV-ai-gen-images-detect/blob/main/ablations/kd7_control.tar) | 同折 `fold0` 无蒸馏对照包 | 7.01M | 0.79500 |
+| [`pruning/slim58_f0.tar`](https://huggingface.co/cen6655/26CV-ai-gen-images-detect/blob/main/pruning/slim58_f0.tar) | 4 模型精简集成包 | 57.65M | 0.79000 |
+| [`pruning/slim15_f0.tar`](https://huggingface.co/cen6655/26CV-ai-gen-images-detect/blob/main/pruning/slim15_f0.tar) | 3 模型精简集成包 | 15.54M | 0.78800 |
+| [`teacher/b6_40model.tar`](https://huggingface.co/cen6655/26CV-ai-gen-images-detect/blob/main/teacher/b6_40model.tar) | 完整 B6 40 模型教师 + 3 AE 归档 | 540.69M | 0.79600 |
+
+```bash
+# 快速下载主结果 KD7 Full（0.80600）
+hf download cen6655/26CV-ai-gen-images-detect student/kd7_full.tar --local-dir .
+```
+
 ## KD7 Full 单模型（主结果 0.80600）
 
-独立推理包位于项目服务器的 `/datadrive1/v-xyan/CV-final/release/kd7_full.tar`。它包含一个 7,005,281 参数的 DenseNet121 NPR+SRM、推理代码、说明、校验清单和参考 CSV。推理不加载教师和 AE。仓库按原约定不提交二进制权重，归档需从项目服务器单独获取。
+独立推理包已公开托管于 Hugging Face（[`student/kd7_full.tar`](https://huggingface.co/cen6655/26CV-ai-gen-images-detect/blob/main/student/kd7_full.tar)），同时在项目服务器保留原档 `/datadrive1/v-xyan/CV-final/release/kd7_full.tar`。它包含一个 7,005,281 参数的 DenseNet121 NPR+SRM、推理代码、说明、校验清单和参考 CSV。推理不加载教师和 AE。仓库按原约定不提交二进制权重。
 
 | 文件 | 字节数 | SHA-256 |
 |---|---:|---|
@@ -19,11 +37,11 @@
 
 | 属性 | 值 |
 |---|---|
+| 公开下载链接（HF） | [`teacher/b6_40model.tar`](https://huggingface.co/cen6655/26CV-ai-gen-images-detect/blob/main/teacher/b6_40model.tar)（含 `teacher/MANIFEST.txt` 与 `teacher/b6_40model.SHA256SUMS.txt`） |
 | 远端归档路径 | `/datadrive1/v-xyan/CV-final/release/final_40model_0796_checkpoints.tar` |
 | 文件清单 | 40 个胜出分类器（8 家族 × 5 折）+ 3 个 Real-Only AE + `MANIFEST.txt` + `SHA256SUMS.txt`（共 **45** 项） |
 | 归档大小 | **`2,178,785,280` 字节**（约 **2.03 GiB** / 2.1G） |
 | SHA-256 | `6ef8a465e1c947f9889d6e5578f502f3b191e7dc086c3eeb8f95d6710c733f6c` |
-| 获取方式 | 项目服务器单独获取 |
 
 ### 解压与一键复现（`0.79600`）
 
