@@ -1,5 +1,6 @@
 """Summarize Batch 6 Phase 1 (Wave 6A 5-fold ResNet50-Full + 25-model OOF + Wave 6B native_mild + 9-family correlation)."""
 
+import os
 import json
 from pathlib import Path
 
@@ -7,7 +8,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import accuracy_score, balanced_accuracy_score, roc_auc_score
 
-ROOT = Path("/datadrive1/v-xyan/CV-final")
+ROOT = Path(os.environ.get("ROOT", Path(__file__).resolve().parents[2]))
 OUT_DIR = ROOT / "outputs" / "batch6"
 SUB_DIR = ROOT / "outputs" / "submissions"
 

@@ -1,5 +1,6 @@
 """Batch 7 Final Summary: 3 New 5-Fold Families + OOF Ensembles (15/30/45/55) + leave_c3/c2 Table + 11-Family Correlation."""
 
+import os
 import json
 import math
 from pathlib import Path
@@ -8,7 +9,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import accuracy_score, balanced_accuracy_score, roc_auc_score
 
-ROOT = Path("/datadrive1/v-xyan/CV-final")
+ROOT = Path(os.environ.get("ROOT", Path(__file__).resolve().parents[2]))
 OUT_DIR = ROOT / "outputs" / "batch7"
 XGEN_DIR = ROOT / "outputs" / "batch7_xgen"
 SUB_DIR = ROOT / "outputs" / "submissions"

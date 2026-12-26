@@ -1,7 +1,8 @@
+import os
 import json
 from pathlib import Path
 
-ROOT = Path("/datadrive1/v-xyan/CV-final/outputs/batch1")
+ROOT = Path(os.environ.get("ROOT", Path(__file__).resolve().parents[2])) / "outputs" / "batch1"
 SPLITS = ["fold0", "leave_c3", "leave_c2"]
 EXPS = ["r34_clean", "r34_antishortcut", "convnext_antishortcut", "r34_npr_antishortcut", "r34_npr_realcentric"]
 

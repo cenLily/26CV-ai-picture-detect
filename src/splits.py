@@ -1,8 +1,9 @@
+import os
 from pathlib import Path
 import pandas as pd
 from sklearn.model_selection import StratifiedKFold
 
-ROOT = Path("/datadrive1/v-xyan/CV-final")
+ROOT = Path(os.environ.get("ROOT", Path(__file__).resolve().parents[1]))
 LABELS_CSV = ROOT / "data" / "raw" / "train_labels.csv"
 CLUSTERS_CSV = ROOT / "outputs" / "eda" / "noise_clusters.csv"
 DATA_TRAIN = ROOT / "data" / "train"

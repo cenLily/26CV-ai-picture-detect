@@ -23,6 +23,7 @@ data/
 outputs/smoke/
 outputs/batch2/ae_recon_fold0/
 release/
+elearning_submission/
 
 # LaTeX build artifacts (keep paper/03-experiment-report.pdf)
 paper/*.aux

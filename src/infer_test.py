@@ -1,3 +1,4 @@
+import os
 import argparse
 import zipfile
 from pathlib import Path
@@ -12,7 +13,7 @@ from models import build_model
 
 cv2.setNumThreads(0)
 
-ROOT = Path("/datadrive1/v-xyan/CV-final")
+ROOT = Path(os.environ.get("ROOT", Path(__file__).resolve().parents[1]))
 TEST_ZIP = ROOT / "data" / "raw" / "test.zip"
 SAMPLE_CSV = ROOT / "data" / "raw" / "sample_submission.csv"
 

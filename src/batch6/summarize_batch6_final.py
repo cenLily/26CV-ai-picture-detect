@@ -1,5 +1,6 @@
 """Final Batch 6 Summary: All 8 Full 5-Fold Families (40 Models) + OOF Ensembles + 8-Family Test-Logit Correlation."""
 
+import os
 import json
 from pathlib import Path
 
@@ -7,7 +8,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import accuracy_score, balanced_accuracy_score, roc_auc_score
 
-ROOT = Path("/datadrive1/v-xyan/CV-final")
+ROOT = Path(os.environ.get("ROOT", Path(__file__).resolve().parents[2]))
 OUT_DIR = ROOT / "outputs" / "batch6"
 SUB_DIR = ROOT / "outputs" / "submissions"
 CONDS = ("clean", "jpeg60", "resize75_q60")

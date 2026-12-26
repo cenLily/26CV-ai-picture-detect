@@ -1,3 +1,4 @@
+import os
 import argparse
 import math
 import random
@@ -15,7 +16,7 @@ from torch.utils.data import DataLoader, Dataset
 
 cv2.setNumThreads(0)
 
-ROOT = Path("/datadrive1/v-xyan/CV-final")
+ROOT = Path(os.environ.get("ROOT", Path(__file__).resolve().parents[1]))
 SPLITS_CSV = ROOT / "outputs" / "splits.csv"
 
 

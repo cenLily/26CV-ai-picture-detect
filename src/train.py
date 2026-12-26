@@ -22,7 +22,7 @@ from torch.utils.data import DataLoader
 from dataset import ImageForensicDataset
 from models import RealCentricLoss, apply_spectral_band_dropout, build_model
 
-ROOT = Path("/datadrive1/v-xyan/CV-final")
+ROOT = Path(os.environ.get("ROOT", Path(__file__).resolve().parents[1]))
 SPLITS_CSV = ROOT / "outputs" / "splits.csv"
 
 

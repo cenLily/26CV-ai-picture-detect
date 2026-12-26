@@ -9,7 +9,8 @@ from pathlib import Path
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 os.environ.setdefault("MKL_NUM_THREADS", "1")
-os.environ.setdefault("NUMBA_CACHE_DIR", "/datadrive1/v-xyan/CV-final/.cache/numba")
+ROOT = Path(os.environ.get("ROOT", Path(__file__).resolve().parents[1]))
+os.environ.setdefault("NUMBA_CACHE_DIR", str(ROOT / ".cache" / "numba"))
 
 import cv2
 cv2.setNumThreads(0)
@@ -28,7 +29,6 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import umap
 
-ROOT = Path("/datadrive1/v-xyan/CV-final")
 DATA_TRAIN = ROOT / "data" / "train"
 LABELS_CSV = ROOT / "data" / "raw" / "train_labels.csv"
 OUT = ROOT / "outputs" / "eda"

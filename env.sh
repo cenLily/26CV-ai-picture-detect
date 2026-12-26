@@ -1,4 +1,4 @@
-export ROOT=/datadrive1/v-xyan/CV-final
+export ROOT="${ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"
 export TMPDIR="$ROOT/.cache/tmp"
 export PIP_CACHE_DIR="$ROOT/.cache/pip"
 export UV_CACHE_DIR="$ROOT/.cache/uv"

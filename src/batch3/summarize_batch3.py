@@ -1,8 +1,10 @@
+import os
 import json
 from pathlib import Path
 
-B2N = Path("/datadrive1/v-xyan/CV-final/outputs/batch2_native/fold0")
-B3 = Path("/datadrive1/v-xyan/CV-final/outputs/batch3/fold0")
+ROOT = Path(os.environ.get("ROOT", Path(__file__).resolve().parents[2]))
+B2N = ROOT / "outputs" / "batch2_native" / "fold0"
+B3 = ROOT / "outputs" / "batch3" / "fold0"
 
 ROWS = [
     ("B2N", B2N, "r34_natjpeg"),

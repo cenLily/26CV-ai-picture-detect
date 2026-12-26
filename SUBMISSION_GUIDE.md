@@ -25,7 +25,7 @@
 |---|---|
 | 代码和检查点 | [GitHub 仓库](https://github.com/cenLily/26CV-ai-picture-detect) 与 [Hugging Face 公开权重仓库](https://huggingface.co/cen6655/26CV-ai-gen-images-detect)（含 `student/kd7_full.tar`、`pruning/`、`ablations/`、`teacher/b6_40model.tar` 及 `SHA256SUMS.txt`，详见 [CHECKPOINTS.md](CHECKPOINTS.md)）。 |
 | 训练与评估记录 | [蒸馏日志和消融](experiments/distill7/README.md)、[25 模型教师蒸馏对照](experiments/distill7_25t/README.md)、[五家族移除](experiments/pruning/README.md)、[全量从零训练](experiments/full_scratch/README.md)、[精简实验](experiments/slimming/README.md)、[教师训练日志](logs/) 与 [历史实验](outputs/)。完整复训还需服务器的逐图预测及训练数据。 |
-| 论文 | [原版报告](paper/03-experiment-report.pdf) 仅覆盖 Batches 1–7，尚未纳入 KD7。提交前核对论文中主结果、署名、页数和权重对应关系。 |
+| 论文 | 最终版以 [paper/kd7_five/main.pdf](paper/kd7_five/main.pdf) 为准（[paper/03-experiment-report.pdf](paper/03-experiment-report.pdf) 仅为早期 Batches 1–7 归档版）。提交前核对论文中主结果、署名顺序（严淅、高鑫、郑德泓）、页数和权重对应关系。 |
 
 ## 四、结果摘要
 

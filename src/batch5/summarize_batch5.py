@@ -1,5 +1,6 @@
 """Summarize Batch 5 (5-Fold CV for 4 winning spatial architectures = 20 models) and compute 8,000-image OOF ensemble."""
 
+import os
 import json
 import math
 from pathlib import Path
@@ -8,7 +9,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import accuracy_score, balanced_accuracy_score, roc_auc_score
 
-ROOT = Path("/datadrive1/v-xyan/CV-final")
+ROOT = Path(os.environ.get("ROOT", Path(__file__).resolve().parents[2]))
 OUT_DIR = ROOT / "outputs" / "batch5"
 
 FAMILIES = [
