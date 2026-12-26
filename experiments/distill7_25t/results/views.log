@@ -1,0 +1,21 @@
+  AE hard-neg pools loaded: [3200, 3200, 3200] (ae_prob=0.35)
+1 0 seconds 2.1
+1 25 seconds 13.8
+1 50 seconds 25.3
+1 75 seconds 37.0
+Verified exact pixel match vs distill7 ep1 | teacher logit r=0.999542
+Saved /datadrive1/v-xyan/CV-final/experiments/distill7_25t/teacher_1.npz 48.2
+  AE hard-neg pools loaded: [3200, 3200, 3200] (ae_prob=0.35)
+2 0 seconds 1.6
+2 25 seconds 13.2
+2 50 seconds 24.8
+2 75 seconds 36.4
+Verified exact pixel match vs distill7 ep2 | teacher logit r=0.999542
+Saved /datadrive1/v-xyan/CV-final/experiments/distill7_25t/teacher_2.npz 47.7
+  AE hard-neg pools loaded: [3200, 3200, 3200] (ae_prob=0.35)
+3 0 seconds 1.6
+3 25 seconds 13.2
+3 50 seconds 24.9
+3 75 seconds 36.6
+Verified exact pixel match vs distill7 ep3 | teacher logit r=0.999537
+Saved /datadrive1/v-xyan/CV-final/experiments/distill7_25t/teacher_3.npz 48.0

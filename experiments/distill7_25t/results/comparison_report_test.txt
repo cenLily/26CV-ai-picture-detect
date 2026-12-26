@@ -1,0 +1,21 @@
+=== TEST.ZIP PREDICTION COMPARISON (n=1,000) ===
+  b6_40m (0.796)           | fake=340/1000 | otsu_thr=-1.928478
+  b6_25m_drop_ms (0.799)   | fake=341/1000 | otsu_thr=-1.862596
+  kd7_full_ctrl (0.796)    | fake=328/1000 | otsu_thr=-1.742188
+  kd7_full_40T (0.806)     | fake=350/1000 | otsu_thr=-1.722656
+  kd7_25t_full (NEW)       | fake=350/1000 | otsu_thr=-1.671875
+  kd7_ctrl_f0 (0.795)      | fake=321/1000 | otsu_thr=-1.914062
+  kd7_f0_40T (0.797)       | fake=327/1000 | otsu_thr=-2.117188
+  kd7_25t_f0 (NEW)         | fake=329/1000 | otsu_thr=-2.140625
+
+=== PAIRWISE COMPARISONS ===
+  kd7_full_40T (0.806) -> kd7_25t_full (NEW): agree=1000/1000, diff=0 (0->1:0, 1->0:0), pearson=0.999940, spearman=0.999587, mean|dz|=0.0211
+  kd7_full_ctrl (0.796) -> kd7_25t_full (NEW): agree=978/1000, diff=22 (0->1:22, 1->0:0), pearson=0.991547, spearman=0.954553, mean|dz|=0.2542
+  b6_25m_drop_ms (0.799) -> kd7_25t_full (NEW): agree=963/1000, diff=37 (0->1:23, 1->0:14), pearson=0.973043, spearman=0.944693, mean|dz|=0.4013
+  b6_40m (0.796) -> kd7_25t_full (NEW): agree=964/1000, diff=36 (0->1:23, 1->0:13), pearson=0.969924, spearman=0.945543, mean|dz|=0.4210
+  kd7_f0_40T (0.797) -> kd7_25t_f0 (NEW): agree=998/1000, diff=2 (0->1:2, 1->0:0), pearson=0.999906, spearman=0.999259, mean|dz|=0.0228
+  kd7_ctrl_f0 (0.795) -> kd7_25t_f0 (NEW): agree=990/1000, diff=10 (0->1:9, 1->0:1), pearson=0.996450, spearman=0.965952, mean|dz|=0.2018
+
+=== FLIPS kd7_f0_40T -> kd7_25t_f0 ===
+  eval_0075.png: 0->1 (z40=-2.1406, z25=-2.1094)
+  eval_0211.png: 0->1 (z40=-2.1562, z25=-2.0938)

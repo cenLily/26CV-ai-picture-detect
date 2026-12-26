@@ -5,21 +5,24 @@
 | Model | Parameters | Forward time per 1,000 images | Public score |
 |---|---:|---:|---:|
 | B6 Grand, 40 classifiers | 540.69M | 107.24 s | 0.79600 |
+| B6 without multi-scale ResNet | 371.96M | 72.45 s | 0.79900 |
 | Slim58, four classifiers | 57.65M | 11.47 s | 0.79000 |
 | Slim15, three classifiers | 15.54M | 8.66 s | 0.78800 |
-| Full data, random initialization (epoch 44) | 7.01M | 3.60 s | Pending |
+| Full data, random initialization (epoch 44) | 7.01M | 3.60 s | 0.78800 |
 | KD7 Full control, hard labels only | 7.01M | 3.58 s | 0.79600 |
+| KD7-25T Fold-0, 25-model teacher KD | 7.01M | 3.54 s | 0.79900 |
+| KD7-25T Full, 25-model teacher KD | 7.01M | 3.54 s | 0.80600 |
 | **KD7 Full, out-of-fold distillation** | **7.01M** | **3.52 s** | **0.80600** |
 
-The student uses 98.70% fewer inference parameters. Timings cover two views per image on an A100 80GB PCIe with cached inputs, batch size 64 and BF16. They exclude decoding, loading weights and calibration. The B6 time sums 40 sequential passes. Slim timings average the single-fold configurations. These are forward-pass measurements from the project runs.
+The student uses 98.70% fewer inference parameters. Timings cover two views per image on an A100 80GB PCIe with cached inputs, batch size 64 and BF16. They exclude decoding, loading weights and calibration. B6 and its family-removal timings sum the measured runtimes of the retained classifiers. Slim timings average the single-fold configurations. These are forward-pass measurements from the project runs.
 
 The teacher combines five equally weighted families, eight variants and five folds per variant. Each training image receives soft targets from the eight classifiers that held it out. The two refinement runs see the same 8,000 images in three conditions. The student changes 22 decisions relative to the hard-label control and gains 1.00 percentage point on the public split.
 
-The separate [full-data run from scratch](experiments/full_scratch/README.md) uses the same 7.01M detector with randomly initialized classifier weights. We selected epoch 44 in advance using [five-fold training histories](experiments/distill7/results/densenet_epoch_selection.csv). Its [predictions](experiments/full_scratch/full_scratch_e44.csv) were reproduced byte for byte. All three full-data runs use the entire labeled archive, so none has independent validation accuracy.
+The separate [full-data run from scratch](experiments/full_scratch/README.md) uses the same 7.01M detector with randomly initialized classifier weights. We selected epoch 44 in advance using [five-fold training histories](experiments/distill7/results/densenet_epoch_selection.csv). Its [predictions](experiments/full_scratch/full_scratch_e44.csv) scored 0.78800, 1.8 percentage points below the distilled student. Only the paired refinement comparison isolates the 1.0-point change associated with teacher supervision. All three full-data runs use the entire labeled archive, so none has independent validation accuracy.
 
-The [five-family removal study](experiments/pruning/README.md) includes paired out-of-fold results and [four unscored submissions](experiments/pruning/submissions/). Dropping the RGB-only family reproduced the existing 0.78900 submission.
+The [five-family removal study](experiments/pruning/README.md) now has public scores for all five cases. Removing all three multi-scale ResNet variants reduced the ensemble to 25 classifiers and raised the public score from 0.79600 to 0.79900. Only five of the 1,000 decisions changed. Dropping the RGB-only family incurred the largest public loss (0.78900). KD7 Full used the original 40-classifier teacher bank. In a controlled follow-up, [25-model teacher distillation](experiments/distill7_25t/README.md) kept the same initialization, hyperparameters, and three-epoch paired views while swapping in the pruned 25-classifier teacher (`0.79900`): `fold0` KD improved from `0.79700` to **`0.79900`** (+0.20 pt, tying the 371.96M teacher with one 7.01M model), and full-data KD reproduced the exact `0.80600` predictions byte-for-byte (`1000/1000` identical to `kd7_full.csv`).
 
-- [Primary prediction CSV](experiments/distill7/kd7_full.csv) · [Paired ablations and logs](experiments/distill7/README.md) · [Model subset study](experiments/slimming/README.md)
+- [Primary prediction CSV](experiments/distill7/kd7_full.csv) · [Paired ablations and logs](experiments/distill7/README.md) · [25-model teacher KD](experiments/distill7_25t/README.md) · [Model subset study](experiments/slimming/README.md)
 - [Hugging Face checkpoints](https://huggingface.co/cen6655/26CV-ai-gen-images-detect) · [Inference package and checksums](CHECKPOINTS.md) · [Training protocol](experiments/distill7/REPRODUCE.md) · [Course submission guide](SUBMISSION_GUIDE.md)
 - [Earlier Batches 1–7 report](paper/03-experiment-report.pdf) · [Technical background](docs/TECHNICAL_REPORT.md) · [Glossary](docs/GLOSSARY.md)
 
@@ -131,7 +134,7 @@ The B6 teacher combines five families, eight variants and five folds per variant
 │   ├── TECHNICAL_REPORT.md     # 易读版技术报告（完整 Batch 1–7）
 │   ├── METHOD_AND_EXPERIMENTS.md  # Full principles, formulas, protocols & results
 │   └── GLOSSARY.md             # 核心专业术语速查手册（NPR/SRM/MIL/AE/Otsu 等）
-├── experiments/                # slimming/, pruning/, distill7/ and full_scratch/
+├── experiments/                # slimming/, pruning/, distill7/, distill7_25t/ and full_scratch/
 ├── paper/
 │   ├── 03-experiment-report.pdf # Compiled CVPR 2027 double-column report (≤8 pp body)
 │   ├── main.tex / authors.tex / references.bib

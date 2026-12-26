@@ -47,6 +47,10 @@ def main():
     preds=[int(r['label']) for r in rows]
     assert preds==[int(v>=cutoff) for v in z]
     checksum=hashlib.sha256(submission.read_bytes()).hexdigest()
+    record, = csv_rows(HERE/"results/public_score.csv")
+    assert record["file"]==submission.name and record["sha256"]==checksum
+    assert int(record["epoch"])==cfg["selected_epoch"]
+    print("Public score from submission record:", record["public_score"])
     log=(HERE/"results/train.log").read_text()
     assert log.strip().endswith("VERIFIED") and checksum in log
     print("epochs",len(hist),"updates",hist[-1]['updates'],"elapsed",hist[-1]["elapsed_s"])

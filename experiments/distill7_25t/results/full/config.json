@@ -1,0 +1,29 @@
+{
+  "model": "densenet121_npr_srm",
+  "mode": "full",
+  "teacher": "b6_drop_multiscale_25m",
+  "teacher_weights": {
+    "dn": 0.125,
+    "mdn": 0.125,
+    "pt16": 0.25,
+    "serx": 0.25,
+    "rgb": 0.25
+  },
+  "init": "/datadrive1/v-xyan/CV-final/outputs/batch6/fold0/densenet121_npr_srm_mild_ae3/best.pt",
+  "seed": 42,
+  "lr": [
+    3e-05,
+    2e-05,
+    1e-05
+  ],
+  "batch": 64,
+  "wd": 0.02,
+  "temperature": 2.0,
+  "alpha": 0.7,
+  "ema": 0.995,
+  "smoothed": [
+    0.025,
+    0.975
+  ],
+  "epochs": 3
+}

@@ -173,37 +173,63 @@ def blend(a,b,p):
 
 
 def redundancy():
-    start("redundancy",224)
+    start("redundancy",166)
     keys=["densenet","pt16","multiscale","serx","rgb"]
     short=["Dense","Patch","Multi","SE","RGB"]
-    txt(2,11,"A    Correlation of test logits",9.4,NAVY,True)
-    txt(250,11,"B    Change after dropping one family",9.4,NAVY,True)
+    txt(2,11,"A   Correlation of test logits",8.8,NAVY,True)
+    txt(188,11,"B   OOF change if dropped",8.8,NAVY,True)
+    txt(376,11,"C   Params saved (M)",8.8,NAVY,True)
     pair={frozenset([r["a"],r["b"]]):float(r["test_r"]) for r in rows("pairwise")}
     ab={r["removed"]:r for r in rows("ablation")}
-    xx=lambda val: 403+272*val
+    # Subtle separators between panels
+    line(179,25,179,138,LINE,.5,[2,3])
+    line(369,25,369,138,LINE,.5,[2,3])
+    # Panel B grid & ticks (forest plot)
+    xx=lambda val: 308+220*val
     for val in [-.4,-.3,-.2,-.1,0,.1]:
-        line(xx(val),30,xx(val),189,NAVY if val==0 else LINE,.8 if val==0 else .45)
-        txt(xx(val),201,f"{val:.1f}",7,DULL,False,"c")
+        line(xx(val),26,xx(val),137,NAVY if val==0 else LINE,.75 if val==0 else .4)
+        txt(xx(val),146.5,f"{val:.1f}",6.6,DULL,False,"c")
+    # Panel C grid & ticks (saved parameters bar chart)
+    bx0,bscale=378,.49
+    for val in [0,50,100,150]:
+        gx=bx0+val*bscale
+        line(gx,26,gx,137,NAVY if val==0 else LINE,.75 if val==0 else .4)
+        txt(gx,146.5,str(val),6.6,DULL,False,"c")
     for i,key in enumerate(keys):
-        cy=47+31*i
-        txt(30,cy+2.7,short[i],7.2,NAVY,True,"r")
-        txt(277,cy+2.7,short[i],7.2,NAVY,True,"r")
+        cy=37+22*i
+        # Row labels in A and B
+        txt(26,cy+2.4,short[i],6.9,NAVY,True,"r")
+        txt(212,cy+2.4,short[i],6.9,NAVY,True,"r")
+        # Panel A: compact 5x5 correlation heatmap with subtle rounded corners
         for j,key2 in enumerate(keys):
-            cx=54+38*j
-            if i==0: txt(cx,24,short[j],7.1,DULL,False,"c")
+            cx=43+28.5*j
+            if i==0: txt(cx,22.5,short[j],6.6,DULL,False,"c")
             r=1. if i==j else pair[frozenset([key,key2])]
             col=blend("#EFF4F7","#115571",max(0,min(1,(r-.87)/.11)))
-            rect(cx-18.4,cy-14.9,36.8,29.8,PALE if i==j else col)
-            txt(cx,cy+2.5,"1" if i==j else f"{r:.3f}",8.3,
+            rect(cx-13.5,cy-10.0,27.0,20.0,PALE if i==j else col,1.5)
+            txt(cx,cy+2.3,"1" if i==j else f"{r:.3f}",7.1,
                 DULL if i==j else ("#FFFFFF" if r>.934 else NAVY),False,"c")
+        # Panel B: OOF delta + paired 95% CI
         low,mid,high=[float(ab[key][k]) for k in ["lo_pp","delta_pp","hi_pp"]]
         color=RUST if high<0 else TEAL
         line(xx(low),cy,xx(high),cy,color,1.15)
-        for v in [low,high]:line(xx(v),cy-2.6,xx(v),cy+2.6,color,1)
-        dot(xx(mid),cy,2.7,color)
-        txt(492,cy+2.6,f"{mid:+.3f}",7.5,color,True,"r")
-    txt(131,215,"Pearson r   /   1,000 images",8,DULL,False,"c")
-    txt(372,215,"OOF mean accuracy change (pp), paired 95% CI",8,DULL,False,"c")
+        for v in [low,high]:line(xx(v),cy-2.4,xx(v),cy+2.4,color,.95)
+        dot(xx(mid),cy,2.5,color)
+        txt(362,cy+2.4,f"{mid:+.3f}",6.9,color,True,"r")
+        # Panel C: saved parameters across all five folds (horizontal bar)
+        saved=int(ab[key]["saved_params"])/1e6
+        if key=="multiscale":
+            bcol,tcol=TEAL,TEAL
+        elif high<0:
+            bcol,tcol="#CE8E70",RUST
+        else:
+            bcol,tcol="#7AA8A1",DULL
+        bw=saved*bscale
+        rect(bx0+.4,cy-5.2,bw-.4,10.4,bcol,1.8)
+        txt(bx0+bw+3.2,cy+2.4,f"{saved:.2f}",6.8,tcol,key=="multiscale","l")
+    txt(100,159,"Pearson r  /  1,000 images",7.2,DULL,False,"c")
+    txt(285,159,"Mean Δ acc (pp), paired 95% CI",7.2,DULL,False,"c")
+    txt(432,159,"Across 5 folds (M)",7.2,DULL,False,"c")
     c.save()
 
 

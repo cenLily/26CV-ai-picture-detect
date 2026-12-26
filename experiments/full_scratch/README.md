@@ -2,7 +2,7 @@
 
 [提交文件](full_scratch_e44.csv) · [配置](results/config.json) · [44 轮训练日志](results/history.csv) · [打包及推理记录](results/train.log) · [原始分数](results/scores.csv) · [文件校验值](results/SHA256SUMS.txt)
 
-2026-12-25 在项目服务器 `/datadrive1/v-xyan/CV-final` 内完成。使用已有 .venv、PyTorch 2.6.0+cu124 和一张 A100 80GB PCIe（GPU 1）。训练及两次测试均完成，未提交 Kaggle。
+2026-12-25 在项目服务器 `/datadrive1/v-xyan/CV-final` 内完成。使用已有 .venv、PyTorch 2.6.0+cu124 和一张 A100 80GB PCIe（GPU 1）。训练及两次测试均完成。组员提供的 Kaggle 截图显示 [full_scratch_e44.csv 公开榜成绩](results/public_score.csv) 为 **0.78800**。
 
 ## 实际训练
 
@@ -21,7 +21,7 @@
 | KD7 Full | 0.806 | 948 | 5 | 47 |
 | B6 Grand | 0.796 | 948 | 10 | 42 |
 
-提交成绩待测。一致率不等于准确率。与 KD7 Full 比较时，训练日程、总更新次数和图像处理均有区别。本次检验全量直接训练的实用性，蒸馏的配对比较仍是 KD7 Full 和全量普通续训。
+本次直接训练比初始单模高 0.2 个百分点，比全量普通续训低 0.8 个百分点，比 KD7 Full 低 1.8 个百分点。直接训练共 5,500 步，KD7 学生从初始训练到续训共 4,675 步，另有教师开销。两者的图像处理和日程也不同。蒸馏的配对比较仍为 0.80600 对 0.79600，差 1.0 个百分点。
 
 ## 文件位置
 

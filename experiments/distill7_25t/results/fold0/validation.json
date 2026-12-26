@@ -1,0 +1,140 @@
+{
+  "clean": {
+    "acc": 0.9831,
+    "bal_acc": 0.9831,
+    "auroc": 0.9983,
+    "fake_recall": 0.9862,
+    "real_spec": 0.98,
+    "pred_fake_rate": 0.5031,
+    "per_cluster": {
+      "C0": {
+        "n": 329,
+        "acc": 0.9878,
+        "fake_n": 184,
+        "fake_recall": 0.9891
+      },
+      "C1": {
+        "n": 282,
+        "acc": 0.9752,
+        "fake_n": 169,
+        "fake_recall": 0.9763
+      },
+      "C2": {
+        "n": 262,
+        "acc": 0.9962,
+        "fake_n": 219,
+        "fake_recall": 1.0
+      },
+      "C3": {
+        "n": 139,
+        "acc": 0.9784,
+        "fake_n": 118,
+        "fake_recall": 0.9915
+      },
+      "C4": {
+        "n": 252,
+        "acc": 0.9643,
+        "fake_n": 82,
+        "fake_recall": 0.9512
+      },
+      "C5": {
+        "n": 336,
+        "acc": 0.9911,
+        "fake_n": 28,
+        "fake_recall": 1.0
+      }
+    }
+  },
+  "jpeg60": {
+    "acc": 0.9375,
+    "bal_acc": 0.9375,
+    "auroc": 0.9855,
+    "fake_recall": 0.9337,
+    "real_spec": 0.9413,
+    "pred_fake_rate": 0.4963,
+    "per_cluster": {
+      "C0": {
+        "n": 329,
+        "acc": 0.9453,
+        "fake_n": 184,
+        "fake_recall": 0.9783
+      },
+      "C1": {
+        "n": 282,
+        "acc": 0.9007,
+        "fake_n": 169,
+        "fake_recall": 0.9112
+      },
+      "C2": {
+        "n": 262,
+        "acc": 0.958,
+        "fake_n": 219,
+        "fake_recall": 1.0
+      },
+      "C3": {
+        "n": 139,
+        "acc": 0.8993,
+        "fake_n": 118,
+        "fake_recall": 0.8814
+      },
+      "C4": {
+        "n": 252,
+        "acc": 0.9167,
+        "fake_n": 82,
+        "fake_recall": 0.8293
+      },
+      "C5": {
+        "n": 336,
+        "acc": 0.9762,
+        "fake_n": 28,
+        "fake_recall": 0.7857
+      }
+    }
+  },
+  "resize75_q60": {
+    "acc": 0.9269,
+    "bal_acc": 0.9269,
+    "auroc": 0.9794,
+    "fake_recall": 0.9425,
+    "real_spec": 0.9113,
+    "pred_fake_rate": 0.5156,
+    "per_cluster": {
+      "C0": {
+        "n": 329,
+        "acc": 0.9058,
+        "fake_n": 184,
+        "fake_recall": 0.9837
+      },
+      "C1": {
+        "n": 282,
+        "acc": 0.9043,
+        "fake_n": 169,
+        "fake_recall": 0.8994
+      },
+      "C2": {
+        "n": 262,
+        "acc": 0.9542,
+        "fake_n": 219,
+        "fake_recall": 0.9863
+      },
+      "C3": {
+        "n": 139,
+        "acc": 0.8633,
+        "fake_n": 118,
+        "fake_recall": 0.8983
+      },
+      "C4": {
+        "n": 252,
+        "acc": 0.9365,
+        "fake_n": 82,
+        "fake_recall": 0.8902
+      },
+      "C5": {
+        "n": 336,
+        "acc": 0.9643,
+        "fake_n": 28,
+        "fake_recall": 0.9286
+      }
+    }
+  }
+}

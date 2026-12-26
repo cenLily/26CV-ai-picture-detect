@@ -1,7 +1,7 @@
 removed,variants_removed,file,models,threshold,pred_fake,changed,real_to_fake,fake_to_real,changes_frozen_threshold,public,delta_public_pp,sha256
 none,,outputs/submissions/batch6/b6_40model_grand_otsu.csv,40,-1.92847765,340,0,0,0,0,0.79600,0.0,89e6069933882b0342e69652a3178f193e30aa6be5fb11bbee9d8fdfaefc6b7c
-densenet,dn+mdn,experiments/pruning/submissions/b6_drop_densenet.csv,30,-1.863505583,340,8,4,4,8,,,85b3e51fb3f70856c46512d8effdbe0926a9291bb3798fc97dac364a501f52eb
-pt16,pt16,experiments/pruning/submissions/b6_drop_pt16.csv,35,-1.792745354,333,7,0,7,2,,,f51cb1e75f6410a2bc9cb1ee1b756b6e984c744fe4208c0fc1b92defff74769d
-multiscale,l2+l3+l4,experiments/pruning/submissions/b6_drop_multiscale.csv,25,-1.862596063,341,5,3,2,4,,,79a8e5d964d688d73b44b213bb83d585f8bfc1777c446b439a13144cd6c6a9e1
-serx,serx,experiments/pruning/submissions/b6_drop_serx.csv,35,-1.95602375,343,9,6,3,10,,,9a336ffc3d58031cc8c80c2fd443f51c71402ccb0b14a7c1a778fd1252b1f396
+densenet,dn+mdn,experiments/pruning/submissions/b6_drop_densenet.csv,30,-1.863505583,340,8,4,4,8,0.79400,-0.2,85b3e51fb3f70856c46512d8effdbe0926a9291bb3798fc97dac364a501f52eb
+pt16,pt16,experiments/pruning/submissions/b6_drop_pt16.csv,35,-1.792745354,333,7,0,7,2,0.79100,-0.5,f51cb1e75f6410a2bc9cb1ee1b756b6e984c744fe4208c0fc1b92defff74769d
+multiscale,l2+l3+l4,experiments/pruning/submissions/b6_drop_multiscale.csv,25,-1.862596063,341,5,3,2,4,0.79900,0.3,79a8e5d964d688d73b44b213bb83d585f8bfc1777c446b439a13144cd6c6a9e1
+serx,serx,experiments/pruning/submissions/b6_drop_serx.csv,35,-1.95602375,343,9,6,3,10,0.79500,-0.1,9a336ffc3d58031cc8c80c2fd443f51c71402ccb0b14a7c1a778fd1252b1f396
 rgb,rgb,outputs/submissions/batch6/b6_35model_npr_mild_otsu.csv,35,-1.975156188,325,19,2,17,23,0.78900,-0.7,3d7a8f34b2b09372ddfa173e1a2ef4994d4c6b9185c5dc215e05efb72ec8b6d2

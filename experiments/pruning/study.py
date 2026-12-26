@@ -96,10 +96,10 @@ def emit_submissions():
                              delta_public_pp=round(100*(float(scores[removed])-float(scores["none"])), 4)
                              if scores[removed] else "", sha256=digest(file)))
     assert len(set(p.tobytes() for p in preds.values())) == len(CASES)
-    fresh = [ROOT/r["file"] for r in manifest if r["removed"] not in ("none","rgb")]
-    assert set(fresh) == set(SUB.glob("*.csv")) and len(fresh)==4
+    exports = [ROOT/r["file"] for r in manifest if r["removed"] not in ("none","rgb")]
+    assert set(exports) == set(SUB.glob("*.csv")) and len(exports)==4
     with zipfile.ZipFile(HERE / "b6_family_4.zip","w",zipfile.ZIP_DEFLATED) as archive:
-        for file in fresh:
+        for file in exports:
             archive.write(file,file.name)
     save(RES / "submission_manifest.csv", manifest)
     save(RES / "changed_predictions.csv", [dict(image_id=i, **{k:int(p[j]) for k,p in preds.items()})
@@ -248,7 +248,7 @@ def main():
                 public = f"{100*float(r['public']):.1f}" if r['public'] else "--"
                 print(f"{names[r['removed']]} & {r['remaining']} & {r['saved_params']/1e6:.2f} & "
                       f"{r['delta_pp']:+.3f} & {r['changed']} & {public}",r"\\",file=f)
-    print("Verified B6 and five leave-one-family-out cases. Four files in b6_family_4.zip.")
+    print("Verified B6 and five family removals. The ZIP is for storage. Submit each CSV separately.")
 
 
 if __name__=="__main__":
