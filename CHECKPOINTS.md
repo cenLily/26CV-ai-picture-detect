@@ -1,17 +1,17 @@
 # 检查点与复现
 
-> **公开权重仓库（Hugging Face）**：<https://huggingface.co/cen6655/26CV-ai-gen-images-detect>（线上 commit `b01bfca9113314d28de6edc591a01e1fa6005b95` 已托管初始 20 个文件；下方标注"待增量上传"的 3 个新消融包已在服务器 `release/hf_upload/` 与 `release/hf_delta_latest/` 按同格式打包并完成端到端校验）
+> **公开权重仓库（Hugging Face）**：<https://huggingface.co/cen6655/26CV-ai-gen-images-detect>（commit `79c0086dd0f562a34186252091b1979043a18fd2`，公开可访问，含 `SHA256SUMS.txt`、`bundles.json` 与模型卡 `README.md`，共 23 个文件，含全部 10 个便携归档包）
 
 | HF 仓库路径 | 说明 | 参数量 | Kaggle Public LB |
 |---|---|---:|---:|
 | [`student/kd7_full.tar`](https://huggingface.co/cen6655/26CV-ai-gen-images-detect/blob/main/student/kd7_full.tar) | **主结果独立推理包**（权重 + 代码 + CSV） | **7.01M** | **0.80600** |
 | [`student/kd7_full_student.pt`](https://huggingface.co/cen6655/26CV-ai-gen-images-detect/blob/main/student/kd7_full_student.pt) | **主结果单模型权重**（DenseNet121 NPR+SRM） | **7.01M** | **0.80600** |
-| `ablations/kd7_25t_full.tar` *(待增量上传)* | 25 模型剪枝教师全量蒸馏包（与 `kd7_full.csv` 逐字节一致） | 7.01M | **0.80600** |
-| `ablations/kd7_25t_fold0.tar` *(待增量上传)* | 25 模型剪枝教师 `fold0` 蒸馏包 | 7.01M | **0.79900** |
+| [`ablations/kd7_25t_full.tar`](https://huggingface.co/cen6655/26CV-ai-gen-images-detect/blob/main/ablations/kd7_25t_full.tar) | 25 模型剪枝教师全量蒸馏包（与 `kd7_full.csv` 逐字节一致） | 7.01M | **0.80600** |
+| [`ablations/kd7_25t_fold0.tar`](https://huggingface.co/cen6655/26CV-ai-gen-images-detect/blob/main/ablations/kd7_25t_fold0.tar) | 25 模型剪枝教师 `fold0` 蒸馏包 | 7.01M | **0.79900** |
 | [`ablations/kd7_fold0.tar`](https://huggingface.co/cen6655/26CV-ai-gen-images-detect/blob/main/ablations/kd7_fold0.tar) | 同折 `fold0` 蒸馏消融包 | 7.01M | 0.79700 |
 | [`ablations/kd7_full_control.tar`](https://huggingface.co/cen6655/26CV-ai-gen-images-detect/blob/main/ablations/kd7_full_control.tar) | 全量 8,000 张无蒸馏对照包 | 7.01M | 0.79600 |
 | [`ablations/kd7_control.tar`](https://huggingface.co/cen6655/26CV-ai-gen-images-detect/blob/main/ablations/kd7_control.tar) | 同折 `fold0` 无蒸馏对照包 | 7.01M | 0.79500 |
-| `ablations/full_scratch_e44.tar` *(待增量上传)* | 全量 8,000 张从零随机初始化基线（epoch 44） | 7.01M | 0.78800 |
+| [`ablations/full_scratch_e44.tar`](https://huggingface.co/cen6655/26CV-ai-gen-images-detect/blob/main/ablations/full_scratch_e44.tar) | 全量 8,000 张从零随机初始化基线（epoch 44） | 7.01M | 0.78800 |
 | [`pruning/slim58_f0.tar`](https://huggingface.co/cen6655/26CV-ai-gen-images-detect/blob/main/pruning/slim58_f0.tar) | 4 模型精简集成包 | 57.65M | 0.79000 |
 | [`pruning/slim15_f0.tar`](https://huggingface.co/cen6655/26CV-ai-gen-images-detect/blob/main/pruning/slim15_f0.tar) | 3 模型精简集成包 | 15.54M | 0.78800 |
 | [`teacher/b6_40model.tar`](https://huggingface.co/cen6655/26CV-ai-gen-images-detect/blob/main/teacher/b6_40model.tar) | 完整 B6 40 模型教师 + 3 AE 归档 | 540.69M | 0.79600 |
