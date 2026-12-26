@@ -23,13 +23,13 @@
 | B4 | r50_l3_npr_srm_ae3 | 0.985 / 0.984 | 0.968 / 0.965 | 0.996 / 1.000 | 0.986 / 0.992 | 0.960 / 0.927 | 0.991 / 0.929 |
 === FROZEN TEST INFERENCE (TTA) ===
   [densenet121_npr_srm_ae3] model=densenet121_npr_srm ep=45 tta=True | fake=194/1000 (0.194) | mean=0.211 q=[0.018,0.023,0.032,0.325,0.805]
-SAVED /datadrive1/v-xyan/CV-final/outputs/submissions/b4_densenet121.csv (1000 rows) | pred_fake=194/1000 (0.194) | mean_prob=0.211 q=[0.018,0.023,0.032,0.325,0.805]
+SAVED outputs/submissions/b4_densenet121.csv (1000 rows) | pred_fake=194/1000 (0.194) | mean_prob=0.211 q=[0.018,0.023,0.032,0.325,0.805]
   [freq_ycbcr_ae3] model=freq_ycbcr_cnn ep=33 tta=True | fake=369/1000 (0.369) | mean=0.388 q=[0.039,0.084,0.276,0.711,0.898]
-SAVED /datadrive1/v-xyan/CV-final/outputs/submissions/b4_freq_ycbcr.csv (1000 rows) | pred_fake=369/1000 (0.369) | mean_prob=0.388 q=[0.039,0.084,0.276,0.711,0.898]
+SAVED outputs/submissions/b4_freq_ycbcr.csv (1000 rows) | pred_fake=369/1000 (0.369) | mean_prob=0.388 q=[0.039,0.084,0.276,0.711,0.898]
   [patch16_r18_npr_srm_ae3] model=patch16_r18_npr_srm ep=44 tta=True | fake=138/1000 (0.138) | mean=0.183 q=[0.014,0.021,0.050,0.202,0.680]
-SAVED /datadrive1/v-xyan/CV-final/outputs/submissions/b4_patch16_r18.csv (1000 rows) | pred_fake=138/1000 (0.138) | mean_prob=0.183 q=[0.014,0.021,0.050,0.202,0.680]
+SAVED outputs/submissions/b4_patch16_r18.csv (1000 rows) | pred_fake=138/1000 (0.138) | mean_prob=0.183 q=[0.014,0.021,0.050,0.202,0.680]
   [r50_l3_npr_srm_ae3] model=resnet50_l3_npr_srm ep=39 tta=True | fake=161/1000 (0.161) | mean=0.187 q=[0.011,0.018,0.034,0.191,0.747]
-SAVED /datadrive1/v-xyan/CV-final/outputs/submissions/b4_r50_l3_srm.csv (1000 rows) | pred_fake=161/1000 (0.161) | mean_prob=0.187 q=[0.011,0.018,0.034,0.191,0.747]
+SAVED outputs/submissions/b4_r50_l3_srm.csv (1000 rows) | pred_fake=161/1000 (0.161) | mean_prob=0.187 q=[0.011,0.018,0.034,0.191,0.747]
 === GRAND ENSEMBLE & ORTHOGONALITY ===
 === 4-Family Pairwise Logit Correlation ===
              DenseNet121   Freq-YCbCr  Patch16-R18  ResNet50-MS
@@ -66,6 +66,6 @@ SAVED b4_grand4fam_otsu.csv        | fake=318/1000 | V3-pos covered=N/A
 SAVED b4_spatial3fam_otsu.csv      | fake=313/1000 | V3-pos covered=N/A
 SAVED b4_grand4fam_prior500.csv    | fake=500/1000 | V3-pos covered=N/A
 === GENERATING CURVE & CALIBRATION FIGURES ===
-Saved /datadrive1/v-xyan/CV-final/outputs/figures/training_curves.png (337.1 KB)
-Saved /datadrive1/v-xyan/CV-final/outputs/figures/ablation_progression.png (103.0 KB)
-Saved /datadrive1/v-xyan/CV-final/outputs/figures/grand_ensemble_calibration.png (104.3 KB)
+Saved outputs/figures/training_curves.png (337.1 KB)
+Saved outputs/figures/ablation_progression.png (103.0 KB)
+Saved outputs/figures/grand_ensemble_calibration.png (104.3 KB)

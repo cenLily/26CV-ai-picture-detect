@@ -31,7 +31,7 @@
 
 ## 复现和交付
 
-项目服务器上的独立包为 `/datadrive1/v-xyan/CV-final/release/slim15_f0.tar`，共 63,416,320 字节，SHA-256 为 `083d427e03e521581549a5943bfa85b9826b2b3a12614edf4b6113b282bbf1ee`。见[推理说明](USAGE.md)。解包内容含 3 份权重、代码、校验清单和预期 CSV。已独立从 test.zip 复跑并逐字节核对。服务器原代码以平铺目录存放，缺少本地最终校准模块。包内使用本地对应模块。两端模型、训练、推理源码的 SHA-256 一致。
+仓库对应的独立包为 `release/slim15_f0.tar`，共 63,416,320 字节，SHA-256 为 `083d427e03e521581549a5943bfa85b9826b2b3a12614edf4b6113b282bbf1ee`。见[推理说明](USAGE.md)。解包内容含 3 份权重、代码、校验清单和预期 CSV。已独立从 test.zip 复跑并逐字节核对。服务器原代码以平铺目录存放，缺少本地最终校准模块。包内使用本地对应模块。两端模型、训练、推理源码的 SHA-256 一致。
 
 [权重清单](checkpoints.csv)列出 55 份权重的路径、参数、字节数与实测秒数。[组合明细](comparison.csv)包含 11 个家族中任选 1～5 个的 1,023 种组合及 grand 单折参照。grand 行的参数与耗时对应 8 个模型，完整推理需乘 5。字段后缀 f0 表示只取第 0 折，agree 表示与原提交一致的比例。家族缩写可按清单路径查找。
 
@@ -40,7 +40,7 @@
 ```powershell
 $work = Join-Path $env:TEMP ([guid]::NewGuid().ToString())
 New-Item -ItemType Directory -Path $work | Out-Null
-$remote = 'cd /datadrive1/v-xyan/CV-final && source env.sh && OMP_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=3 python -B -'
+$remote = 'cd "${CV_PROJECT_ROOT:-.}" && source env.sh && OMP_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=3 python -B -'
 foreach ($pair in @{'test'=''; 'val'='--validation'; 'extra'='--extra'; 'extra_val'='--extra --validation'}.GetEnumerator()) {
     Get-Content -Raw experiments/slimming/collect.py | ssh $env:CV_SERVER "$remote $($pair.Value)" | Set-Content -Encoding utf8 "$work/$($pair.Key).jsonl"
     if ($LASTEXITCODE -ne 0) { throw '远端采集失败' }

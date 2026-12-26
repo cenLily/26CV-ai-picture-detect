@@ -1,6 +1,6 @@
 # 单模型蒸馏复现实验
 
-本实验保留原仓库训练和默认推理流程，所有新增脚本与日志位于 experiments/distill7。服务器上的工程根目录为 /datadrive1/v-xyan/CV-final，已验证环境见 [USAGE.md](USAGE.md)。已有结果所在的目录不宜重复写入。只验证推理时直接用 release/kd7_full.tar。
+本实验保留原仓库训练和默认推理流程，所有新增脚本与日志位于 experiments/distill7（以下路径均相对仓库根目录），已验证环境见 [USAGE.md](USAGE.md)。已有结果所在的目录不宜重复写入。只验证推理时直接用 release/kd7_full.tar。
 
 ## 在原工程中新建实验目录
 

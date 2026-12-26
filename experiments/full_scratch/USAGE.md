@@ -6,7 +6,7 @@ In the project environment on a BF16-capable GPU, extract this archive, enter it
 
 ```bash
 sha256sum -c SHA256SUMS.txt
-python -B predict.py --data /datadrive1/v-xyan/CV-final/data/raw --out check.csv
+python -B predict.py --data ../../data/raw --out check.csv
 cmp check.csv full_scratch_e44.csv
 ```
 

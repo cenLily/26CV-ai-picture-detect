@@ -35,7 +35,7 @@ hf download cen6655/26CV-ai-gen-images-detect student/kd7_full.tar --local-dir .
 tar -xf student/kd7_full.tar
 cd kd7_full
 sha256sum -c SHA256SUMS.txt
-python -B predict.py --data /path/to/data/raw --out replay.csv
+python -B predict.py --data ../data/raw --out replay.csv
 cmp replay.csv kd7_full.csv
 ```
 

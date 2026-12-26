@@ -2,7 +2,7 @@
 
 [提交文件](full_scratch_e44.csv) · [配置](results/config.json) · [44 轮训练日志](results/history.csv) · [打包及推理记录](results/train.log) · [原始分数](results/scores.csv) · [文件校验值](results/SHA256SUMS.txt)
 
-2026-12-25 在项目服务器 `/datadrive1/v-xyan/CV-final` 内完成。使用已有 .venv、PyTorch 2.6.0+cu124 和一张 A100 80GB PCIe（GPU 1）。训练及两次测试均完成。组员提供的 Kaggle 截图显示 [full_scratch_e44.csv 公开榜成绩](results/public_score.csv) 为 **0.78800**。
+2026-12-25 在项目根目录（A100 服务器环境）内完成。使用已有 .venv、PyTorch 2.6.0+cu124 和一张 A100 80GB PCIe（GPU 1）。训练及两次测试均完成。组员提供的 Kaggle 截图显示 [full_scratch_e44.csv 公开榜成绩](results/public_score.csv) 为 **0.78800**。
 
 ## 实际训练
 

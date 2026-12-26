@@ -55,7 +55,7 @@
 
 ## 工件和验证
 
-项目服务器上的工程目录为 `/datadrive1/v-xyan/CV-final`。独立包为 `release/kd7_fold0.tar`、`release/kd7_full.tar`，对照为 `release/kd7_control.tar`。每个包单独包含一个学生权重、推理代码、校验和、预期 CSV 和说明。归档内容已逐文件核对。全量包额外独立复跑一次，CSV 逐字节相同。原单模型复跑也与历史 CSV 逐字节相同。
+以仓库根目录为基准，独立包位于 `release/kd7_fold0.tar`、`release/kd7_full.tar`，对照位于 `release/kd7_control.tar`。每个包单独包含一个学生权重、推理代码、校验和、预期 CSV 和说明。归档内容已逐文件核对。全量包额外独立复跑一次，CSV 逐字节相同。原单模型复跑也与历史 CSV 逐字节相同。
 
 - [推理步骤](USAGE.md)
 - [fold0 打包记录和 SHA-256](results/fold0/export.log)

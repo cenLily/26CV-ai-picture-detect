@@ -11,11 +11,11 @@
 ## 在原服务器上运行
 
 ```bash
-cd /datadrive1/v-xyan/CV-final
+# 在仓库根目录执行
 source env.sh
 cd release/slim15_f0
 sha256sum -c SHA256SUMS.txt
-python -B run_slim.py --data "$ROOT/data/raw" --out new_predictions.csv
+python -B run_slim.py --data ../../data/raw --out new_predictions.csv
 cmp new_predictions.csv slim15_f0.csv
 ```
 

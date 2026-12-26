@@ -4,7 +4,7 @@
 #
 # Prerequisites:
 #   1. Environment activated (`source env.sh`)
-#   2. `data/raw/test.zip` placed under `/datadrive1/v-xyan/CV-final/data/raw/test.zip`
+#   2. `data/raw/test.zip` placed under the repository root (`data/raw/test.zip`)
 #   3. Extract `final_40model_0796_checkpoints.tar` into the repo root so all 40 checkpoints exist under `outputs/`
 
 set -euo pipefail

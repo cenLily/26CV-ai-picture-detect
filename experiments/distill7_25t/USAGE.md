@@ -6,7 +6,7 @@
 
 ```bash
 sha256sum -c SHA256SUMS.txt
-DATA=/datadrive1/v-xyan/CV-final/data/raw
+DATA=../../data/raw
 python -B predict.py --data "$DATA" --out replay.csv
 cmp replay.csv kd7_*.csv
 ```

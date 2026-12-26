@@ -23,7 +23,7 @@ hf download cen6655/26CV-ai-gen-images-detect student/kd7_full.tar --local-dir .
 
 ## KD7 Full 单模型（主结果 0.80600）
 
-独立推理包已公开托管于 Hugging Face（[`student/kd7_full.tar`](https://huggingface.co/cen6655/26CV-ai-gen-images-detect/blob/main/student/kd7_full.tar)），同时在项目服务器保留原档 `/datadrive1/v-xyan/CV-final/release/kd7_full.tar`。它包含一个 7,005,281 参数的 DenseNet121 NPR+SRM、推理代码、说明、校验清单和参考 CSV。推理不加载教师和 AE。仓库按原约定不提交二进制权重。
+独立推理包已公开托管于 Hugging Face（[`student/kd7_full.tar`](https://huggingface.co/cen6655/26CV-ai-gen-images-detect/blob/main/student/kd7_full.tar)），同时在项目目录保留原档 `release/kd7_full.tar`。它包含一个 7,005,281 参数的 DenseNet121 NPR+SRM、推理代码、说明、校验清单和参考 CSV。推理不加载教师和 AE。仓库按原约定不提交二进制权重。
 
 | 文件 | 字节数 | SHA-256 |
 |---|---:|---|
@@ -43,7 +43,7 @@ hf download cen6655/26CV-ai-gen-images-detect student/kd7_full.tar --local-dir .
 | 属性 | 值 |
 |---|---|
 | 公开下载链接（HF） | [`teacher/b6_40model.tar`](https://huggingface.co/cen6655/26CV-ai-gen-images-detect/blob/main/teacher/b6_40model.tar)（含 `teacher/MANIFEST.txt` 与 `teacher/b6_40model.SHA256SUMS.txt`） |
-| 远端归档路径 | `/datadrive1/v-xyan/CV-final/release/final_40model_0796_checkpoints.tar` |
+| 归档路径（相对仓库根目录） | `release/final_40model_0796_checkpoints.tar` |
 | 文件清单 | 40 个胜出分类器（8 家族 × 5 折）+ 3 个 Real-Only AE + `MANIFEST.txt` + `SHA256SUMS.txt`（共 **45** 项） |
 | 归档大小 | **`2,178,785,280` 字节**（约 **2.03 GiB** / 2.1G） |
 | SHA-256 | `6ef8a465e1c947f9889d6e5578f502f3b191e7dc086c3eeb8f95d6710c733f6c` |
@@ -68,7 +68,7 @@ bash src/reproduce_final_0796.sh
 
 仅使用 `fold0` 训练集中的 **3,200 张 Real 图像**从零训练，用于构造语义完全一致的神经解码器困难负样本。
 
-| 文件路径（远端 `/datadrive1/v-xyan/CV-final/` 下） | 结构 | 验证集 PSNR | 状态 |
+| 文件路径（相对仓库根目录） | 结构 | 验证集 PSNR | 状态 |
 |---|---|---:|---|
 | `outputs/batch2/ae_ckpts/ae_deconv_best.pt` | 4× 瓶颈 + 转置卷积上采样 | **31.84 dB** | 采用（画质/色彩忠实） |
 | `outputs/batch2/ae_ckpts/ae_bilinear_best.pt` | 4× 瓶颈 + 双线性插值 + 轻噪声 | **30.85 dB** | 采用（画质/色彩忠实） |
